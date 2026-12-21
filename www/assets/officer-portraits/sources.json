@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "name": "曹操",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_caocao.png",
+    "file": "1.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11847,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 2,
+    "name": "袁绍",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_yuanshao.png",
+    "file": "2.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11779,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 13,
+    "name": "刘备",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_liubei.png",
+    "file": "13.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11731,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 20,
+    "name": "吕布",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_lvbu.png",
+    "file": "20.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11277,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 22,
+    "name": "张辽",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_zhangliao.png",
+    "file": "22.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12834,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 52,
+    "name": "黄盖",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_huanggai.png",
+    "file": "52.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 10708,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 55,
+    "name": "孙权",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_sunquan.png",
+    "file": "55.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11367,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 57,
+    "name": "马超",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_machao.png",
+    "file": "57.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12889,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 58,
+    "name": "庞德",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_pangde.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  },
+  {
+    "id": 73,
+    "name": "太史慈",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_taishici.png",
+    "file": "73.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12276,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 86,
+    "name": "陈宫",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_chengong.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  },
+  {
+    "id": 87,
+    "name": "典韦",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_dianwei.png",
+    "file": "87.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11156,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 89,
+    "name": "关羽",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_guanyu.png",
+    "file": "89.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11163,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 90,
+    "name": "张飞",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_zhangfei.png",
+    "file": "90.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12287,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 96,
+    "name": "甘宁",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_ganning.png",
+    "file": "96.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12338,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 115,
+    "name": "陆逊",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_luxun.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  },
+  {
+    "id": 126,
+    "name": "郭嘉",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_guojia.png",
+    "file": "126.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11408,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 132,
+    "name": "贾诩",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_jiaxu.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  },
+  {
+    "id": 137,
+    "name": "许褚",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_xuchu.png",
+    "file": "137.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 10982,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 147,
+    "name": "于禁",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_yujin.png",
+    "file": "147.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11408,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 157,
+    "name": "诸葛亮",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_zhugeliang.png",
+    "file": "157.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11303,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 166,
+    "name": "赵云",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_zhaoyun.png",
+    "file": "166.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12675,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 171,
+    "name": "鲁肃",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_lusu.png",
+    "file": "171.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 10499,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 179,
+    "name": "黄忠",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_huangzhong.png",
+    "file": "179.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 12262,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 184,
+    "name": "华佗",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_huatuo.png",
+    "file": "184.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 10500,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 194,
+    "name": "周瑜",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wu/tx_zhouyu.png",
+    "file": "194.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11318,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 249,
+    "name": "司马懿",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_wei/tx_simayi.png",
+    "file": "249.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11995,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 250,
+    "name": "姜维",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_shu/tx_jiangwei.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  },
+  {
+    "id": 308,
+    "name": "貂蝉",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_diaochan.png",
+    "file": "308.png",
+    "width": 122,
+    "height": 119,
+    "bytes": 11007,
+    "listedOnSourcePage": true
+  },
+  {
+    "id": 313,
+    "name": "张仲景",
+    "url": "https://game.gtimg.cn/images/x3g2/cp/a20260710act/wujiang/tx_qun/tx_zhangzhongjing.png",
+    "error": "HTTP Error 404: Not Found",
+    "listedOnSourcePage": false,
+    "note": "未列入来源页面的武将头像清单，按四个阵营目录检查均未找到。"
+  }
+]

@@ -1,0 +1,323 @@
+/* battle-bar.css
+   Battle page, short landscape only.
+
+   TOP (centred under the info bar) - the selected officer's 兵种 / 步数 / 行动 / 计谋点.
+   BOTTOM (one 30px row)           - [officer name + 武智攻防兵] [terrain read-out] [buttons].
+
+   The map keeps its own 56px tile grid and is zoomed / made draggable by battle-bar.js, so the
+   map cell is sized in px from the script (no CSS forcing here). */
+@media (orientation: landscape) {
+
+  /* ---------- top read-out: troop type / steps / action / strategy points ---------- */
+  .battle-game .nz-top-unit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 32;
+    height: 22px;
+    min-height: 22px;
+    max-height: 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 7px;
+    font-size: 10px;
+    line-height: 1;
+    color: #e9e3cf;
+    white-space: nowrap;
+    background: rgba(8, 14, 12, .86);
+    border: 1px solid rgba(156, 133, 83, .7);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .battle-game .nz-top-unit[hidden] {
+    display: none;
+  }
+  .battle-game .nz-top-unit .nz-u-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .battle-game .nz-top-unit .nz-u-item > i {
+    font-style: normal;
+    color: #8f9a8a;
+  }
+  .battle-game .nz-top-unit .nz-u-item > b {
+    font-weight: 700;
+    color: #fff3c9;
+  }
+
+  /* ---------- the bottom strip ---------- */
+  .battle-game .nz-battle-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 33;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 calc(6px + env(safe-area-inset-right)) 0 calc(6px + env(safe-area-inset-left));
+    font-size: 11px;
+    line-height: 1;
+    color: #e9e3cf;
+    white-space: nowrap;
+    overflow: hidden;
+    background: linear-gradient(0deg, rgba(8, 14, 12, .95), rgba(8, 14, 12, .84));
+    border-top: 1px solid rgba(156, 133, 83, .6);
+    pointer-events: none;
+  }
+  .battle-game .nz-bar-unit,
+  .battle-game .nz-bar-terrain,
+  .battle-game .nz-bar-actions {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .battle-game .nz-bar-unit {
+    flex: 0 0 auto;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .battle-game .nz-bar-terrain {
+    flex: 1 1 0;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .battle-game .nz-bar-actions {
+    flex: 0 0 auto;
+    pointer-events: auto;
+  }
+
+  /* ---------- officer read-out, re-hosted inside the strip ---------- */
+  .battle-game .nz-battle-bar .selection-summary {
+    position: static;
+    flex: 0 0 auto;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 11px;
+    color: inherit;
+  }
+  .battle-game .nz-battle-bar .selection-stats {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0;
+  }
+  .battle-game .nz-battle-bar .selection-stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    white-space: nowrap;
+  }
+  .battle-game .nz-battle-bar .selection-stats dt {
+    margin: 0;
+    color: var(--gold-light, #d9c48a);
+  }
+  .battle-game .nz-battle-bar .selection-stats dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .battle-game .nz-battle-bar #selectionName {
+    font-weight: 700;
+    color: #fff3c9;
+  }
+  .battle-game .nz-battle-bar #selectionName[hidden] {
+    display: none;
+  }
+  .battle-game .nz-bar-unit.is-empty .selection-summary {
+    display: none !important;
+  }
+  .battle-game .nz-bar-unit.is-empty::before {
+    content: "\672a\9009\62e9\6b66\5c06";
+    color: #8f9a8a;
+  }
+
+  /* ---------- terrain read-out ---------- */
+  .battle-game .nz-t-name {
+    flex: 0 0 auto;
+    padding: 2px 6px;
+    font-weight: 700;
+    color: #fff3c9;
+    border: 1px solid rgba(156, 133, 83, .7);
+    border-radius: 3px;
+    background: rgba(40, 58, 46, .7);
+  }
+  .battle-game .nz-t-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    min-width: 0;
+  }
+  .battle-game .nz-t-item > i {
+    font-style: normal;
+    color: #8f9a8a;
+  }
+  .battle-game .nz-t-item > b {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .battle-game .nz-t-empty { color: #8f9a8a; }
+  .battle-game .nz-t-unit { color: #b9c4b2; }
+
+  /* ---------- command buttons, re-hosted inside the strip ---------- */
+  .battle-game .nz-battle-bar .map-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: auto;
+  }
+  .battle-game .nz-battle-bar :is(.map-tools, .turn-tools) {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .battle-game .nz-battle-bar .turn-tools {
+    border-left: 1px solid rgba(156, 133, 83, .5);
+    margin-left: 2px;
+    padding-left: 5px;
+  }
+  .battle-game .nz-battle-bar .map-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 2px;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    border-radius: 3px;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+  .battle-game .nz-battle-bar .map-actions button[hidden] {
+    display: none !important;
+  }
+  .battle-game .nz-battle-bar .map-actions button::before {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .battle-game .nz-battle-bar .map-tools button::before {
+    color: var(--gold);
+  }
+  .battle-game .nz-battle-bar .map-actions button:focus-visible {
+    outline: 2px solid var(--gold-light, #f5dc95);
+    outline-offset: 1px;
+  }
+  .battle-game .nz-battle-bar .map-actions button[aria-pressed=true] {
+    border-color: var(--gold);
+    color: var(--gold-light, #f5dc95);
+  }
+
+  /* the officer action menu must never hide behind the strip */
+  .battle-game .unit-menu {
+    z-index: 40;
+  }
+
+  /* the tile whose terrain is currently being shown */
+  .battle-game .tile.nz-probe {
+    box-shadow: inset 0 0 0 2px #ffe9a8;
+    z-index: 2;
+  }
+
+  /* ---------- v0.36.28: slim the strip -- 武/智 and 移动消耗/攻防修正 dropped
+     to make room (user: "展示不下").  Scoped to the landscape battle strip;
+     :nth-child + data-pri work on older WebViews (no :has()). */
+  .battle-game .nz-battle-bar #selectionStats > div:nth-child(-n+2) {
+    display: none !important;
+  }
+  /* v0.36.37: troop count now lives in the top read-out as 兵力; drop the
+     duplicate 兵 value from the bottom-left strip. */
+  .battle-game .nz-battle-bar #selectionStats > div:nth-child(5) {
+    display: none !important;
+  }
+  .battle-game .nz-battle-bar .nz-t-item[data-pri="2"],
+  .battle-game .nz-battle-bar .nz-t-item[data-pri="3"] {
+    display: none !important;
+  }
+}
+
+
+  /* v0.36.31: keep the turn/round label clear of the centred 4-item readout */
+  .game.battle-game.game-shell .map-heading .heading-group {
+    position: absolute;
+    left: calc(66px + env(safe-area-inset-left));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .game.battle-game.game-shell .map-heading > span:nth-of-type(2) {
+    position: absolute;
+    right: calc(88px + env(safe-area-inset-right));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+/* ---- 自动战斗倍速按钮 ---- */
+.battle-game .nz-battle-bar #autoSpeed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 30px;
+  padding: 0 6px !important;
+  font: 700 11px/1 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  color: #ffd98a;
+  background: rgba(40, 30, 12, .72);
+  border: 1px solid rgba(184, 149, 90, .65) !important;
+  border-radius: 3px;
+}
+.battle-game .nz-battle-bar #autoSpeed[data-speed="1"] {
+  color: #cfe0ff;
+  border-color: rgba(120, 150, 210, .7) !important;
+  background: rgba(16, 26, 46, .75);
+}
+
+/* ============================================================
+   NZ MOD: 行动提示语位置微调
+   - 回滚：不再把"我军回合/敌军行动中"移到左上角"刘备军"下方
+   - 回滚：底部按钮条不再做渐变虚化，恢复原始黑条
+   - 现将提示语保留在顶部行内，整体略向右移，避免挡住"我军人数"
+   ============================================================ */
+@media (orientation: landscape) {
+  .game.battle-game.game-shell .map-heading .heading-group {
+    left: calc(112px + env(safe-area-inset-left)) !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}

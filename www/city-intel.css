@@ -1,0 +1,628 @@
+/* ============================================================================
+   city-intel.css — 城池情报弹窗的全新版式
+   参考图：大字城名 + 城池画横幅 → 归属/太守/灾情/邻城（横排一行）
+           → 图标资源横条（6 格一行）
+           → 左「城内政务」（人口/农业/商业/民忠/防灾 带进度条）
+             右「驻城武将」表格（武将/兵种/武力/智力/忠诚/兵力）
+   注意：landscape-fit.css 在本文件之后加载，会把 #cityIntel 锁到 400px 宽、
+   并强制占满整屏高 —— 那正是"竖版观感"的来源。解除锁定与横版排版放在
+   city-intel-wide.css（最后加载）里；本文件负责整体视觉。
+   ========================================================================== */
+
+/* ---------- 弹窗外框 ---------- */
+.city-intel-dialog {
+  width: calc(100% - 24px);
+  max-width: 660px;
+}
+.city-intel-dialog .civic-inner {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.city-intel-dialog .dialog-scroll-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- 标题栏 ---------- */
+.city-intel-dialog .civic-heading,
+.city-intel-dialog .dialog-fixed-header {
+  position: relative;
+  padding: 8px 36px 8px 12px;
+  border-bottom: 1px solid rgba(150, 130, 80, .3);
+  background: linear-gradient(180deg, rgba(38, 50, 62, .95), rgba(22, 30, 39, .95));
+}
+.city-intel-dialog .civic-heading > div,
+.city-intel-dialog .dialog-fixed-header > div {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.city-intel-dialog .civic-heading h2,
+.city-intel-dialog .dialog-fixed-header h2 {
+  margin: 0;
+  text-align: center;
+  font: 700 17px/1.2 "Noto Serif SC", "STZhongsong", SimSun, serif;
+  letter-spacing: 5px;
+  color: #e9cf8b;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 0 14px rgba(233, 207, 139, .2);
+}
+.city-intel-dialog .civic-heading > button,
+.city-intel-dialog .dialog-fixed-header > button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0;
+  font-size: 16px !important;
+  line-height: 1;
+  color: #cdbb92;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(160, 140, 90, .4) !important;
+  border-radius: 3px;
+}
+.city-intel-dialog .civic-heading > button:hover {
+  color: #fff2d0;
+  border-color: rgba(214, 186, 120, .75) !important;
+  background: rgba(214, 186, 120, .16);
+}
+
+/* ---------- 横幅：城池画在右，大字城名在左 ---------- */
+.city-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 84px;
+  padding: 8px 14px 7px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 150% at 82% 10%, rgba(58, 78, 96, .5), transparent 62%),
+    linear-gradient(180deg, #101a25 0%, #0a1018 100%);
+}
+/* 城池画：游戏原生 canvas（Rl() 绘制，含阵营旗帜），贴右显示。
+   canvas 是 312x240，城堡实际画在 x∈[12,300]、y∈[24,228]（旗杆更高，
+   从 y≈8 起），四周是透明留白。
+   用百分比定位把"内容区"精确贴到裁切框上，缩放时自动跟随。 */
+.city-hero-art {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin-left: auto;
+  overflow: hidden;
+  height: 94px;
+  width: 187px;
+  pointer-events: none;
+}
+.city-hero-art canvas {
+  position: absolute;
+  /* 内容区左上角对齐裁切框左上角 */
+  left: -4.4%;
+  top: -8.3%;
+  /* 内容区宽高占 canvas 的比例 */
+  width: 105.4%;
+  height: 108.3%;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .55));
+  image-rendering: auto;
+}
+.city-hero-body {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.city-hero-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.city-hero-name h2 {
+  margin: 0;
+  font: 700 27px/1.05 "Noto Serif SC", "STZhongsong", SimSun, serif;
+  letter-spacing: 5px;
+  color: #fdf7ea;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .85);
+}
+.city-hero .city-seal {
+  position: static;
+  writing-mode: horizontal-tb;
+  font: 10px/1.2 "Noto Serif SC", SimSun, serif;
+  letter-spacing: 1px;
+  padding: 3px 5px 4px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: .92;
+  text-shadow: none;
+  white-space: nowrap;
+}
+/* 归属/太守/灾情/邻城：横排一行 */
+.city-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 16px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.city-hero-meta li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 11px;
+  min-width: 0;
+}
+.city-hero-meta .k {
+  color: #b49a63;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.city-hero-meta .v {
+  color: #ece5d2;
+  letter-spacing: .5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.city-hero-meta .v .faction {
+  font-weight: 700;
+}
+.city-hero-meta li.wide .v {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  white-space: normal;
+}
+.city-hero-meta .nb {
+  color: #d6e3ec;
+}
+.city-hero-meta .nb + .nb::before {
+  content: "\00b7";
+  margin-right: 6px;
+  color: #6d7f8d;
+}
+
+/* ---------- 资源横条：6 格一行 ---------- */
+.city-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #1c2833 0%, #141d26 100%);
+  border-top: 1px solid rgba(140, 170, 190, .16);
+  border-bottom: 1px solid rgba(140, 170, 190, .16);
+}
+.city-stats > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 4px;
+  border-right: 1px solid rgba(150, 175, 195, .14);
+}
+.city-stats > div:last-child {
+  border-right: 0;
+}
+.city-stats dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #9db1c0;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+.city-stats dd {
+  margin: 0;
+  font-size: 15px;
+  color: #f2e6c6;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.city-stats dd .city-stock-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted rgba(242, 230, 198, .35);
+  text-underline-offset: 3px;
+}
+.city-stats dd .city-stock-link:hover {
+  color: #ffe6a8;
+}
+
+/* 资源小图标 */
+.resource-icon {
+  width: 13px;
+  height: 13px;
+  position: relative;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6));
+}
+/* 驻军：头盔 */
+.garrison-icon:before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 11px;
+  height: 8px;
+  border-radius: 6px 6px 3px 3px;
+  background: #cbd7e0;
+  border-bottom: 2px solid #8ea0ad;
+}
+.garrison-icon:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 13px;
+  height: 2px;
+  background: #8ea0ad;
+}
+/* 后备兵：旗 */
+.reserve-icon:before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 2px;
+  height: 11px;
+  background: #93bac3;
+}
+.reserve-icon:after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 7px;
+  height: 6px;
+  background: #93bac3;
+  clip-path: polygon(0 0, 100% 12%, 0 42%);
+}
+/* 俘获：锁环 */
+.captive-icon {
+  border: 2px solid #c9a26a;
+  border-radius: 50%;
+}
+.captive-icon:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #c9a26a;
+  border-radius: 50%;
+}
+/* 库藏宝物：箱 */
+.archive-icon {
+  border: 2px solid #c8a878;
+  border-radius: 2px;
+}
+.archive-icon:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 2px;
+  background: #c8a878;
+}
+.archive-icon:after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 3px;
+  height: 2px;
+  background: #c8a878;
+}
+
+/* ---------- 双栏：城内政务 | 驻城武将 ---------- */
+.city-intel-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.city-intel-cols > * {
+  min-width: 0;
+}
+.city-admin {
+  padding: 8px 12px 9px;
+  border-bottom: 1px solid rgba(140, 170, 190, .14);
+}
+/* 右栏武将区。背景必须压过本体规则
+   `:root .game-shell :is(.city-summary, .garrison, ...)`（特异性 0,3,1），
+   否则会留下一块深蓝底，和左栏的绿色系割裂。 */
+:root .game-shell .city-intel-dialog .garrison {
+  padding: 8px 12px 9px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 栏目标题 */
+.city-sect-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+  font: 700 13px/1 "Noto Serif SC", SimSun, serif;
+  letter-spacing: 2px;
+  color: #e6cd92;
+}
+.city-sect-title:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+  background: #d8b45f;
+  box-shadow: 0 0 8px rgba(216, 180, 95, .6);
+}
+.city-sect-title:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  min-width: 10px;
+  background: linear-gradient(90deg, rgba(216, 180, 95, .42), rgba(216, 180, 95, 0));
+}
+.city-sect-count {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .5px;
+  color: #93a7b5;
+}
+
+/* ---------- 城内政务：进度条 ---------- */
+.city-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.city-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+.city-meter-label {
+  color: #9db1c0;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.city-meter-value {
+  color: #f2e6c6;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.city-meter-track {
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+  overflow: hidden;
+}
+.city-meter-track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4f9e8e, #7bc9b4);
+}
+.city-meter.warm .city-meter-track i {
+  background: linear-gradient(90deg, #b98a44, #e0bd76);
+}
+.city-meter-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 1px;
+}
+
+/* ---------- 可搜寻 ---------- */
+.city-search-intel {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(140, 170, 190, .14);
+}
+.city-search-intel h3 {
+  display: none;
+}
+.city-search-intel dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 9px;
+  margin: 0;
+  align-items: baseline;
+}
+.city-search-intel dt {
+  font-size: 11px;
+  color: #b49a63;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.city-search-intel dd {
+  margin: 0;
+  font-size: 11px;
+  color: #e6dfcc;
+  letter-spacing: .5px;
+  word-break: break-all;
+}
+
+/* ---------- 右栏容器：驻城武将 + 可搜寻（上下排） ---------- */
+.city-intel-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 驻城武将：只列名字，顿号分隔（与「可搜索武将」同一风格） */
+.city-intel-dialog .garrison-names {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #e6dfcc;
+  letter-spacing: 1px;
+  word-break: break-word;
+}
+
+/* 「可搜寻」贴在驻城武将下方，左右留出与武将名一致的缩进 */
+:root .city-intel-dialog .city-intel-side .city-search-intel {
+  margin: 6px 12px 0;
+}
+
+
+/* ---------- 驻城武将表 ---------- */
+.garrison-head,
+.city-intel-dialog .officer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 32px 32px 32px 46px;
+  gap: 4px;
+  align-items: center;
+}
+.garrison-head {
+  padding: 0 4px 4px;
+  font-size: 10px;
+  color: #8fa3b0;
+  letter-spacing: .5px;
+  border-bottom: 1px solid rgba(140, 170, 190, .2);
+}
+.garrison-head span:not(:first-child) {
+  text-align: center;
+}
+.city-intel-dialog .officer {
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(140, 170, 190, .1);
+}
+.city-intel-dialog .officer canvas {
+  display: none;
+}
+.city-intel-dialog .officer-info {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "name status" "meta meta" "equip equip";
+  gap: 0 5px;
+  align-items: baseline;
+}
+.city-intel-dialog .officer-info strong {
+  grid-area: name;
+  font: 700 12px/1.25 SimSun, serif;
+  letter-spacing: 1px;
+  color: #f0e4c4;
+  white-space: nowrap;
+}
+.city-intel-dialog .officer-info .officer-status {
+  grid-area: status;
+  font-size: 9px;
+  color: #9db1c0;
+  letter-spacing: 0;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.city-intel-dialog .officer-info .officer-meta {
+  grid-area: meta;
+  font-size: 9px;
+  color: #8fa3b0;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* 属性行不再撑高表格 */
+  line-height: 1.15;
+}
+.city-intel-dialog .officer-info .officer-equipment {
+  grid-area: equip;
+  font-size: 9px;
+  color: #8fa3b0;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+.city-intel-dialog .officer-info .equipment-link {
+  font-size: 9px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  color: #cbb083;
+  text-decoration: underline dotted rgba(203, 176, 131, .5);
+  cursor: pointer;
+}
+.oc-cell {
+  text-align: center;
+  font-size: 11px;
+  color: #e8dfc8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.oc-cell.arm {
+  color: #a8c4d2;
+}
+.oc-cell.loyalty {
+  color: #e2c98d;
+}
+.garrison-body {
+  min-height: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.city-intel-dialog .empty-officers {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 11px;
+  color: #7d92a1;
+  letter-spacing: 2px;
+}
+.city-intel-dialog .garrison-total {
+  display: none;
+}
+.city-intel-dialog .officer-troops {
+  text-align: center;
+  font-size: 11px;
+  color: #e8dfc8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.city-intel-dialog .officer-troops small {
+  display: block;
+  font-size: 8px;
+  color: #7d92a1;
+  margin-top: 1px;
+  letter-spacing: 0;
+}
+
+/* ---------- 侦查按钮 ---------- */
+.city-intel-dialog #scoutCityIntel {
+  display: block;
+  width: auto;
+  min-width: 140px;
+  margin: 10px auto 12px;
+}

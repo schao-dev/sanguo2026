@@ -1,0 +1,760 @@
+/* landscape-fit.css
+   Short landscape (phone held sideways): the map is the only thing in the layout.
+
+   The strategy atlas is a fixed 1830x1260 design canvas and the battle map is a fixed 56px
+   grid, so instead of stretching them to the screen we SCALE the scroll container with CSS
+   `zoom` and let the player drag:
+
+     * `zoom` goes on `.atlas-scroll` / `.map-scroll`, NOT on the map itself, because both games
+       do their pan / centre maths in the map's own CSS pixels (`clientWidth`, `scrollLeft`,
+       `scrollTo`).  Zooming the container keeps every one of those in the same coordinate
+       space, so the game's own panning and centring keep working unchanged;
+     * the container is sized `available / zoom` (in px, by the scripts) so it still fills the
+       screen exactly, with the bottom bar's 30px reserved;
+     * the map keeps its aspect ratio and simply ends up bigger than the viewport, so both axes
+       pan with the finger.
+
+   City markers are sized in real screen pixels through `--nz-uh` (= 1 / zoom) so they stay
+   readable at any zoom. */
+@media (orientation: landscape) {
+
+  /* ---------- shell: no page scrolling, dark backdrop instead of white gaps ---------- */
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: #0b110e;
+  }
+  .game.strategy-game.game-shell,
+  .game.battle-game.game-shell {
+    min-height: 0;
+    max-height: none;
+    height: 100%;
+    padding: 0;
+    background: #0b110e;
+  }
+
+  /* ---------- board / area: the map is the only thing in the layout ---------- */
+  .game.strategy-game.game-shell .strategy-workspace > .strategy-board,
+  .game.battle-game.game-shell .workspace > .battle-area {
+    display: block;
+    position: relative;
+    border: 0;
+    box-shadow: none;
+    background: #0b110e;
+    overflow: hidden;
+  }
+
+  /* ---------- scroll containers: sized in px by landscape-fit.js / battle-bar.js ---------- */
+  .game.strategy-game.game-shell .strategy-workspace > .strategy-board > .atlas-scroll,
+  .game.battle-game.game-shell .workspace > .battle-area > .map-scroll {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+    touch-action: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  /* the map clips its own weather layers (they are counter-scaled back to natural pixels and
+     would otherwise widen the scrollable area) */
+  :root .strategy-game .atlas,
+  .game.battle-game.game-shell .map {
+    overflow: hidden;
+  }
+
+  /* ---------- floating info bar (click-through) ---------- */
+  .game.strategy-game.game-shell .strategy-workspace > .strategy-board > .map-heading,
+  .game.battle-game.game-shell .workspace > .battle-area > .map-heading {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 30;
+    height: 30px;
+    min-height: 30px;
+    padding: 0 calc(8px + env(safe-area-inset-right)) 0 calc(8px + env(safe-area-inset-left));
+    gap: 8px;
+    font-size: 11px;
+    border: 0;
+    box-shadow: none;
+    background: linear-gradient(180deg, rgba(8, 14, 12, .9), rgba(8, 14, 12, .7) 62%, rgba(8, 14, 12, 0));
+    pointer-events: none;
+  }
+  .game-shell .map-heading .map-settings {
+    pointer-events: auto;
+  }
+  .game-shell .map-heading > .game-brand {
+    display: none;
+  }
+  .game-shell .map-heading > p {
+    font-size: 11px;
+  }
+  .game-shell .map-heading .resources {
+    gap: 10px;
+    font-size: 11px;
+  }
+  .game-shell .map-heading .resources b {
+    font-size: 13px;
+    margin-left: 3px;
+  }
+  .game-shell .map-heading .heading-group {
+    gap: 6px;
+  }
+  #settingsToggle {
+    min-height: 24px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .settings-menu {
+    max-height: calc(var(--game-viewport-height, 100vh) - 40px);
+  }
+  .settings-menu > * {
+    min-height: 32px;
+  }
+
+  /* ---------- command dock: invisible full-screen layer, the bars own the buttons ---------- */
+  .game.strategy-game.game-shell .strategy-workspace > .strategy-board > .command-dock,
+  .game.battle-game.game-shell .workspace > .battle-area > .command-dock {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 31;
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    pointer-events: none;
+  }
+  .game-shell .command-dock :is(.strategy-map-footer, .map-footer) {
+    display: none;
+  }
+
+  /* ---------- weather layers: undo the zoom so flakes / rain keep natural pixels ---------- */
+  :root .strategy-game .atlas > .map-rain,
+  :root .strategy-game .atlas > .nz-map-season {
+    transform: scale(calc(1 / var(--nz-s, 1)));
+    transform-origin: 0 0;
+  }
+  .battle-game #map .nz-battle-snow,
+  .battle-game #map .nz-battle-rain,
+  .battle-game #map .nz-battle-sky {
+    transform: scale(calc(1 / var(--nz-bs, 1)));
+    transform-origin: 0 0;
+  }
+
+  /* ---------- city markers: real screen pixels ---------- */
+  :root .strategy-game .city-node {
+    width: calc(var(--nz-city, 40px) * var(--nz-uh, 1));
+    height: calc(var(--nz-city, 40px) * 0.95 * var(--nz-uh, 1));
+    gap: calc(1px * var(--nz-uh, 1));
+  }
+  :root .strategy-game .city-node canvas {
+    width: calc(var(--nz-city, 40px) * 0.72 * var(--nz-uh, 1));
+    height: calc(var(--nz-city, 40px) * 0.55 * var(--nz-uh, 1));
+    filter: none;
+  }
+  :root .strategy-game .city-node .city-name {
+    min-width: 0;
+    min-height: 0;
+    padding: calc(1px * var(--nz-uh, 1)) calc(3px * var(--nz-uh, 1));
+    font-size: calc(var(--nz-city, 40px) * 0.225 * var(--nz-uh, 1));
+    line-height: 1.2;
+    letter-spacing: 0;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  :root .strategy-game .city-node .city-name small {
+    display: none;
+  }
+  :root .strategy-game .city-node.selected::after {
+    top: calc(-12px * var(--nz-uh, 1));
+    padding: calc(1px * var(--nz-uh, 1)) calc(4px * var(--nz-uh, 1));
+    font-size: calc(9px * var(--nz-uh, 1));
+    letter-spacing: 1px;
+    box-shadow: none;
+  }
+  :root .strategy-game .city-node[data-relation="我方"] .city-name::before,
+  :root .strategy-game .city-node[data-relation="敌方"] .city-name::before,
+  :root .strategy-game .city-node[data-relation="中立"] .city-name::before {
+    top: calc(-12px * var(--nz-uh, 1));
+    right: calc(-4px * var(--nz-uh, 1));
+    padding: 0 calc(3px * var(--nz-uh, 1));
+    font-size: calc(9px * var(--nz-uh, 1));
+    line-height: calc(12px * var(--nz-uh, 1));
+  }
+  :root .strategy-game .city-node:focus-visible {
+    outline-offset: calc(3px * var(--nz-uh, 1));
+  }
+  :root .strategy-game .atlas-caption {
+    left: calc(8px * var(--nz-uh, 1));
+    bottom: calc(8px * var(--nz-uh, 1));
+    padding: calc(3px * var(--nz-uh, 1)) calc(7px * var(--nz-uh, 1));
+    font-size: calc(10px * var(--nz-uh, 1));
+    letter-spacing: 2px;
+  }
+
+
+  /* ---------- dialogs: compact + centred for landscape ----------
+     The compact dialog rules in game-theme.css are gated on portrait, so in
+     landscape the dialogs used desktop sizing (302x538 panel glued to the
+     right edge, 25px title, 64px rows).  Re-apply a landscape-appropriate
+     scale here: centred, capped height, readable-but-smaller chrome. */
+  :root dialog.dialog-framed {
+    --nz-dialog-block: 10px;
+    --nz-dialog-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --nz-dialog-max: min(460px, calc(var(--game-viewport-height, 100dvh) - 2 * var(--nz-dialog-block)));
+    max-height: var(--nz-dialog-max) !important;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  :root #newGameDialog {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    width: min(360px, calc(100vw - 2 * var(--nz-dialog-inline))) !important;
+    max-width: min(360px, calc(100vw - 2 * var(--nz-dialog-inline))) !important;
+    --dialog-max-height: var(--nz-dialog-max);
+  }
+  :root #newGameDialog.dialog-framed {
+    height: auto !important;
+    max-height: var(--nz-dialog-max) !important;
+  }
+  :root #newGameDialog .dialog-fixed-header,
+  :root #newGameDialog.choosing-ruler .civic-heading {
+    padding: 8px 12px !important;
+  }
+  :root #newGameDialog .dialog-fixed-header h2,
+  :root #newGameDialog.choosing-ruler .civic-heading h2 {
+    font-size: 17px !important;
+    letter-spacing: 0;
+  }
+  :root #newGameDialog .dialog-scroll-body { padding: 8px 12px; }
+  :root #newGameDialog .dialog-fixed-footer { padding: 6px 12px; }
+  :root #newGameDialog :is(.period-choice, .ruler-choice) {
+    min-height: 34px !important;
+    padding: 4px 8px !important;
+    gap: 8px;
+  }
+  :root .period-choice > strong,
+  :root .ruler-choice strong { font-size: 15px !important; letter-spacing: 1px; }
+  :root .period-choice > span { font-size: 11px !important; padding-right: 8px !important; }
+  :root .new-game-note { font-size: 11px !important; line-height: 1.4 !important; }
+  :root #newGameDialog button { min-height: 34px !important; }
+
+  /* generic civic dialog chrome */
+  :root .civic-inner { padding: 10px 14px !important; }
+  :root .civic-heading { padding-bottom: 8px !important; margin-bottom: 8px !important; }
+  :root .civic-heading h2 { font-size: 18px !important; }
+  :root dialog.dialog-framed .dialog-fixed-header { padding: 8px 14px !important; }
+  :root dialog.dialog-framed .dialog-fixed-header h2 { font-size: 18px !important; }
+  :root dialog.dialog-framed .dialog-scroll-body { padding: 8px 14px; }
+  :root dialog.dialog-framed .dialog-fixed-footer { padding: 6px 14px; }
+  :root dialog.dialog-framed button { min-height: 34px; }
+
+  /* add-officer / add-equip dialogs */
+  :root .add-officer-dialog .ao-form label { font-size: 12px; }
+  :root .add-officer-dialog .ao-form input,
+  :root .add-officer-dialog .ao-form select { font-size: 12px; padding: 3px 6px; }
+  :root .add-officer-dialog .ao-entry { font-size: 11px; }
+
+
+  /* ---------- menus: smaller windows, smaller buttons, readable fonts ---------- */
+  :root #modal.handbook-dialog { max-width: 480px !important; }
+  :root .add-officer-dialog { max-width: 480px !important; width: 480px !important; }
+  :root #cityIntel.dialog-framed { max-width: 400px !important; }
+
+  /* close (x) button: was 44x44 @23px -> 30x30 @18px */
+  :root dialog.dialog-framed .dialog-fixed-header > button,
+  :root .civic-heading > button {
+    width: 30px !important; height: 30px !important; min-height: 30px !important;
+    font-size: 18px !important; line-height: 1 !important;
+  }
+  /* action buttons: shorter but with a readable font (was 35-44px @11-12px) */
+  :root dialog.dialog-framed .dialog-fixed-footer button,
+  :root .new-game-actions button,
+  :root #modalActions button,
+  :root .civic-heading > button:not(:first-child),
+  :root .add-officer-dialog button {
+    min-height: 30px !important;
+    height: auto !important;
+    padding-block: 4px !important;
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+  }
+  /* mod: 难度按钮不再压缩 —— 由 strategy.css 的 choosing-difficulty 规则统一控制大小与排布 */
+  :root .difficulty-choice,
+  :root #difficultyChoices button {
+    min-height: 56px !important; height: auto !important;
+    padding-block: 12px !important;
+    font-size: 18px !important;
+  }
+  /* ---------- v0.36.30: header TEXT buttons must not become 30px icon boxes ----------
+     The blanket `.civic-heading > button` rule above is for the injected "x"; it
+     also shrank #backToPeriods / #aoSkip / #eqSkip, whose labels need 46-62px.
+     Two-ID selectors outrank that rule and `#newGameDialog button`'s min-height. */
+  :root #newGameDialog #backToPeriods,
+  :root #addOfficerDialog #aoSkip,
+  :root #addEquipDialog #eqSkip {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* ---------- battle tiles: the game draws them at 56px, the zoom does the rest ---------- */
+  .battle-game .tile .sprite {
+    height: 78%;
+    width: auto;
+    aspect-ratio: 36 / 42;
+  }
+  .battle-game .unit-name {
+    font-size: 10px;
+    line-height: 13px;
+    padding: 0 2px;
+  }
+  .battle-game .state-label {
+    bottom: 19px;
+  }
+  .battle-game .target-label {
+    right: 1px;
+    top: 1px;
+    min-width: 14px;
+    height: 14px;
+    line-height: 12px;
+    font-size: 9px;
+  }
+  .game-shell .map-tag {
+    right: auto;
+    left: calc(8px + env(safe-area-inset-left));
+    top: calc(36px + env(safe-area-inset-top));
+    bottom: auto;
+    padding: 3px 7px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  /* ---------- v0.36.31: selection dialogs use the full vertical space ----------
+     Every choice dialog now spans almost the whole short-landscape viewport;
+     header / rows / buttons are tightened so more options stay on screen. */
+  :root dialog.dialog-framed {
+    --nz-dialog-block: 3px;
+    --nz-dialog-max: calc(var(--game-viewport-height, 100dvh) - 2 * var(--nz-dialog-block));
+    --dialog-row-height: 26px;
+    --dialog-text-size: 11px;
+    --dialog-field-size: 12px;
+    max-height: var(--nz-dialog-max) !important;
+  }
+  :root :is(#newGameDialog, #saveManager, #civicDialog, #cityIntel, #globalIntel, #unitIntel).dialog-framed {
+    height: var(--nz-dialog-max) !important;
+    max-height: var(--nz-dialog-max) !important;
+  }
+  :root dialog.dialog-framed .dialog-scroll-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  :root #newGameDialog .period-choices,
+  :root #newGameDialog .ruler-choices {
+    max-height: none !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  /* header: shorter padding, smaller title */
+  :root dialog.dialog-framed .dialog-fixed-header,
+  :root #newGameDialog .dialog-fixed-header,
+  :root .civic-heading {
+    padding-block: 2px !important;
+  }
+  :root dialog.dialog-framed .dialog-fixed-header h2,
+  :root #newGameDialog .dialog-fixed-header h2,
+  :root .civic-heading h2,
+  :root #saveManager.dialog-framed .dialog-fixed-header h2 {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  :root dialog.dialog-framed .dialog-fixed-footer,
+  :root #newGameDialog .dialog-fixed-footer {
+    padding-block: 3px !important;
+  }
+  /* buttons: 26px tall, 11px type */
+  :root dialog.dialog-framed .dialog-fixed-footer button,
+  :root .new-game-actions button,
+  :root #modalActions button,
+  :root .civic-heading > button:not(:first-child),
+  :root .add-officer-dialog button,
+  :root #newGameDialog button {
+    min-height: 26px !important;
+    height: auto !important;
+    padding-block: 2px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+  :root #newGameDialog #backToPeriods,
+  :root #addOfficerDialog #aoSkip,
+  :root #addEquipDialog #eqSkip {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11px !important;
+    padding: 0 8px !important;
+  }
+  :root dialog.dialog-framed .dialog-fixed-header > button,
+  :root .civic-heading > button {
+    width: 24px !important; height: 24px !important; min-height: 24px !important;
+    font-size: 14px !important;
+  }
+  /* option rows: shorter so more fit */
+  :root #newGameDialog :is(.period-choice, .ruler-choice) {
+    min-height: 26px !important;
+    padding: 2px 6px !important;
+  }
+  :root .period-choice > strong,
+  :root .ruler-choice strong { font-size: 12px !important; }
+  /* mod: 极短横屏下适度缩小，但保持按钮可点、可辨识 */
+  :root .difficulty-choice,
+  :root #difficultyChoices button {
+    min-height: 44px !important;
+    padding-block: 8px !important;
+    font-size: 16px !important;
+  }
+  /* plain (non-framed) dialogs: same full-height + compact chrome */
+  :root dialog.info-dialog,
+  :root dialog.map-overview-dialog {
+    max-height: calc(var(--game-viewport-height, 100dvh) - 6px) !important;
+  }
+  :root .info-dialog .info-heading h2,
+  :root .modal-inner h2 { font-size: 14px !important; }
+  :root .info-dialog .actions button { min-height: 26px !important; font-size: 11px !important; }
+
+  /* ---------- v0.36.32: city command panel (搜寻/招降/太守/宴请/处斩/流放…)
+     The panel uses strategy.css' loose desktop rows in landscape (36px rows,
+     71px header), so the prisoner list cannot show all entries.  Hide the
+     redundant "city · command" title, move × onto the tab row, and use the
+     same 26px rhythm as the period picker. ---------- */
+  :root #civicDialog.civic-command-dialog.dialog-framed {
+    height: 100% !important;
+    max-height: var(--nz-dialog-max) !important;
+  }
+  /* header becomes a single row: [×] [搜寻 招降 太守 …] */
+  :root #civicDialog.civic-command-dialog .civic-heading.with-command-nav,
+  :root #civicDialog.civic-command-dialog .dialog-fixed-header.with-command-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-height: 0 !important;
+    padding: 3px 8px !important;
+    margin: 0 !important;
+  }
+  /* drop the "濮阳 · 招降" eyebrow + h2 block */
+  :root #civicDialog.civic-command-dialog .civic-heading > div:first-child,
+  :root #civicDialog.civic-command-dialog .dialog-fixed-header > div:first-child {
+    display: none !important;
+  }
+  /* close button first, on the same line as the tabs */
+  :root #civicDialog.civic-command-dialog .dialog-fixed-header > button {
+    order: -1 !important;
+    flex: 0 0 auto !important;
+  }
+  :root #civicDialog.civic-command-dialog .city-command-nav {
+    flex: 1 1 auto !important;
+    grid-column: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(var(--command-count, 6), minmax(0, 1fr));
+    gap: 4px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  /* 26px rows everywhere in the panel, matching the period picker */
+  :root #civicDialog.civic-command-dialog :is(.officer-picker-head, .officer-picker-row) {
+    box-sizing: border-box !important;
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 2px 6px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  :root #civicDialog.civic-command-dialog .officer-picker-heading strong {
+    font-size: 12px !important;
+  }
+  :root #civicDialog.civic-command-dialog :is(.city-command-nav button,
+      .dialog-fixed-footer button, .month-actions button,
+      .dialog-scroll-body button, #commandForm button) {
+    box-sizing: border-box !important;
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 2px 4px !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  /* the primary confirm button is the one thumb target — keep it a touch taller */
+  :root #civicDialog.civic-command-dialog .dialog-fixed-footer .command-confirm {
+    min-height: 30px !important;
+    height: 30px !important;
+    font-size: 12px !important;
+  }
+  :root #civicDialog.civic-command-dialog .compact-resources {
+    padding: 3px 8px !important;
+    gap: 10px !important;
+    font-size: 11px !important;
+  }
+  :root #civicDialog.civic-command-dialog .dialog-scroll-body {
+    padding: 5px 8px !important;
+  }
+  :root #civicDialog.civic-command-dialog .command-settings-heading,
+  :root #civicDialog.civic-command-dialog .command-preview {
+    font-size: 11px !important;
+    padding: 3px 5px !important;
+  }
+  /* the confirm button stay pinned to the bottom of the full-height panel */
+  :root #civicDialog.civic-command-dialog .dialog-fixed-footer {
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+  }
+
+  /* v0.36.34: persuade wizard —俘虏列表占满宽度，紧凑行高 */
+  :root #civicDialog.persuade-wizard .dialog-scroll-body form#commandForm,
+  :root #civicDialog.persuade-wizard #commandForm {
+    display: block !important;
+    width: 100% !important;
+  }
+  :root #civicDialog.persuade-wizard #commandRoster {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  :root #civicDialog.persuade-wizard #commandRoster .officer-picker-row,
+  :root #civicDialog.persuade-wizard #commandRoster .officer-picker-head {
+    min-width: 0 !important;
+    width: 100% !important;
+    grid-template-columns: 1.4fr repeat(6, minmax(0, 1fr)) !important;
+  }
+  :root #civicDialog.persuade-wizard #commandRoster .captive-row {
+    cursor: pointer;
+  }
+  /* 招降武将选择弹窗：列表占满、紧凑 */
+  :root dialog.persuade-officer-dialog {
+    --nz-dialog-block: 3px;
+    --nz-dialog-max: calc(var(--game-viewport-height, 100dvh) - 2 * var(--nz-dialog-block));
+    max-height: var(--nz-dialog-max) !important;
+  }
+  :root dialog.persuade-officer-dialog .dialog-scroll-body {
+    padding: 4px 8px !important;
+  }
+  :root dialog.persuade-officer-dialog #persuadeOfficerRoster .officer-picker-row,
+  :root dialog.persuade-officer-dialog #persuadeOfficerRoster .officer-picker-head {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    grid-template-columns: minmax(70px, 1.4fr) repeat(5, minmax(0, 1fr)) !important;
+  }
+  :root dialog.persuade-officer-dialog .officer-picker-status {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  :root dialog.persuade-officer-dialog .persuade-officer-hint {
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+    margin: 0 !important;
+  }
+  :root dialog.persuade-officer-dialog #persuadeBest {
+    width: auto !important;
+    min-width: 76px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+  :root #civicDialog.persuade-wizard .persuade-actions button {
+    min-width: 120px !important;
+  }
+
+  /* v0.36.34: 军政记录页与其他弹窗统一宽度/高度/字体/行高 */
+  :root dialog.civic-journal-dialog.dialog-framed {
+    width: min(94vw, 1100px) !important;
+    max-width: min(94vw, 1100px) !important;
+    height: 100% !important;
+    max-height: var(--nz-dialog-max) !important;
+  }
+  :root dialog.civic-journal-dialog .dialog-scroll-body {
+    padding: 4px 8px !important;
+  }
+  :root dialog.civic-journal-dialog :is(.journal-categories, .journal-modes) button,
+  :root dialog.civic-journal-dialog .journal-modes button {
+    box-sizing: border-box !important;
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    min-width: 0 !important;
+  }
+  :root dialog.civic-journal-dialog .journal-categories {
+    grid-auto-columns: minmax(64px, 1fr) !important;
+    gap: 4px !important;
+  }
+  :root dialog.civic-journal-dialog .journal-filters {
+    gap: 4px !important;
+    padding: 4px 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+  }
+  :root dialog.civic-journal-dialog .journal-categories,
+  :root dialog.civic-journal-dialog .journal-options {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  :root dialog.civic-journal-dialog .journal-month-filter {
+    font-size: 11px !important;
+  }
+  :root dialog.civic-journal-dialog .journal-month {
+    margin-bottom: 6px !important;
+  }
+  :root dialog.civic-journal-dialog .journal-month h3,
+  :root dialog.civic-journal-dialog .journal-list li {
+    padding-block: 3px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  :root dialog.civic-journal-dialog .journal-list li {
+    gap: 6px !important;
+  }
+  :root dialog.civic-journal-dialog .journal-badge {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+  :root dialog.civic-journal-dialog :is(.journal-transfers, .journal-event) {
+    margin-bottom: 6px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  :root dialog.civic-journal-dialog :is(.journal-transfers, .journal-event) summary {
+    min-height: 0 !important;
+    font-size: 11px !important;
+  }
+
+  /* v0.36.35: keep the full-height civic dialog body flexible so its fixed
+     action row (推进月份 / 军政记录 / 指令确认) sits at the very bottom. */
+  :root #civicDialog.dialog-framed > .dialog-layout {
+    height: 100% !important;
+    max-height: none !important;
+  }
+  :root #civicDialog.dialog-framed .dialog-fixed-footer {
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+  }
+}
+
+/* v0.36.39: officer avatars in every roster row. 24 real portraits (by officer
+   name) plus a faction-tinted initial for the rest, matching the existing
+   redrawn portrait palette. */
+.officer-picker-heading .officer-avatar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8b7a4b;
+  border-radius: 2px;
+  background: #202d30;
+  color: #e8c979;
+  font: 700 12px/1 SimSun, serif;
+  overflow: hidden;
+}
+.officer-picker-heading .officer-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.officer-picker-heading .officer-avatar[data-tone="wei"] { background: #0b1930; }
+.officer-picker-heading .officer-avatar[data-tone="shu"] { background: #0a251c; }
+.officer-picker-heading .officer-avatar[data-tone="wu"]  { background: #2d0b15; }
+.officer-picker-heading .officer-avatar[data-tone="qun"] { background: #20132f; }
+
+/* keep the officer picker inside the viewport; the footer button stays visible */
+dialog.persuade-officer-dialog {
+  box-sizing: border-box !important;
+  max-width: 96vw !important;
+}
+/* v0.36.36: the text button in the persuade picker must not inherit the
+   square 44px close-button sizing in portrait either. */
+dialog.persuade-officer-dialog #persuadeBest {
+  width: auto !important;
+  min-width: 76px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root .officer-picker-heading .officer-avatar {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* v0.36.39: current officer portrait in the battle bottom strip */
+.battle-game .nz-officer-avatar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8b7a4b;
+  border-radius: 2px;
+  background: #202d30;
+  color: #e8c979;
+  font: 700 13px/1 SimSun, serif;
+  overflow: hidden;
+}
+.battle-game .nz-officer-avatar[hidden] { display: none !important; }
+.battle-game .nz-officer-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.battle-game .nz-officer-avatar[data-tone="wei"] { background: #0b1930; }
+.battle-game .nz-officer-avatar[data-tone="shu"] { background: #0a251c; }
+.battle-game .nz-officer-avatar[data-tone="wu"]  { background: #2d0b15; }
+.battle-game .nz-officer-avatar[data-tone="qun"] { background: #20132f; }
+.battle-game .nz-bar-unit.is-empty .nz-officer-avatar { display: none !important; }
+/* 头像右侧的名字：仅三国战纪模式显示（见 sanguo-story.css） */
+.battle-game .nz-officer-name { display: none; }

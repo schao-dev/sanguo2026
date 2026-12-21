@@ -1,0 +1,202 @@
+{
+  "size": 128,
+  "maxBytes": 20000,
+  "format": "PNG",
+  "colors": 256,
+  "transparency": true,
+  "hdBackup": "docs/portrait-redraw-v2-hd",
+  "files": [
+    {
+      "file": "1.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2399002,
+      "bytes": 7975,
+      "sha256": "d3dbece196cf28a5a3bfad471af24a81c84dca3e7a215b8860d63aa1b9525e72"
+    },
+    {
+      "file": "126.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2355982,
+      "bytes": 7701,
+      "sha256": "4f2e42eec3dcb5f4d1e4ba2d7f279b0ff04e3fae2b8736cc1db8f4329f74e03b"
+    },
+    {
+      "file": "13.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2084547,
+      "bytes": 7464,
+      "sha256": "fc2d2043978e1a183e3c154bbbc8c0396a501815ff404226ab43ab9bc4a94e0f"
+    },
+    {
+      "file": "137.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2495319,
+      "bytes": 7781,
+      "sha256": "a2970a2fd76248384da6d450d1d33732d5856a3e47a563c38ab066abf6db549f"
+    },
+    {
+      "file": "147.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2504609,
+      "bytes": 7739,
+      "sha256": "9a73a8c9376cb1b6e2e4d8e75c66d5e370f8f8d45c174e0f963e636f49524326"
+    },
+    {
+      "file": "157.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2299638,
+      "bytes": 7563,
+      "sha256": "e61f115c7a0f7d9018350630f1127cea28d4f8d6a04e1fe8ff76357aa6dc3a82"
+    },
+    {
+      "file": "166.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2836985,
+      "bytes": 9475,
+      "sha256": "08df1315f6a78ad5bf9cb38aabfbe612e23881c5748d5620948f521d1d45786f"
+    },
+    {
+      "file": "171.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 1805686,
+      "bytes": 6412,
+      "sha256": "761649d483fceafd62e877f47b440382155c20bb86ff08b031f72b8984a7d3a0"
+    },
+    {
+      "file": "179.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2413333,
+      "bytes": 8308,
+      "sha256": "d8bdf3121ecd66946a2fb60641aadc19021292bfb11b40281dccbaf5369d8212"
+    },
+    {
+      "file": "184.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2453120,
+      "bytes": 8345,
+      "sha256": "ea5d98d7fbfe4188cdab5366da325f8e0c9c3a4372eb9426334b372884fef714"
+    },
+    {
+      "file": "194.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2445005,
+      "bytes": 8390,
+      "sha256": "07389ce4d8234524368b683d23da972a4a8d3b1ab1acd9d049bf88edd0973deb"
+    },
+    {
+      "file": "2.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2531872,
+      "bytes": 7718,
+      "sha256": "ed2e1515349a6319f1d9caa9c454e5c6b44a3acaa1293e9f09ab771d1c73c63e"
+    },
+    {
+      "file": "20.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2686390,
+      "bytes": 8746,
+      "sha256": "3f7f13aa17b090145f6f88db5838d56cac90d6fe00553ec1dceb7cd18e24ab23"
+    },
+    {
+      "file": "22.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2908800,
+      "bytes": 9354,
+      "sha256": "5669f3d36a54d04bcad14572234621b74609254ae549e647a533021ea802924b"
+    },
+    {
+      "file": "249.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2398439,
+      "bytes": 7421,
+      "sha256": "8f0547c1810e5123eeff7f28d63bc9467ea673b74a1c31c27f14a5872a07f833"
+    },
+    {
+      "file": "308.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2530363,
+      "bytes": 9156,
+      "sha256": "0c60b7969c9f7cfcb58807a7282c215b3362dc2c2ad0a6749fc644807286117a"
+    },
+    {
+      "file": "52.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2812470,
+      "bytes": 8459,
+      "sha256": "76255d1d846834804095d089aabc528e2505429acb307abfe142305112ec0371"
+    },
+    {
+      "file": "55.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2464967,
+      "bytes": 8604,
+      "sha256": "4ab1b6d875ad3d349c6c556f4ace81531b09e091afc481aa50f6c0d0ec8880cf"
+    },
+    {
+      "file": "57.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 3204708,
+      "bytes": 9607,
+      "sha256": "72b558112335775aed6676a5b980d6e65893ee0232f32fd79bfc040058942796"
+    },
+    {
+      "file": "73.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2342371,
+      "bytes": 7912,
+      "sha256": "ef6b2d03de979c10651c4044a972304b9860ae5a90ee0078dfddb36d27aa2364"
+    },
+    {
+      "file": "87.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2779288,
+      "bytes": 9082,
+      "sha256": "98f7376e9e5a1fd7d3bc5b912f05dfd9f5b69dd4a6bd503e6df17a82b2d11292"
+    },
+    {
+      "file": "89.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2525661,
+      "bytes": 8180,
+      "sha256": "2bba0810552bd872d2623c1d4c6ebeb8f7373aee1298d4348f98b9754ee65a82"
+    },
+    {
+      "file": "90.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2869208,
+      "bytes": 8828,
+      "sha256": "c37b7544e3bcd577d4d7440f3d9d8c2b8dc6d67803f453400671c1151d7fe03c"
+    },
+    {
+      "file": "96.png",
+      "width": 128,
+      "height": 128,
+      "originalBytes": 2690823,
+      "bytes": 8967,
+      "sha256": "4ad70ba020a055850c71c2395a7ab9a2f32c211a370b4455c7a189345544b26f"
+    }
+  ]
+}

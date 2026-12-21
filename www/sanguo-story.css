@@ -1,0 +1,646 @@
+/* 三国战纪 · 选将与战斗 HUD */
+/* 人遁书火柱持续特效图层：与 battleEffects 同款定位，覆盖整个战场 */
+#sanguoFireLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  image-rendering: pixelated;
+}
+
+.sanguo-story-dialog .sanguo-stage-name {
+  margin: .35rem 0 .2rem;
+  font-weight: 700;
+  color: #e8c66a;
+  letter-spacing: .04em;
+}
+/* 关卡选择：测试模式全部关卡开放 */
+.sanguo-progress-line {
+  margin: .25rem 0 .4rem;
+  color: #cbb680;
+  font-size: .85rem;
+}
+.sanguo-carry-line {
+  margin: .35rem 0;
+  color: #a9d8b4;
+  font-size: .82rem;
+}
+.sanguo-stage-grid {
+  display: grid;
+  /* 宽屏 4 列（8 关两行放下），窄屏自动回落到 2 列 */
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: .5rem;
+  margin: .5rem 0;
+}
+.sanguo-stage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .15rem;
+  padding: .5rem .6rem;
+  border: 2px solid #6b5a35;
+  border-radius: .5rem;
+  background: linear-gradient(180deg, #2b2a26, #20201d);
+  color: #f0e4c0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .1s;
+}
+.sanguo-stage-card:hover { border-color: #d8b45c; box-shadow: 0 0 10px rgba(255,201,72,.3); }
+.sanguo-stage-card:active { transform: scale(.98); }
+.sanguo-stage-card strong { color: #f4d783; font-size: .95rem; }
+.sanguo-stage-card small {
+  color: #b9ae90; font-size: .76rem; line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* 选关阶段：加宽面板 + 自适应列数，让 9 个关卡尽量一屏放下 */
+:root dialog.sanguo-story-dialog:not(.sanguo-pick-full) {
+  width: min(760px, calc(100vw - 24px)) !important;
+  max-width: min(760px, calc(100vw - 24px)) !important;
+}
+:root .sanguo-story-dialog:not(.sanguo-pick-full) .sanguo-stage-grid {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+:root .sanguo-story-dialog:not(.sanguo-pick-full) .sanguo-stage-card {
+  padding: .35rem .5rem;
+}
+.sanguo-stage-card.is-cleared { border-color: #4e8b5a; }
+.sanguo-stage-cleared {
+  align-self: flex-end;
+  color: #8fd39b;
+  font-size: .68rem;
+  font-style: normal;
+}
+.sanguo-pick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin: .2rem 0 .4rem;
+}
+.sanguo-pick-head .sanguo-stage-name { margin: 0; }
+.sanguo-pick-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: .1rem 0 .15rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.78));
+  color: #ffe9a8;
+  font-size: .72rem;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.sanguo-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .5rem 0;
+}
+.sanguo-pick-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border: 2px solid #6b5a35;
+  border-radius: .5rem;
+  background: linear-gradient(180deg, #2b2a26, #20201d);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s, transform .1s;
+}
+.sanguo-pick-card:hover { border-color: #d8b45c; }
+.sanguo-pick-card:active { transform: scale(.97); }
+.sanguo-pick-card .sanguo-pick-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: .35rem;
+  image-rendering: pixelated;
+}
+.sanguo-pick-card.is-picked {
+  border-color: #ffd964;
+  box-shadow: 0 0 0 2px rgba(255,217,100,.55), 0 0 12px rgba(255,201,72,.7);
+}
+/* 用户要求：选中只做边框高亮，不再显示打勾 */
+.sanguo-chosen-tag {
+  display: inline-block;
+  margin: .15rem .3rem .15rem 0;
+  padding: .15rem .5rem;
+  border: 1px solid #8a6d33;
+  border-radius: 1rem;
+  background: #332b1a;
+  color: #f2d98a;
+  font-size: .8rem;
+}
+
+/* 战斗内 HUD：四角武将血条+怒气 / 道具栏 / BOSS 血条 */
+.sanguo-hud { position: absolute; z-index: 36; pointer-events: none; }
+.sanguo-hud button { pointer-events: auto; }
+/* HUD 根容器铺满战场：四角卡片以此为定位基准，分别落到左上/右上/左下/右下 */
+.sanguo-hud-root {
+  position: absolute; inset: 0;
+  z-index: 36; pointer-events: none;
+}
+
+/* 四角我方武将卡片：名字 + (血条/怒气槽叠列) + 怒气点；无黑框底色
+   血条+怒气槽两条合计高度 = 名字行高；两条等宽，怒气槽比血条细一点 */
+.sg-hero-card {
+  --sg-name-h: .76rem; /* 名字 .68rem/1.1 的行高 = 血条+怒气槽的合计高度 */
+  position: absolute;
+  width: auto; max-width: 17rem; min-width: 0;
+  padding: .12rem .3rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: opacity .3s, filter .3s;
+}
+/* 上下血条紧贴顶部菜单栏(30px)下沿 / 底部菜单栏(30px)上沿，不留缝隙 */
+.sg-corner-tl { left: .4rem; top: calc(env(safe-area-inset-top) + 30px); }
+.sg-corner-tr { right: .4rem; top: calc(env(safe-area-inset-top) + 30px); }
+.sg-corner-bl { left: .4rem; bottom: calc(env(safe-area-inset-bottom) + 30px); }
+.sg-corner-br { right: .4rem; bottom: calc(env(safe-area-inset-bottom) + 30px); }
+.sg-hero-card.dead { filter: grayscale(1); opacity: .45; }
+/* 鱼鬣衣隐身：半透明白蓝描边 + 头像上“隐”标记 */
+.sg-hero-card.cloaked { filter: drop-shadow(0 0 3px #7fd7ff); }
+.sg-hero-card.cloaked .sg-hero-avatar { border-color: #9fe8ff; }
+.sg-hero-card.cloaked .sg-hero-avatar::after {
+  content: "隐";
+  position: absolute; right: -.18rem; bottom: -.14rem;
+  padding: 0 .1rem; border-radius: .12rem;
+  background: #1d5a80; color: #dff4ff; font-size: .5rem;
+  border: 1px solid #9fe8ff;
+}
+.sg-hero-head {
+  display: flex; align-items: center; gap: .35rem;
+  white-space: nowrap;
+}
+/* 武将头像：替代原文字姓名，方形裁剪 */
+.sg-hero-avatar {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.05rem; height: 1.05rem;
+  border: 1px solid #c9a441; border-radius: 2px;
+  background: #2a2016; overflow: visible;
+  color: #f7ecd0; font: 700 .6rem/1 "Noto Sans SC","Microsoft YaHei",sans-serif;
+  box-shadow: 0 1px 3px #000;
+}
+.sg-hero-avatar img {
+  width: 100%; height: 100%;
+  border-radius: 1px; object-fit: cover; display: block;
+}
+/* 爆气：头像左上角“怒”角标（隐身“隐”角标用 ::after，两者可共存） */
+.sg-hero-card.sanguo-burst .sg-hero-avatar::before {
+  content: "怒";
+  position: absolute; left: -.18rem; top: -.18rem;
+  z-index: 2;
+  padding: 0 .1rem; border-radius: .12rem;
+  background: #1b3fbf; color: #eaf2ff; font-size: .5rem;
+  border: 1px solid #6fa8ff;
+  box-shadow: 0 0 4px rgba(80,140,255,.8);
+}
+/* 怒气点：黄色；有怒气时闪烁（频率加快） */
+.sg-hero-dots { flex: 0 0 auto; display: inline-flex; gap: .12rem; margin-left: .05rem; }
+.sg-hero-dots i {
+  display: inline-block; width: .5rem; height: .5rem;
+  border: 1px solid #c9a441; border-radius: 50%;
+  background: rgba(20,16,10,.75);
+}
+.sg-hero-dots i.on {
+  background: radial-gradient(circle at 35% 30%, #fffb8f, #e2ca5a 60%, #b8a23c);
+  box-shadow: 0 0 6px #e2ca5a, 0 0 2px #fff;
+  animation: sgRageBlink .3s ease-in-out infinite alternate;
+}
+@keyframes sgRageBlink {
+  from { opacity: 1; box-shadow: 0 0 6px #e2ca5a, 0 0 2px #fff; }
+  to   { opacity: .3; box-shadow: 0 0 2px #e2ca5a; }
+}
+/* 血条 + 怒气槽的叠列容器：决定两条的共同宽度；总高锁定为名字行高 */
+.sg-hero-bars {
+  flex: 1 1 13rem; min-width: 8rem;
+  display: flex; flex-direction: column; gap: .08rem;
+  height: var(--sg-name-h, .88rem);
+  justify-content: space-between;
+}
+/* 血条：与 BOSS 血条同款街机方形白边（绿=当前血量，红底=已损失血量），满血全绿、掉血露红、全红即阵亡 */
+.sg-hero-hp-track {
+  position: relative; width: 100%; flex: 1 1 auto; min-height: 0; height: 60%;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: #ff1905; overflow: hidden;
+  box-sizing: border-box;
+}
+.sg-hero-hp-track i {
+  display: block; height: 100%; width: 100%;
+  background: #01fb28;
+  transition: width .25s ease-out;
+}
+/* 怒气槽：紧贴血条下方，宽度与血条一致（同一容器 100%），比血条细一点
+   无怒气为黑灰空槽(#575b59)，有怒气填橙(#f37603)，与参考图一致 */
+.sg-hero-rage-track {
+  position: relative; display: block; width: 100%; flex: 0 0 auto; height: 32%;
+  border-radius: .25rem;
+  background: #575b59; overflow: hidden;
+}
+.sg-hero-rage-track i {
+  display: block; height: 100%; width: 0;
+  background: #f37603;
+  transition: width .2s ease-out;
+}
+.sanguo-itembar { right: .4rem; bottom: 2.35rem; display: flex; gap: .3rem; }
+.sanguo-itembar button {
+  padding: .3rem .65rem;
+  border: 1px solid #7a6438;
+  border-radius: .35rem;
+  background: rgba(28,24,16,.9);
+  color: #f0d98a;
+  font: inherit; font-size: .82rem;
+  cursor: pointer;
+}
+.sanguo-itembar button:hover { border-color: #e0bd63; background: rgba(60,48,24,.95); }
+/* hidden 必须真正隐藏：作者样式的 display:flex 会盖过浏览器默认 [hidden]{display:none} */
+.sanguo-bossbar[hidden] { display: none !important; }
+.sanguo-bossbar {
+  /* 上移到下方武将卡片怒气点上方，避免遮住怒气点（原 2.6rem 会压住底部卡片） */
+  left: 50%; bottom: calc(env(safe-area-inset-bottom) + 3.4rem); top: auto;
+  transform: translateX(-50%);
+  width: min(52%, 32rem);
+  display: flex; align-items: center; gap: .45rem;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* BOSS 头像：放在 BOSS 名字/血条前面（同一行最左），与四角武将头像风格一致 */
+.sanguo-bossbar .sanguo-boss-avatar {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.15rem; height: 1.15rem;
+  border: 1px solid #d8a63c; border-radius: 2px;
+  background: #2a2016; overflow: hidden;
+  color: #ffe0a0; font: 700 .7rem/1 "Noto Sans SC","Microsoft YaHei",sans-serif;
+  box-shadow: 0 1px 3px #000, 0 0 4px rgba(216,166,60,.4);
+}
+.sanguo-bossbar .sanguo-boss-avatar img {
+  width: 100%; height: 100%;
+  border-radius: 1px; object-fit: cover; display: block;
+}
+/* BOSS 名字放到头像后面、血条前面（同一行） */
+.sanguo-bossbar .sanguo-boss-name {
+  flex: 0 0 auto; margin: 0;
+  color: #ffd9a0; font-size: .85rem;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000, 0 0 8px rgba(0,0,0,.9);
+}
+.sanguo-bossbar .sanguo-boss-track {
+  flex: 1 1 auto; min-width: 0;
+  height: .65rem;
+  /* 街机式方形血条：白色外框 + 红色底 + 绿色填充，色值取自参考截图 */
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: #ff1905;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.sanguo-bossbar .sanguo-boss-fill {
+  height: 100%; width: 100%;
+  background: #01fb28;
+  transition: width .25s;
+}
+/* 武将兵力条沿用同一套街机配色，仅三国战纪模式生效，不影响其它模式 */
+html.sanguo-mode .unit-meter > .bar {
+  height: .55rem;
+  margin-top: .28rem;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: #ff1905;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html.sanguo-mode .unit-meter > .bar i {
+  background: #01fb28;
+}
+.sanguo-item-menu {
+  position: absolute; right: .4rem; bottom: 4.6rem;
+  /* 菜单挂在 pointer-events:none 的 hud-root 下，必须自行恢复可点击，
+     否则背包按钮能打开面板、但面板内道具按钮点不动（道具“无法使用”）。 */
+  pointer-events: auto;
+  z-index: 60;
+  min-width: 11rem;
+  padding: .35rem;
+  border: 1px solid #8a6d33;
+  border-radius: .45rem;
+  background: rgba(24,21,15,.96);
+  box-shadow: 0 6px 22px rgba(0,0,0,.5);
+}
+.sanguo-item-menu button {
+  display: flex; align-items: center; gap: .4rem; width: 100%;
+  padding: .4rem .6rem;
+  border: 0; border-radius: .25rem;
+  background: transparent; color: #efe4c8;
+  text-align: left; font: inherit; font-size: .85rem;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sanguo-item-menu button .sanguo-item-icon {
+  width: 1.9rem; height: 1.3rem; object-fit: contain;
+  image-rendering: pixelated; flex: none;
+}
+.sanguo-item-menu button:hover { background: #453719; }
+.sanguo-item-empty { padding: .35rem .5rem; color: #bdae86; font-size: .8rem; }
+.sanguo-item-menu button:disabled { opacity: .4; cursor: default; }
+/* ---------- 道具掉落确定弹窗（必须点确定才消失） ---------- */
+dialog.sanguo-drop-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 86vw);
+  max-width: 86vw;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #d8b45c;
+  border-radius: .6rem;
+  background: linear-gradient(180deg, #2b2a26, #1d1d1a);
+  color: #f0e4c0;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.6), 0 12px 40px rgba(0,0,0,.7);
+  z-index: 200;
+}
+dialog.sanguo-drop-dialog::backdrop { background: rgba(0,0,0,.6); }
+.dialog-sanguo-drop, .sanguo-drop-inner { padding: .9rem 1rem 1rem; text-align: center; }
+.sanguo-drop-eyebrow { display: block; color: #cbb680; font-size: .72rem; letter-spacing: .1em; }
+.sanguo-drop-title { margin: .25rem 0 .6rem; color: #ffd964; font-size: 1.15rem; letter-spacing: .06em; }
+.sanguo-drop-body {
+  display: flex; flex-direction: column; gap: .4rem;
+  margin: 0 0 .9rem; padding: .6rem .4rem;
+  border-top: 1px solid #6b5a35; border-bottom: 1px solid #6b5a35;
+  text-align: left;
+}
+.sanguo-drop-row { display: flex; flex-direction: column; gap: .1rem; }
+.sanguo-drop-row strong { color: #ffe9a8; font-size: .95rem; }
+.sanguo-drop-row span { color: #b9ae90; font-size: .76rem; }
+.sanguo-drop-actions { display: flex; justify-content: center; }
+.sanguo-drop-ok {
+  min-width: 8rem; padding: .5rem 1rem;
+  border: 1px solid #d8b45c; border-radius: .35rem;
+  background: linear-gradient(180deg, #6b5320, #4a3a15);
+  color: #fff2c8; font: inherit; font-size: .95rem; font-weight: 700;
+  cursor: pointer;
+}
+.sanguo-drop-ok:hover { background: linear-gradient(180deg, #81642a, #5a471a); }
+.sanguo-drop-ok:active { transform: translateY(1px); }
+.sanguo-tip {
+  left: 50%; top: 6.2rem; transform: translateX(-50%);
+  padding: .3rem .8rem;
+  border-radius: .3rem;
+  background: rgba(20,16,10,.88);
+  color: #ffe6a8;
+  font-size: .85rem;
+}
+
+/* =====================================================================
+   三国战纪：去掉地图缩放，地图自适应满屏
+   battle-zoom.js 会给 #map 写 inline 的 width/height/minWidth/minHeight
+   (fitToScreen + 按钮 + 双指捏合)。这里用仅三国战纪模式生效的
+   !important 覆盖顶住这些 inline 值，让地图铺满可视区；缩放按钮隐藏，
+   捏合即便改了 inline 尺寸也会被下面的 !important 顶住，视觉不再缩放。
+   #grid 的 grid-template-columns/rows 由 app.js 设为 repeat(列/行,1fr)，
+   会随 #map 一起把格子和单位铺满，无需改动。
+   ===================================================================== */
+html.sanguo-mode .battle-game .map-scroll {
+  overflow: hidden;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html.sanguo-mode .battle-game .map-scroll #map {
+  /* 等比 cover：保持 16:10，宽高都至少铺满容器，超出部分居中裁剪 → 四边不留边且格子正方 */
+  width: auto !important;
+  height: auto !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  flex: 0 0 auto !important;
+  transform: none !important;
+}
+/* 隐藏 battle-zoom.js 注入的 ＋ / － / 复位 三个缩放按钮 */
+html.sanguo-mode .battle-game .map-tools button#nzZoomIn,
+html.sanguo-mode .battle-game .map-tools button#nzZoomOut,
+html.sanguo-mode .battle-game .map-tools button#nzZoomReset {
+  display: none !important;
+}
+
+/* =====================================================================
+   三国战纪：界面精简（以下均仅 sanguo-mode 生效，其它模式不受影响）
+   ===================================================================== */
+/* 1) 关卡字样「三国战纪·截江救阿斗」：从左上角移到顶部正中 */
+html.sanguo-mode .battle-game .map-tag {
+  left: 50% !important;
+  right: auto !important;
+  top: calc(38px + env(safe-area-inset-top)) !important;
+  bottom: auto !important;
+  transform: translateX(-50%);
+  letter-spacing: 2px;
+}
+/* 2) 去掉底部按钮行的「我军 / 全图 / 军报」三个按钮 */
+html.sanguo-mode .battle-game :is(#locateOwn, #battleOverview, #openJournal) {
+  display: none !important;
+}
+/* 3) 去掉兵种/兵力/行动/怒气 信息读数（横屏信息条） */
+html.sanguo-mode .battle-game .nz-top-unit {
+  display: none !important;
+}
+/* 4) 道具按钮并入底部按钮行后，沿用同行按钮风格并稍作金色强调 */
+html.sanguo-mode .battle-game .map-actions button.sanguo-item-btn {
+  color: #f0d98a;
+}
+/* 5) 去掉顶部「XX · 已行动 / 点击武将部署」动态提示（关卡名由 map-tag 独占顶部） */
+html.sanguo-mode .battle-game #rangeStatus {
+  display: none !important;
+}
+/* 6) 去掉左下角武将攻防数值与地形信息提示；保留头像（点击头像仍可查看详情抽屉） */
+html.sanguo-mode .battle-game .nz-battle-bar .selection-summary,
+html.sanguo-mode .battle-game .nz-battle-bar .selection-stats,
+html.sanguo-mode .battle-game .nz-battle-bar .nz-bar-terrain,
+html.sanguo-mode .battle-game .nz-battle-bar .nz-bar-unit.is-empty::before {
+  display: none !important;
+}
+/* 地形段隐藏后，把底部按钮行推回右侧 */
+html.sanguo-mode .battle-game .nz-battle-bar .nz-bar-actions {
+  margin-left: auto;
+}
+/* 左下角头像右侧显示当前武将/BOSS 名字；头像与名字都可点开详情 */
+html.sanguo-mode .battle-game .nz-battle-bar .nz-officer-name {
+  display: inline-block;
+  color: #f7ecd0;
+  font: 700 .82rem/1 "Microsoft YaHei", sans-serif;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+html.sanguo-mode .battle-game .nz-battle-bar .nz-officer-name[hidden] { display: none; }
+html.sanguo-mode .battle-game .nz-battle-bar .nz-officer-avatar { cursor: pointer; }
+
+/* =====================================================================
+   三国战纪：战斗开场双剑加粗 + 明确交叉（仅 sanguo-mode 生效）
+   覆盖 battle-intro.css 的默认细剑；加大两剑旋转角使其在中点交叉成 X。
+   ===================================================================== */
+html.sanguo-mode .battle-intro__sword {
+  width: calc(var(--sword-h) * .14); /* 原 .078 → .14，约加粗 1.8 倍 */
+}
+/* 缩小左右间距、加大倾斜角 → 两剑在中点交叉 */
+html.sanguo-mode .battle-intro__stage { --sword-gap: clamp(40px, 9vw, 62px); }
+html.sanguo-mode .battle-intro__sword--left  { animation-name: sgBiSwordLeft; }
+html.sanguo-mode .battle-intro__sword--right { animation-name: sgBiSwordRight; }
+@keyframes sgBiSwordLeft {
+  0%   { opacity: 0; transform: translate(-50%,-50%) rotate(80deg) scale(.88); }
+  22%  { opacity: 1; transform: translate(-50%,-50%) rotate(58deg) scale(1); }
+  32%  { transform: translate(-50%,-50%) rotate(63deg) scale(1.05); }
+  44%  { transform: translate(-50%,-50%) rotate(58deg) scale(1); }
+  74%  { opacity: 1; transform: translate(-50%,-50%) rotate(58deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-58%) rotate(58deg) scale(.96); }
+}
+@keyframes sgBiSwordRight {
+  0%   { opacity: 0; transform: translate(-50%,-50%) rotate(-80deg) scale(.88); }
+  22%  { opacity: 1; transform: translate(-50%,-50%) rotate(-58deg) scale(1); }
+  32%  { transform: translate(-50%,-50%) rotate(-63deg) scale(1.05); }
+  44%  { transform: translate(-50%,-50%) rotate(-58deg) scale(1); }
+  74%  { opacity: 1; transform: translate(-50%,-50%) rotate(-58deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-58%) rotate(-58deg) scale(.96); }
+}
+
+/* 鱼鬣衣隐身：战场武将单位左上角「隐」标记 */
+.tile > .sg-cloak-badge {
+  position: absolute;
+  left: 2px; top: 2px;
+  z-index: 6;
+  pointer-events: none;
+  min-width: 17px;
+  padding: 1px 2px;
+  border: 1px solid #9fe8ff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2f7fa8, #153a55);
+  color: #eafaff;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  text-shadow: 0 0 4px #6fd4ff, 0 1px 1px #000;
+  box-shadow: 0 0 6px rgba(111, 212, 255, .8);
+}
+
+/* =====================================================================
+   三国战纪 · 选将界面：窗口尺寸与头像按屏幕自适应（窗口越大头像越大）
+   - 全局脚本 strategy-app.js 的 Va() 会给无 heading 的 dialog 注入
+     .dialog-fixed-header（顶部横条 + × 关闭按钮），这里直接隐藏它。
+   - 窗口宽度由头像边长推导；头像取「可用高度/2」与「可用宽度/4」较小值。
+   ===================================================================== */
+:root dialog.sanguo-story-dialog.sanguo-pick-full {
+  --pick-avatar: min(calc((100dvh - 116px) / 2), calc((92vw - 48px) / 4), 196px);
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  width: calc(var(--pick-avatar) * 4 + 48px) !important;
+  height: auto !important;
+  max-width: 96vw !important;
+  max-height: calc(100dvh - 12px) !important;
+  padding: 10px !important;
+  border: 1px solid #b19c6a !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: #213128 !important;
+}
+/* 红线以上：隐藏全局注入的顶部横条与 × 关闭按钮 */
+:root .sanguo-story-dialog.sanguo-pick-full .dialog-fixed-header { display: none !important; }
+/* Va() 注入的滚动体/页脚去掉多余内边距，把空间让给头像 */
+:root .sanguo-story-dialog.sanguo-pick-full .dialog-scroll-body {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .dialog-fixed-footer {
+  flex: 0 0 auto !important;
+  padding: 8px 0 0 !important;
+  border-top: 0 !important;
+  background: transparent !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .civic-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .sanguo-pick-grid {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, auto) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  align-content: center !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .sanguo-pick-card {
+  width: var(--pick-avatar) !important;
+  height: var(--pick-avatar) !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 auto !important;
+  min-height: 0 !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .drill-actions {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  gap: 10px !important;
+}
+:root .sanguo-story-dialog.sanguo-pick-full .drill-actions button {
+  min-height: 42px !important;
+}
+
+/* ---------- 三国战纪：关卡名称显示在顶部正中；去掉「第 N 日 · 全歼敌军」 ---------- */
+.sanguo-stage-label {
+  display: none;
+  color: #ffd23f;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+html.sanguo-mode .sanguo-stage-label:not([hidden]) {
+  display: block !important;
+  position: fixed !important;
+  left: 50% !important;
+  top: calc(7px + env(safe-area-inset-top)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 34 !important;
+  max-width: 70vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px !important;
+  line-height: 16px !important;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, .8);
+  pointer-events: none;
+}
+/* 原顶部「第 N 日 · 全歼敌军」、分隔符与重复的关卡字样全部隐藏 */
+html.sanguo-mode .battle-game .map-heading #round,
+html.sanguo-mode .battle-game .map-heading .heading-group .dot,
+html.sanguo-mode .battle-game .map-tag {
+  display: none !important;
+}

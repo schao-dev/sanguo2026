@@ -1,0 +1,125 @@
+/* battle-burst.css — 三国战纪模式：爆气状态的蓝色燃烧光效
+ *
+ * 触发点：
+ *   - 战场单位 sprite：app.js 在 x.sanguoBurst 时加 .sanguo-burst-sprite
+ *   - HUD 怒气槽：sanguo-story.js 在 refresh() 里给卡片加 .sanguo-burst、怒气槽加 .burst
+ * 全部为纯视觉层，不改任何数值；pointer-events:none 不挡点击。
+ *
+ * 视觉约定（用户要求）：
+ *   - 武将周身：偏深蓝的燃烧光效，火苗更明显；
+ *   - 怒气槽：内部保持常态配色（不蓝），仅外围一圈蓝色火焰提示爆气锁定。
+ */
+
+/* ============ 一、武将全身蓝色燃烧光效 ============ */
+.sprite.sanguo-burst-sprite {
+  /* 深蓝外发光：多层 drop-shadow 叠加，随火焰节奏呼吸 */
+  filter:
+    drop-shadow(0 0 2px rgba(150, 200, 255, .95))
+    drop-shadow(0 0 6px rgba(30, 90, 255, .9))
+    drop-shadow(0 0 13px rgba(0, 40, 220, .72))
+    drop-shadow(0 -3px 20px rgba(0, 20, 160, .55));
+  animation: nz-burst-aura 1.35s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes nz-burst-aura {
+  0%, 100% { filter:
+    drop-shadow(0 0 2px rgba(150, 200, 255, .95))
+    drop-shadow(0 0 6px rgba(30, 90, 255, .9))
+    drop-shadow(0 0 13px rgba(0, 40, 220, .72))
+    drop-shadow(0 -3px 20px rgba(0, 20, 160, .55)); }
+  50% { filter:
+    drop-shadow(0 0 3px rgba(190, 220, 255, 1))
+    drop-shadow(0 0 9px rgba(50, 110, 255, .98))
+    drop-shadow(0 0 18px rgba(0, 55, 235, .85))
+    drop-shadow(0 -4px 26px rgba(0, 30, 190, .65)); }
+}
+
+/* 火焰本体：在 sprite 周围绘制上升的深蓝火苗（用父格子的 ::before/::after） */
+.tile.sanguo-burst-tile::before,
+.tile.sanguo-burst-tile::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 42px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 45% 55% 38% 62% / 62% 38% 56% 44%;
+  background:
+    radial-gradient(ellipse at 50% 88%, rgba(205, 232, 255, .95) 0%, rgba(65, 115, 255, .82) 26%, rgba(10, 32, 205, .6) 55%, transparent 80%);
+  filter: blur(1.5px);
+  animation: nz-burst-flame 1.05s ease-in-out infinite alternate;
+}
+.tile.sanguo-burst-tile::after {
+  animation-duration: .82s;
+  animation-direction: alternate-reverse;
+  opacity: .85;
+  filter: blur(2.5px) brightness(1.1);
+}
+@keyframes nz-burst-flame {
+  0%   { transform: translate(-50%, -46%) scale(.92, .88) rotate(-4deg); opacity: .8; }
+  50%  { transform: translate(-50%, -54%) scale(1.1, 1.18) rotate(3deg);  opacity: 1; }
+  100% { transform: translate(-50%, -44%) scale(.98, 1.04) rotate(-1deg); opacity: .88; }
+}
+
+/* 火星：沿单位周围缓慢上飘的亮点 */
+.tile.sanguo-burst-tile .sanguo-burst-spark {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: #a8d4ff;
+  box-shadow: 0 0 6px 2px rgba(40, 100, 255, .9);
+  pointer-events: none;
+  z-index: 4;
+  animation: nz-burst-spark 1.6s linear infinite;
+}
+@keyframes nz-burst-spark {
+  0%   { transform: translate(0, 6px) scale(.6); opacity: 0; }
+  25%  { opacity: 1; }
+  100% { transform: translate(var(--sx, 6px), -22px) scale(.3); opacity: 0; }
+}
+
+/* ============ 二、怒气槽：内部常态色，仅外围一圈蓝色火焰 ============ */
+.sanguo-burst .sg-hero-rage-track {
+  background: #575b59;  /* 内部保持常态黑灰，不用蓝色 */
+  box-shadow:
+    0 0 5px rgba(40, 130, 255, .75),
+    0 0 11px rgba(0, 80, 255, .55),
+    0 0 18px rgba(0, 45, 200, .35);  /* 仅外围蓝色火焰 */
+  animation: nz-rage-track-glow 1.1s ease-in-out infinite;
+}
+@keyframes nz-rage-track-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(40,130,255,.65), 0 0 10px rgba(0,80,255,.45), 0 0 16px rgba(0,45,200,.28); }
+  50%      { box-shadow: 0 0 8px rgba(90,170,255,.9), 0 0 15px rgba(30,100,255,.75), 0 0 24px rgba(0,60,220,.5); }
+}
+
+/* 怒气槽填充保持常态橙色，不用蓝色 */
+.sanguo-burst .sg-hero-rage-track i {
+  background: #f37603;
+  animation: nz-rage-flame 1.25s ease-in-out infinite;
+}
+@keyframes nz-rage-flame {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50%      { filter: brightness(1.35) saturate(1.25); }
+}
+
+/* 怒气点保持常态黄色（提示交给怒气槽外围蓝光） */
+.sanguo-burst .sg-hero-dots i.on {
+  background: radial-gradient(circle at 35% 30%, #fffb8f, #e2ca5a 60%, #b8a23c);
+  box-shadow: 0 0 6px #e2ca5a, 0 0 2px #fff;
+  animation: sgRageBlink .3s ease-in-out infinite alternate;
+}
+
+/* ============ 三、降低动态效果：保留静态蓝光，不闪烁 ============ */
+@media (prefers-reduced-motion: reduce) {
+  .sprite.sanguo-burst-sprite,
+  .tile.sanguo-burst-tile::before,
+  .tile.sanguo-burst-tile::after,
+  .sanguo-burst .sg-hero-rage-track,
+  .sanguo-burst .sg-hero-rage-track i,
+  .tile.sanguo-burst-tile .sanguo-burst-spark {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,120 @@
+/* ============================================================================
+   city-intel-wide.css — 城池情报：横版版式（最后加载，覆盖 landscape-fit.css）
+   ---------------------------------------------------------------------------
+   背景：
+   landscape-fit.css 里
+     :root #cityIntel.dialog-framed { max-width: 400px !important; }
+     :root :is(...,#cityIntel,...).dialog-framed {
+       height: var(--nz-dialog-max) !important;
+       max-height: var(--nz-dialog-max) !important; }
+   把城池情报锁成 400px 宽、占满整屏高。手机横屏视口只有 764x485，
+   于是面板成了 400x479 的竖条 —— 这就是"看着还是竖版"的根因。
+
+   这里用同等特异性 + !important（后加载者胜）解除锁定，并把版式改成横版：
+     标题栏
+     ├ 横幅：左侧大字城名 + 归属/太守/灾情/邻城（横排一行） | 右侧城池画
+     ├ 资源横条：6 格一行
+     ├ 双栏：城内政务 | 驻城武将表格
+     └ 侦查按钮
+   ========================================================================== */
+
+/* ---------- 解除 400px 宽度锁定 + 整屏高度锁定 ---------- */
+:root #cityIntel.dialog-framed {
+  width: min(92vw, 880px) !important;
+  max-width: min(92vw, 880px) !important;
+  /* UA 的 dialog:modal 是 inset-block:0 —— height:auto 会被拉伸到视口高度，
+     所以必须用 fit-content（dialog 的初始值）才能让面板贴合内容高度。 */
+  height: fit-content !important;
+  max-height: calc(var(--game-viewport-height, 100dvh) - 8px) !important;
+}
+/* 内部滚动体：不要被通用规则压扁 */
+:root #cityIntel.dialog-framed > .dialog-layout {
+  height: auto !important;
+  max-height: calc(var(--game-viewport-height, 100dvh) - 12px) !important;
+}
+
+/* ---------- 横版双栏（宽面板时） ---------- */
+@media (min-width: 640px) {
+  /* 双栏：城内政务 | 驻城武将 */
+  .city-intel-dialog .city-intel-cols {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: start;
+  }
+  .city-intel-dialog .city-admin {
+    border-bottom: 0;
+    border-right: 1px solid rgba(140, 170, 190, .14);
+  }
+
+  /* 横幅：城池画贴右，占位更大 */
+  .city-intel-dialog .city-hero {
+    min-height: 92px;
+    padding: 8px 16px 7px;
+  }
+  .city-intel-dialog .city-hero-art {
+    height: 100px;
+    width: 199px;
+  }
+  .city-intel-dialog .city-hero-name h2 {
+    font-size: 32px;
+    letter-spacing: 7px;
+  }
+  .city-intel-dialog .city-hero-meta {
+    gap: 3px 22px;
+  }
+
+  /* 资源条：6 格一行，数字更大 */
+  .city-intel-dialog .city-stats dt {
+    font-size: 12px;
+  }
+  .city-intel-dialog .city-stats dd {
+    font-size: 18px;
+  }
+
+  /* 驻城武将：名字列表（横屏放大一档，与「可搜索武将」同字号） */
+  .city-intel-dialog .garrison-names {
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 1.5px;
+  }
+  .city-intel-dialog .city-search-intel dt,
+  .city-intel-dialog .city-search-intel dd {
+    font-size: 12px;
+  }
+  .city-intel-dialog .officer-info strong {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .city-intel-dialog .oc-cell {
+    font-size: 13px;
+  }
+  .city-intel-dialog .officer-troops {
+    font-size: 13px;
+  }
+  .city-intel-dialog .officer-info .officer-meta,
+  .city-intel-dialog .officer-info .officer-status,
+  .city-intel-dialog .officer-info .officer-equipment {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- 窄面板兜底（竖屏或小窗）：单栏 + 紧凑 ---------- */
+@media (max-width: 639px) {
+  .city-intel-dialog .city-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .city-intel-dialog .city-stats > div:nth-child(3n) {
+    border-right: 0;
+  }
+  .city-intel-dialog .city-stats > div:nth-child(-n+3) {
+    border-bottom: 1px solid rgba(150, 175, 195, .1);
+  }
+  .city-intel-dialog .city-hero-art {
+    height: 70px;
+    width: 139px;
+  }
+  .city-intel-dialog .city-hero-name h2 {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+}

@@ -1,0 +1,457 @@
+.drill-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+}
+.drill-dialog .civic-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.drill-dialog .dialog-scroll-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.drill-dialog .dialog-scroll-body > * {
+  flex-shrink: 0;
+}
+.drill-dialog .dialog-fixed-header {
+  padding: 12px 16px;
+}
+.drill-dialog p {
+  margin: 0;
+  line-height: 1.6;
+}
+.drill-dialog h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.drill-stages,
+.drill-officers {
+  display: grid;
+  gap: 8px;
+}
+.drill-stage {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  min-height: 80px;
+  white-space: normal;
+}
+.drill-stage span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.drill-stage:disabled {
+  opacity: .6;
+}
+.drill-officers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 144px;
+  max-height: 320px;
+  overflow: auto;
+}
+.drill-officer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  min-height: 64px;
+  border: 1px solid var(--line,#70604a);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.drill-officer input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: #b28a42;
+}
+.drill-officer span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.drill-officer small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.drill-dialog input[type=search] {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px;
+  font: inherit;
+}
+.drill-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.drill-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.drill-filters select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+}
+.drill-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.drill-chosen[hidden] {
+  display: none;
+}
+.drill-plan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.drill-plan-controls select {
+  flex: 1 1 100%;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+}
+.drill-plan-controls button {
+  flex: 1;
+  white-space: normal;
+}
+.drill-chosen button {
+  padding: 6px 10px;
+  white-space: normal;
+  font-size: 13px;
+}
+.drill-report {
+  padding: 12px;
+  border: 1px solid var(--line,#70604a);
+  border-radius: 6px;
+}
+.drill-dialog button {
+  min-height: 44px;
+}
+.drill-dialog :focus-visible {
+  outline: 2px solid #c99e53;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .drill-officers {
+    grid-template-columns: 1fr;
+    max-height: 280px;
+  }
+}
+@media (max-width: 540px) {
+  dialog.drill-dialog.dialog-framed {
+    --dialog-height:min(780px,calc(var(--game-viewport-height,100vh) - 24px));
+  }
+}
+:root .game-shell .drill-dialog {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--brass);
+  border-radius: 3px;
+}
+:root .game-shell .drill-dialog .dialog-scroll-body {
+  gap: 14px;
+}
+:root .game-shell .drill-dialog .month-explain {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+:root .game-shell .drill-dialog h3 {
+  color: var(--gold-light);
+  font-family: SimSun, serif;
+  letter-spacing: 2px;
+}
+:root .game-shell .drill-dialog .drill-stages {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+:root .game-shell .drill-dialog .drill-stage {
+  padding: 14px;
+  gap: 10px;
+  min-width: 0;
+  min-height: 128px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--card);
+  box-shadow: inset 3px 0 var(--brass);
+  letter-spacing: 0;
+}
+:root .game-shell .drill-dialog .drill-stage:hover:not(:disabled) {
+  background: var(--selected);
+  border-color: var(--gold);
+}
+:root .game-shell .drill-dialog .drill-stage:disabled {
+  opacity: .65;
+  background: var(--chrome);
+  box-shadow: none;
+  cursor: default;
+}
+:root .game-shell .drill-dialog .drill-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+:root .game-shell .drill-dialog .drill-stage-top strong {
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+:root .game-shell .drill-dialog .drill-stage-status {
+  padding: 2px 7px;
+  border: 1px solid var(--brass);
+  color: var(--gold-light);
+  font-size: 11px;
+  white-space: nowrap;
+  border-radius: 2px;
+  background: var(--chrome);
+}
+:root .game-shell .drill-dialog .drill-stage:disabled .drill-stage-status {
+  color: var(--muted);
+  border-color: var(--edge);
+}
+:root .game-shell .drill-dialog .drill-stage-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+:root .game-shell .drill-dialog .drill-stage-reward {
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+  color: var(--gold);
+  font-size: 12px;
+  width: 100%;
+}
+:root .game-shell .drill-dialog .is-cleared {
+  box-shadow: inset 3px 0 var(--gold);
+}
+:root .game-shell .drill-dialog .drill-back {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+:root .game-shell .drill-dialog .drill-section {
+  background: var(--chrome);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  padding: 0 12px;
+}
+:root .game-shell .drill-dialog .drill-section summary {
+  padding: 12px 0;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+:root .game-shell .drill-dialog .drill-section[open] {
+  padding-bottom: 12px;
+}
+:root .game-shell .drill-dialog .drill-section[open] summary {
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 10px;
+}
+:root .game-shell .drill-dialog .drill-enemy-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+:root .game-shell .drill-dialog .drill-enemy-list li {
+  padding: 10px;
+  background: var(--card);
+  border-left: 2px solid var(--brass);
+  font-size: 12px;
+  line-height: 1.7;
+}
+:root .game-shell .drill-dialog .drill-enemy-list li p:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+:root .game-shell .drill-dialog .drill-enemy-list li p + p {
+  color: var(--muted);
+}
+:root .game-shell .drill-dialog .drill-filters label {
+  font-size: 12px;
+  color: var(--gold);
+  gap: 7px;
+}
+:root .game-shell .drill-dialog :is(select, input[type=search]) {
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--chrome);
+  color: var(--ink);
+  padding: 10px;
+  font-size: 14px;
+  min-height: 44px;
+}
+:root .game-shell .drill-dialog input::placeholder {
+  color: var(--muted);
+}
+:root .game-shell .drill-dialog option {
+  color: var(--ink);
+  background: var(--chrome);
+}
+:root .game-shell .drill-dialog .drill-count {
+  color: var(--gold);
+  font-size: 12px;
+  padding-top: 2px;
+}
+:root .game-shell .drill-dialog .drill-officers {
+  gap: 8px;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) var(--chrome);
+  border: 1px solid var(--edge);
+  background: var(--chrome);
+}
+:root .game-shell .drill-dialog .drill-officer {
+  box-sizing: border-box;
+  min-height: 68px;
+  border-radius: 2px;
+  border-color: var(--edge);
+  background: var(--card);
+  padding: 10px 12px;
+  transition: background .12s, border-color .12s;
+}
+:root .game-shell .drill-dialog .drill-officer:hover {
+  border-color: var(--brass);
+  background: var(--raised);
+}
+:root .game-shell .drill-dialog .drill-officer[data-selected=true] {
+  border-color: var(--gold);
+  background: var(--selected);
+  box-shadow: inset 2px 0 var(--gold);
+}
+:root .game-shell .drill-dialog .drill-officer strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+:root .game-shell .drill-dialog .drill-officer small {
+  color: var(--muted);
+}
+:root .game-shell .drill-dialog .drill-officer input {
+  accent-color: var(--gold);
+  margin: 0;
+}
+:root .game-shell .drill-dialog .drill-chosen button {
+  border-color: var(--brass);
+  background: var(--chrome);
+  color: var(--gold-light);
+  border-radius: 2px;
+  letter-spacing: 0;
+}
+:root .game-shell .drill-dialog .drill-report {
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  background: var(--chrome);
+  padding: 12px 14px;
+}
+:root .game-shell .drill-dialog .drill-report strong {
+  color: var(--gold-light);
+}
+:root .game-shell .drill-dialog .drill-report p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+:root .game-shell .drill-dialog .command-confirm {
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  border-color: var(--gold-light);
+  font-weight: 700;
+  border-radius: 2px;
+}
+:root .game-shell .drill-dialog :focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  :root .game-shell .drill-dialog .drill-stages {
+    grid-template-columns: 1fr;
+  }
+  :root .game-shell .drill-dialog .drill-stage {
+    min-height: 116px;
+    padding: 12px;
+  }
+  :root .game-shell .drill-dialog .dialog-scroll-body {
+    gap: 12px;
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .game-shell .drill-dialog .drill-officer {
+    transition: none;
+  }
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable {
+  background:
+    linear-gradient(
+      115deg,
+      #25453a,
+      #243a34);
+  border-color: #72b88f;
+  box-shadow: inset 4px 0 #8dd5a6, inset 0 0 0 1px rgba(114, 184, 143, .15);
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable .drill-stage-top strong {
+  color: #e3f5e9;
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable .drill-stage-status {
+  background: #315f45;
+  border-color: #91d5a8;
+  color: #e2ffe9;
+  font-weight: 700;
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable .drill-stage-meta {
+  color: #bfd9ca;
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable .drill-stage-reward {
+  border-top-color: #587c65;
+  color: #ceebd6;
+}
+:root .game-shell .drill-dialog .drill-stage.is-challengeable:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      115deg,
+      #315b47,
+      #2b493b);
+  border-color: #a0e3b8;
+  box-shadow: inset 4px 0 #a0e3b8, inset 0 0 0 1px rgba(145, 213, 168, .333);
+}
+:root .game-shell .drill-dialog .drill-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+:root .game-shell .drill-dialog .drill-actions button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  align-self: stretch;
+  white-space: normal;
+}

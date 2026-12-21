@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><script src="hot-update.js"></script><script>__nzHot.script("battle-skill-fx.js","sjskillfx8","defer")</script><script>(function(){try{var m='sanguo-audio-seeded-v2';if(!localStorage.getItem(m)){['sanguo-music-enabled','sanguo-strategy-music-enabled','sanguo-battle-music-enabled','sanguo-sound-effects-enabled'].forEach(function(k){try{if(localStorage.getItem(k)==='off')localStorage.setItem(k,'on')}catch(e){}});localStorage.setItem(m,'1')}}catch(e){}})()</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171B22"><meta name="description" content="三国霸业2026 像素战棋：调兵遣将，运筹决胜。"><title>三国霸业2026 · 沙场交锋</title><link rel="icon" type="image/png" sizes="64x64" href="assets/game-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><script>__nzHot.style("style.css")</script><script>__nzHot.style("shell.css")</script><script>__nzHot.style("save-manager.css")</script><script>__nzHot.style("map-pan.css")</script><script>__nzHot.style("dialog-layout.css")</script><script>__nzHot.style("game-theme.css")</script><script>__nzHot.style("battle-loading.css")</script><script>__nzHot.script("battle-loading.js","31c01a726d6b822f","defer")</script><script>__nzHot.script("battle-intro.js","bi7","defer")</script><script>__nzHot.style("game-controls.css")</script><script>__nzHot.style("landscape-fit.css","36d6049f4f7243c2")</script><script>__nzHot.style("battle-zoom.css","nzzoom1")</script><script>__nzHot.style("battle-bar.css","7f13144106d04a67")</script><script>__nzHot.style("battle-fx.css","nzfx3")
+__nzHot.style("battle-burst.css","nzburst2")
+__nzHot.style("unit-drawer.css","ud8")</script><script>__nzHot.style("battle-intro.css","bi7")
+__nzHot.style("zhangliao-intro.css","zli2")</script></head>
+<body class="battle-page"><div id="battleLoading" class="battle-loading" aria-label="正在进入战场"><span class="battle-loading-ring" aria-hidden="true"></span><strong>正在进入战场</strong><p role="status">调兵布阵，准备交锋…</p></div><main class="game game-shell battle-game">
+<div class="workspace"><section class="battle-area" aria-label="战场"><div class="map-heading"><span><i class="blue-mark"></i> 刘备军 <b id="blueCount">3</b></span><div class="heading-group"><span id="sanguoStageLabel" class="sanguo-stage-label" hidden></span><span class="dot"></span><strong id="turn">我军回合</strong><span id="round">第 01 回合</span></div><p id="rangeStatus" aria-live="polite">点击武将，部署你的下一步</p><div class="resources"><span data-icon="grain">我粮 <b id="food">1,800</b></span><span class="enemy-grain" data-icon="grain">敌粮 <b id="enemyFood">1,800</b></span><span data-icon="weather">天气 <b id="weather">晴</b></span></div><span><i class="red-mark"></i> 曹操军 <b id="redCount">3</b></span><div class="map-settings"><button id="settingsToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="settingsMenu" aria-label="设置" data-icon="settings"><span class="control-label">设置</span></button><div id="settingsMenu" class="settings-menu" role="menu" aria-label="设置" hidden><button id="save" type="button" role="menuitem" data-icon="save">保存</button><button id="load" type="button" role="menuitem" data-icon="archive">读档</button><button id="help" type="button" role="menuitem" data-icon="book">游戏手册</button><button id="restart" type="button" role="menuitem" aria-label="重新开始战斗" data-icon="reset">重开</button><a class="strategy-return" href="index.html" role="menuitem" data-icon="map">战略地图</a></div></div></div><div class="map-scroll"><div class="map" id="map"><canvas id="terrain" width="896" height="560" aria-hidden="true"></canvas><div id="grid" class="grid" role="group" aria-label="战斗地图，16列10行"></div><div class="map-tag">临河 · 攻城演武</div></div></div><div class="command-dock"><div class="map-actions" role="group" aria-label="回合操作"><div class="map-tools" role="group" aria-label="地图工具"><button id="locateOwn" type="button" aria-label="定位我军武将" data-icon="locate">我军</button><button id="battleOverview" type="button" aria-label="查看战场全图" data-icon="battle-overview">全图</button><button id="openJournal" type="button" aria-label="战场军报" data-icon="register">军报</button></div><div class="turn-tools" role="group" aria-label="战斗指令"><button id="autoSpeed" type="button" aria-label="自动战斗速度 2 倍速" data-speed="2">2×</button><button id="autoTurn" type="button" aria-pressed="false" data-icon="play">自动回合</button><button id="end" type="button" aria-label="结束我军回合" data-icon="end">结束回合</button></div></div><div class="map-footer"><span><i class="legend move"></i>可移动 <i class="legend hit"></i>攻击 <i class="legend skill"></i>技能 <i class="legend done"></i>已行动</span><span>地形阻力、攻防与计谋随兵种变化</span></div>
+<div class="selection-summary">
+<strong id="selectionName" hidden></strong>
+<dl class="selection-stats" id="selectionStats" aria-label="所选武将属性">
+  <div><dt aria-label="武力">武</dt><dd>—</dd></div>
+  <div><dt aria-label="智力">智</dt><dd>—</dd></div>
+  <div><dt aria-label="攻击">攻</dt><dd>—</dd></div>
+  <div><dt aria-label="防御">防</dt><dd>—</dd></div>
+  <div><dt aria-label="当前兵力">兵</dt><dd>—</dd></div>
+</dl>
+</div>
+</div></section>
+</div>
+<div id="unitMenu" class="unit-menu" role="menu" aria-label="武将行动" hidden></div><dialog id="unitIntel" class="info-dialog unit-intel-dialog" aria-labelledby="unitIntelTitle unitName">
+  <div class="info-inner">
+    <div class="info-heading">
+      <h2 id="unitIntelTitle">武将情报</h2>
+      <button type="button" class="dialog-close" aria-label="关闭武将情报">×</button>
+    </div>
+    <section class="commander" tabindex="-1" aria-label="武将资料">
+      <div class="unit-profile">
+        <div class="unit-portrait">
+          <canvas id="portrait" width="96" height="96" aria-hidden="true"></canvas>
+          <span id="portraitGuard" class="unit-guard-badge" aria-hidden="true" hidden>盾</span>
+        </div>
+        <div class="unit-identity">
+          <span id="unitSide" class="faction"></span>
+          <h3 id="unitName"></h3>
+          <p id="unitKind"></p>
+        </div>
+        <span id="unitState" class="unit-status"></span>
+      </div>
+      <section class="unit-panel" aria-label="部队状态">
+        <div class="unit-meter">
+          <div class="unit-metric"><span>兵力</span><strong id="hp"></strong></div>
+          <div class="bar" aria-hidden="true"><i id="hpbar"></i></div>
+        </div>
+        <div class="unit-resources">
+          <div class="unit-metric"><span>经验</span><b id="experience"></b></div>
+          <div class="unit-metric"><span id="mpLabel">计谋点</span><b id="mpValue"></b></div>
+          <div class="bar exp-bar" aria-hidden="true"><i id="expbar"></i></div>
+          <div class="mp-bar" aria-hidden="true"><i id="mpbar"></i></div>
+        </div>
+      </section>
+      <section class="unit-panel unit-attributes" aria-label="武将属性">
+        <dl>
+          <div><dt>武力</dt><dd id="force"></dd></div>
+          <div><dt>智力</dt><dd id="iq"></dd></div>
+          <div><dt>等级</dt><dd id="range"></dd></div>
+          <div><dt>生命</dt><dd id="lifeValue"></dd></div>
+        </dl>
+        <p id="condition"></p>
+      </section>
+      <section class="unit-equipment" aria-labelledby="unitEquipmentTitle">
+        <div class="item-section-heading"><h3 id="unitEquipmentTitle">已装备宝物</h3><button id="inspectTreasures" type="button" class="item-details-trigger" aria-haspopup="dialog">宝物效果</button></div>
+        <ul id="knownTreasures" class="unit-detail-list"></ul>
+      </section>
+      <section class="unit-skills" aria-labelledby="unitSkillsTitle">
+        <h3 id="unitSkillsTitle">已掌握计谋</h3>
+        <ul id="knownSkills" class="unit-detail-list"></ul>
+        <p id="nextSkill" hidden></p>
+      </section>
+      <p id="hint" class="hint" hidden></p>
+    </section>
+    <div class="actions" role="group" aria-label="武将行动">
+      <button class="active" id="move" data-icon="move">移动</button>
+      <button id="attack" data-icon="swords">攻击</button>
+      <button id="skill" data-icon="skill">计谋</button>
+      <button id="wait" data-icon="battle-wait">待命</button>
+    </div>
+  </div>
+</dialog><dialog id="journalDialog" class="info-dialog journal-dialog" aria-labelledby="journalTitle"><div class="info-inner"><div class="info-heading"><div><span class="eyebrow">三国霸业2026 · 即时</span><h2 id="journalTitle">战场军报</h2></div><button type="button" class="dialog-close" aria-label="关闭战场军报">×</button></div><section class="journal"><ol id="log" aria-live="polite"></ol></section></div></dialog></main>
+<div id="toast" role="status"></div><dialog id="modal"><div class="modal-inner"><span class="eyebrow">三国霸业2026 · 演武</span><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalActions"></div></div></dialog><script>__nzHot.script("app.js","sjskillsapp13","defer")</script><script>__nzHot.style("sanguo-story.css","sgcss33")</script><script>__nzHot.script("sanguo-skills.js","sjskilldef3","defer")</script><script>__nzHot.script("sanguo-story.js","sjstory25","defer")
+__nzHot.script("zhangliao-intro.js","zli2","defer")</script><script>__nzHot.script("sanguo-fire-layer.js","sgsfl1","defer")</script><script>__nzHot.script("sanguo-guanyu.js","gy33","defer")</script><script>__nzHot.script("taunt-voice.js","tv3","defer")
+__nzHot.script("sanguo-stages-config.js","sjcfg4","defer")
+__nzHot.script("battle-fx.js","nzfx27","defer")
+__nzHot.script("battle-zoom.js","nzzoom2","defer")</script><script>__nzHot.script("landscape-fit.js","d43def076a3c9166","defer")</script><script>__nzHot.script("battle-bar.js","a1b2c3d4e5f60003","defer")
+__nzHot.script("unit-drawer.js","ud10","defer")</script><script>__nzHot.script("tap-assist.js","69da5eafcdbbb441","defer")</script></body></html>

@@ -1,0 +1,226 @@
+.global-intel {
+  width: min(1000px, calc(100vw - 24px));
+  max-width: 1000px;
+  max-height: calc(var(--game-small-viewport-height,100vh) - 24px);
+  padding: 0;
+  border: 2px solid #b19c6a;
+  background: #213128;
+  color: #ede8d4;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.global-intel::backdrop {
+  background: rgba(11, 18, 16, .66);
+}
+.global-intel-inner {
+  padding: 20px;
+}
+.global-intel header {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #62704c;
+  padding-bottom: 12px;
+}
+.global-intel header span {
+  font-size: 11px;
+  color: #d9b774;
+  letter-spacing: 2px;
+}
+.global-intel h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+.global-intel button {
+  min-height: 44px;
+  border: 1px solid #7b8868;
+  background: #304332;
+  color: #e8dfc2;
+  padding: 8px 12px;
+  font: 13px "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.global-intel header button {
+  width: 44px;
+  font-size: 22px;
+  padding: 0;
+}
+.global-intel button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.global-intel button:focus-visible,
+.global-intel input:focus-visible,
+.global-intel select:focus-visible {
+  outline: 2px solid #f3d798;
+  outline-offset: 2px;
+}
+.intel-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.intel-tabs button {
+  flex: 1;
+}
+.intel-tabs button[aria-pressed=true] {
+  background: #d7b879;
+  color: #283324;
+  border-color: #edce8c;
+}
+.intel-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #bfc9b3;
+  margin: 12px 0;
+}
+#intelFilters label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: #d9d5b9;
+}
+#intelFilters input,
+#intelFilters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  background: #17291e;
+  border: 1px solid #7b8d67;
+  color: #eee3c1;
+  font: 13px "Microsoft YaHei", sans-serif;
+}
+#intelResultCount {
+  font-size: 12px;
+  color: #e5cf96;
+  margin: 14px 0;
+}
+.intel-table-scroll {
+  max-height: calc(46 * var(--game-small-viewport-unit,1vh));
+  overflow: auto;
+  border: 1px solid #566c4c;
+}
+#intelTable {
+  border-collapse: collapse;
+  min-width: 750px;
+  width: 100%;
+  font-size: 12px;
+  text-align: left;
+}
+#intelTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #182a21;
+  color: #d7c69a;
+  font-weight: 500;
+  padding: 12px 9px;
+  white-space: nowrap;
+}
+#intelTable td {
+  padding: 11px 9px;
+  border-top: 1px solid #4b6045;
+  white-space: pre-line;
+  line-height: 1.8;
+  vertical-align: top;
+}
+#intelTable .intel-mine {
+  background: #304132;
+}
+#intelTable .intel-row-actions {
+  display: table-cell;
+  min-width: 138px;
+}
+#intelTable button {
+  font-size: 12px;
+  padding: 6px 9px;
+  margin: 0 4px 4px 0;
+}
+.intel-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+#intelPersonDetail {
+  border: 1px solid #c1ae75;
+  background: #2d412e;
+  padding: 14px;
+  margin: 12px 0;
+}
+#intelPersonDetail h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+#intelPersonDetail p {
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+#intelPersonDetail .intel-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.global-intel [hidden] {
+  display: none !important;
+}
+.strategy-board .map-actions {
+  max-width: calc(100% - 12px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (max-width: 620px) {
+  .global-intel-inner {
+    padding: 14px;
+  }
+  .global-intel h2 {
+    font-size: 22px;
+  }
+  .intel-tabs {
+    gap: 5px;
+  }
+  .intel-tabs button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .intel-note {
+    font-size: 11px;
+  }
+}
+#intelFilters {
+  display: grid;
+  gap: 8px;
+}
+.intel-primary-filters {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.5fr) minmax(95px, 1fr) minmax(104px, 1fr) minmax(68px, .75fr) auto;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px 3px 4px;
+  scrollbar-width: thin;
+}
+.intel-primary-filters label,
+.intel-primary-filters button {
+  white-space: nowrap;
+}
+.intel-secondary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-inline: 3px;
+}
+.intel-secondary-filters > label {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.intel-secondary-filters[hidden] {
+  display: none;
+}

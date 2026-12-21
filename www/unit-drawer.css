@@ -1,0 +1,485 @@
+/* ============================================================
+   武将情报抽屉 · battle page
+   点击底部武将头像后从右侧滑出；无头部标题、无底部提示，
+   尽量压缩高度，一屏展示更多信息。
+   ============================================================ */
+
+.unit-drawer[hidden] {
+  display: none !important;
+}
+
+:root .unit-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+:root .unit-drawer *,
+:root .unit-drawer *::before,
+:root .unit-drawer *::after {
+  box-sizing: border-box;
+}
+
+.unit-drawer .ud-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 12, 18, .5);
+  opacity: 0;
+  transition: opacity .22s ease;
+  pointer-events: auto;
+}
+
+.unit-drawer .ud-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(370px, 88vw);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--brass);
+  background:
+    radial-gradient(ellipse at 100% 0, #48596966, transparent 62%),
+    radial-gradient(ellipse at 0 100%, #793a3b33, transparent 60%),
+    linear-gradient(150deg, #28333f, #171b22);
+  box-shadow: -18px 0 54px rgba(0, 0, 0, .6), inset 3px 0 rgba(156, 133, 83, .14);
+  transform: translateX(103%);
+  transition: transform .26s cubic-bezier(.2, .85, .25, 1);
+  pointer-events: auto;
+}
+
+.unit-drawer.is-open .ud-backdrop {
+  opacity: 1;
+}
+
+.unit-drawer.is-open .ud-panel {
+  transform: translateX(0);
+}
+
+/* 关闭按钮悬浮，不再占用独立头部高度 */
+:root .unit-drawer .ud-close {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: rgba(23, 27, 34, .88);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:root .unit-drawer .ud-close:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ---------- body ---------- */
+.unit-drawer .ud-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 9px 12px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) var(--chrome);
+}
+
+/* ---------- hero ---------- */
+.unit-drawer .ud-hero {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--brass);
+  background: linear-gradient(120deg, #354351, #252a33);
+  box-shadow: inset 0 0 0 2px rgba(156, 133, 83, .09);
+}
+
+.unit-drawer .ud-portrait {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--brass);
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.unit-drawer .ud-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  background: var(--raised);
+  color: var(--gold-light);
+}
+
+.unit-drawer .ud-portrait .ud-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--gold-light);
+  font: 700 34px/1 SimSun, serif;
+}
+
+.unit-drawer .ud-guard {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  min-width: 15px;
+  padding: 0 2px;
+  border: 1px solid var(--brass);
+  background: rgba(23, 27, 34, .9);
+  color: var(--gold-light);
+  font-size: 9px;
+  text-align: center;
+}
+
+.unit-drawer .ud-guard[hidden] {
+  display: none;
+}
+
+.unit-drawer .ud-titleline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-right: 20px;
+}
+
+.unit-drawer .ud-side {
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.unit-drawer .ud-side.blue {
+  color: var(--blue);
+}
+
+.unit-drawer .ud-side.red {
+  color: var(--red);
+}
+
+.unit-drawer .ud-name {
+  margin: 0;
+  color: var(--gold-light);
+  font: 700 21px/1.2 SimSun, serif;
+  letter-spacing: 2px;
+}
+
+.unit-drawer .ud-kind {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-drawer .ud-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.unit-drawer .ud-tag {
+  padding: 1px 5px;
+  border: 1px solid var(--edge);
+  background: rgba(23, 27, 34, .55);
+  color: var(--ink);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.unit-drawer .ud-tag.level {
+  border-color: var(--brass);
+  color: var(--gold-light);
+}
+
+/* ---------- 四宫格 ---------- */
+.unit-drawer .ud-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.unit-drawer .ud-stat {
+  min-width: 0;
+  padding: 4px 2px 3px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  text-align: center;
+}
+
+.unit-drawer .ud-stat i {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.unit-drawer .ud-stat b {
+  display: block;
+  margin-top: 1px;
+  color: var(--gold-light);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* ---------- 三条进度 ---------- */
+.unit-drawer .ud-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 7px;
+  padding: 7px 8px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+}
+
+.unit-drawer .ud-meter-head {
+  margin-bottom: 3px;
+  text-align: center;
+  font-size: 9px;
+}
+
+.unit-drawer .ud-meter-head span {
+  display: block;
+  color: var(--muted);
+}
+
+.unit-drawer .ud-meter-head b {
+  display: block;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-drawer .ud-bar {
+  height: 5px;
+  border: 1px solid var(--edge);
+  background: #171b22;
+  overflow: hidden;
+}
+
+.unit-drawer .ud-bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--brass), var(--gold-light));
+}
+
+.unit-drawer .ud-bar.exp > i {
+  background: linear-gradient(90deg, #2f6f5c, var(--success));
+}
+
+.unit-drawer .ud-bar.mp > i {
+  background: linear-gradient(90deg, #355f7a, var(--blue));
+}
+
+/* ---------- 战况 / 技能 / 宝物 ---------- */
+.unit-drawer .ud-note {
+  margin: 7px 0 0;
+  padding: 4px 7px;
+  border-left: 2px solid var(--brass);
+  background: rgba(23, 27, 34, .55);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-drawer .ud-list {
+  display: grid;
+  gap: 4px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-drawer .ud-list li {
+  min-width: 0;
+  padding: 4px 7px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-drawer .ud-list li b,
+.unit-drawer .ud-list li strong {
+  color: var(--gold-light);
+}
+
+.unit-drawer .ud-list li span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.unit-drawer .ud-empty {
+  padding: 4px 7px;
+  border: 1px dashed var(--edge);
+  color: var(--disabled);
+  font-size: 10px;
+  text-align: center;
+}
+
+.unit-drawer .ud-next {
+  margin: 4px 0 0;
+  color: var(--blue);
+  font-size: 9px;
+}
+
+.unit-drawer .ud-next[hidden] {
+  display: none;
+}
+
+/* ---------- 横屏更矮时再压缩一档 ---------- */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root .unit-drawer .ud-panel {
+    width: min(330px, 80vw);
+  }
+  .unit-drawer .ud-body {
+    padding: 7px 10px 10px;
+  }
+  .unit-drawer .ud-hero {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .unit-drawer .ud-portrait {
+    width: 56px;
+    height: 56px;
+  }
+  .unit-drawer .ud-name {
+    font-size: 18px;
+  }
+  .unit-drawer .ud-stat b {
+    font-size: 14px;
+  }
+}
+
+/* ---------- 底部武将信息条：整块可点开详情 ----------
+   横屏下 .nz-battle-bar 是 pointer-events:none（只让按钮区可点），
+   所以信息条必须显式重新开启，否则点击会穿透到地图。 */
+.battle-game .nz-battle-bar .nz-bar-unit,
+.battle-game .nz-battle-bar .nz-bar-unit .selection-summary,
+.battle-game .nz-battle-bar .nz-bar-unit .nz-officer-avatar,
+.battle-game .nz-battle-bar .nz-bar-unit #selectionName,
+.battle-game .nz-battle-bar .nz-bar-unit #selectionStats,
+.battle-page .selection-summary {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.battle-page .selection-summary:hover,
+.battle-page .nz-bar-unit:hover {
+  filter: brightness(1.12);
+}
+
+/* ---------- 三国战纪：详情只显示 头像/名称/等级/技能 ----------
+   mode-gated：仅 HTML 带 sanguo-mode（v.sanguoStage1）时，且抽屉被标记为 ud-story 时生效 */
+html.sanguo-mode .ud-panel.ud-story .ud-side,
+html.sanguo-mode .ud-panel.ud-story .ud-kind,
+html.sanguo-mode .ud-panel.ud-story .ud-tags .ud-tag:not(.level),
+html.sanguo-mode .ud-panel.ud-story .ud-stats,
+html.sanguo-mode .ud-panel.ud-story .ud-meters,
+html.sanguo-mode .ud-panel.ud-story .ud-note,
+html.sanguo-mode .ud-panel.ud-story .ud-next,
+html.sanguo-mode .ud-panel.ud-story ul:nth-of-type(2) {
+  display: none !important;
+}
+/* 等级标签放大居中，作为核心信息 */
+html.sanguo-mode .ud-panel.ud-story .ud-tags .ud-tag.level {
+  font-size: 1rem; font-weight: 800; color: #ffd23f;
+  padding: .15rem .6rem; border: 1px solid #c9a441; border-radius: .3rem;
+  background: rgba(40,30,12,.7);
+}
+/* 技能列表项突出 */
+html.sanguo-mode .ud-panel.ud-story .ud-list li { font-size: .95rem; padding: .35rem 0; }
+
+/* ---------- BOSS 详情：复用普通武将框架，不新增区块 ---------- */
+.ud-tag.boss {
+  border-color: #b44636;
+  color: #ff9b7a;
+  background: rgba(92, 24, 18, .7);
+  font-weight: 800;
+}
+
+/* 三国战纪模式下普通武将隐藏这几格；BOSS 打开它们来放属性/特点/克制 */
+html.sanguo-mode .ud-panel.ud-story.ud-boss .ud-kind,
+html.sanguo-mode .ud-panel.ud-story.ud-boss .ud-note {
+  display: block !important;
+}
+html.sanguo-mode .ud-panel.ud-story.ud-boss .ud-stats,
+html.sanguo-mode .ud-panel.ud-story.ud-boss ul:nth-of-type(2) {
+  display: grid !important;
+}
+html.sanguo-mode .ud-panel.ud-story.ud-boss .ud-tags .ud-tag.boss {
+  display: inline-block !important;
+}
+
+.unit-drawer .ud-note.is-boss {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.55;
+}
+.unit-drawer .ud-list li.ud-boss-counter {
+  white-space: normal;
+  line-height: 1.5;
+}
+.unit-drawer .ud-list li.ud-boss-counter b { color: #ffd23f; }
+
+/* ---------- 小兵辅助情报：类别特点 / 属性应对 ---------- */
+.unit-drawer .ud-minion-intel {
+  margin: 7px 0 0;
+  padding: 6px 8px;
+  border: 1px solid var(--brass);
+  background: rgba(40, 30, 12, .45);
+  line-height: 1.45;
+}
+.unit-drawer .ud-minion-intel[hidden] { display: none !important; }
+.unit-drawer .ud-mi-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+}
+.unit-drawer .ud-mi-head b { color: var(--gold-light); font-size: 12px; }
+.unit-drawer .ud-mi-head span { color: var(--muted); font-size: 9px; }
+.unit-drawer .ud-mi-list {
+  margin: 4px 0 0; padding-left: 15px;
+  color: var(--ink); font-size: 10px;
+}
+.unit-drawer .ud-mi-counter {
+  margin: 5px 0 0; color: var(--muted); font-size: 10px; white-space: normal;
+}
+.unit-drawer .ud-mi-counter b { color: #ffd23f; }
+/* 三国战纪模式下详情被精简，小兵情报区块需显式保留 */
+html.sanguo-mode .ud-panel.ud-story .ud-minion-intel { display: block !important; }

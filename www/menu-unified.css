@@ -1,0 +1,345 @@
+/* ==========================================================================
+   菜单窗口统一优化（mod）
+   1) 统一所有菜单窗口的框架风格（标题栏 / 滚动主体 / 固定底部）
+   2) 提示信息不再被整体隐藏 —— 横屏进入右侧「信息区」，竖屏显示在配置项下方
+   3) 横屏启用「左选项 + 右信息」双栏，尽量展示更多选项
+   4) 解除移动端把列表/按钮压到 26px 的过度压缩
+   参考官方 Web 版（横屏）dialog-layout.css 的双栏布局
+   ========================================================================== */
+
+/* ---------- 1. 统一框架外观 ---------- */
+dialog.dialog-framed {
+  --nz-menu-radius: 8px;
+  box-sizing: border-box;
+  border-radius: var(--nz-menu-radius);
+  border: 2px solid #b19c6a;
+  background: #213128;
+  color: #e8dfbc;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .55);
+}
+dialog.dialog-framed > .dialog-layout {
+  border-radius: var(--nz-menu-radius);
+}
+dialog.dialog-framed .dialog-fixed-header {
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #2a3d31, #213128);
+  border-bottom: 1px solid #62704c;
+  border-radius: var(--nz-menu-radius) var(--nz-menu-radius) 0 0;
+}
+dialog.dialog-framed .dialog-fixed-header h2 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #f3e6bf;
+}
+dialog.dialog-framed .dialog-fixed-header .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #9fb08d;
+}
+dialog.dialog-framed .dialog-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px;
+}
+dialog.dialog-framed .dialog-fixed-footer {
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #213128, #1b2820);
+  border-top: 1px solid #62704c;
+  border-radius: 0 0 var(--nz-menu-radius) var(--nz-menu-radius);
+}
+dialog.dialog-framed .dialog-fixed-footer button {
+  min-height: 44px;
+}
+
+/* ---------- 2. 提示信息：恢复显示（覆盖 dialog-layout.css 的 display:none） ---------- */
+.command-settings-heading,
+.war-resources,
+#commandPreview,
+#commandError {
+  display: block !important;
+}
+.war-resources {
+  display: flex !important;
+}
+/* 内容为空时仍然隐藏，避免大片空白 */
+.command-settings-heading:empty,
+.war-resources:empty,
+#commandPreview:empty,
+#commandError:empty {
+  display: none !important;
+}
+.command-settings-heading {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #4a5a41;
+  color: #f0dfae;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+#commandPreview,
+#commandError {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#commandPreview {
+  color: #cbd8bd;
+}
+#commandError {
+  color: #e8a58a;
+}
+
+/* ---------- 3. 解除移动端过度压缩（landscape-fit.css 的 26px 规则） ---------- */
+:root #civicDialog.civic-command-dialog :is(.officer-picker-head, .officer-picker-row) {
+  min-height: 34px !important;
+  height: auto !important;
+  padding: 4px 8px !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+}
+:root #civicDialog.civic-command-dialog :is(.city-command-nav button, .dialog-fixed-footer button, .month-actions button, .dialog-scroll-body button, #commandForm button) {
+  min-height: 34px !important;
+  height: auto !important;
+  padding: 5px 8px !important;
+  font-size: 13px !important;
+}
+:root #civicDialog.civic-command-dialog .dialog-fixed-footer .command-confirm {
+  min-height: 40px !important;
+  height: auto !important;
+  font-size: 14px !important;
+}
+:root #civicDialog.civic-command-dialog .command-settings-heading,
+:root #civicDialog.civic-command-dialog .command-preview {
+  font-size: 12px !important;
+  padding: 6px 9px !important;
+}
+:root #civicDialog.civic-command-dialog .compact-resources {
+  padding: 5px 10px !important;
+  gap: 12px !important;
+  font-size: 12px !important;
+}
+:root #civicDialog.civic-command-dialog .dialog-scroll-body {
+  padding: 8px 12px !important;
+}
+
+/* ---------- 4. 统一各菜单窗口尺寸 ---------- */
+dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) {
+  width: min(560px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+dialog.dialog-framed:is(.global-intel, .save-manager) {
+  width: min(760px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+dialog.dialog-framed:is(.info-dialog, .item-details-dialog, .work-statement, .action-details-dialog, .city-batch-review, .persuade-officer-dialog, .add-officer-dialog, .drill-dialog) {
+  width: min(540px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+
+/* ---------- 5. 展示更多选项：解除列表限高 ---------- */
+#commandRoster,
+#warRoster {
+  max-height: min(40vh, 320px);
+}
+.ruler-choices,
+.officer-choices {
+  max-height: min(46vh, 420px);
+}
+
+/* ==========================================================================
+   6. 横屏：左选项 + 右信息 双栏
+   ========================================================================== */
+@media (orientation: landscape) and (min-width: 600px) {
+
+  /* --- 6.1 窗口放大到横屏可用尺寸 --- */
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) {
+    width: min(940px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: min(640px, var(--dialog-max-height, calc(100vh - 24px))) !important;
+  }
+  dialog.dialog-framed:is(.global-intel, .save-manager) {
+    width: min(980px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: min(640px, var(--dialog-max-height, calc(100vh - 24px))) !important;
+  }
+  dialog.dialog-framed:is(.info-dialog, .item-details-dialog, .work-statement, .action-details-dialog, .city-batch-review, .persuade-officer-dialog, .add-officer-dialog, .drill-dialog) {
+    width: min(660px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  /* --- 6.2 指令 / 出征：左列武将名单，右列配置 + 提示信息 --- */
+  /* 让滚动主体形成定高弹性链，名单与配置各自内部滚动 */
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .dialog-scroll-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) :is(#civicContent, #warContent) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) :is(#commandForm, #warForm) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.7fr) minmax(252px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) #commandRoster {
+    max-height: none !important;
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* 名单行可压缩，避免右侧列被挤出可视区 */
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) :is(#commandRoster, #warRoster) :is(.officer-picker-head, .officer-picker-row) {
+    min-width: 0;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .war-roster-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) #warRoster {
+    max-height: none !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .command-settings {
+    display: block !important;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 12px 14px;
+    border: 1px solid #4a5a41;
+    border-radius: 6px;
+    background: #1a2620;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .command-settings :is(select, input) {
+    min-height: 42px;
+  }
+  /* 资源条横排铺满，作为顶部状态条 */
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .compact-resources {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 0 10px;
+    padding: 7px 12px;
+    border: 1px solid #4a5a41;
+    border-radius: 6px;
+    background: #1a2620;
+    font-size: 12px;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .city-command-nav {
+    gap: 8px !important;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .city-command-nav button {
+    min-height: 38px !important;
+    height: auto !important;
+    font-size: 14px !important;
+    letter-spacing: 1px;
+  }
+  /* 命令面板：空间足够时把标题显示出来（窄屏仍隐藏，保持紧凑） */
+  @media (min-width: 820px) {
+    :root #civicDialog.civic-command-dialog .dialog-fixed-header.with-command-nav > div:first-child {
+      display: block !important;
+      flex: 0 0 auto;
+    }
+    :root #civicDialog.civic-command-dialog .dialog-fixed-header.with-command-nav > div:first-child .eyebrow {
+      display: none !important;
+    }
+    :root #civicDialog.civic-command-dialog .dialog-fixed-header.with-command-nav > div:first-child h2 {
+      margin: 0 !important;
+      font-size: 16px !important;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+  }
+
+  /* --- 6.3 全局情报：筛选条压成一行，表格占满剩余高度 --- */
+  dialog#globalIntel .dialog-scroll-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  dialog#globalIntel .intel-tabs {
+    flex: 0 0 auto;
+    margin: 0 0 8px;
+  }
+  dialog#globalIntel .intel-tabs button {
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  /* 筛选控件压成一行，给表格让出高度 */
+  dialog#globalIntel #intelFilters {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    align-items: end;
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+  dialog#globalIntel .intel-primary-filters,
+  dialog#globalIntel .intel-secondary-filters {
+    display: contents;
+  }
+  dialog#globalIntel #intelFilters label,
+  dialog#globalIntel #intelFilters button {
+    min-width: 0;
+  }
+  dialog#globalIntel .intel-table-scroll {
+    max-height: none !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  dialog#globalIntel #intelResultCount {
+    flex: 0 0 auto;
+    margin: 0 0 6px;
+  }
+
+  /* --- 6.4 存档管理：记录列表占满高度 --- */
+  dialog#saveManager .dialog-scroll-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  dialog#saveManager #saveRecords {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog#saveManager .save-tabs {
+    flex: 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   7. 竖屏：提示信息显示在配置项下方，不再丢失
+   ========================================================================== */
+@media (orientation: portrait) {
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .command-settings {
+    display: block !important;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #4a5a41;
+    border-radius: 6px;
+    background: #1a2620;
+  }
+  dialog.dialog-framed:is(.civic-command-dialog, .war-dialog) .compact-resources {
+    margin-bottom: 8px;
+  }
+}

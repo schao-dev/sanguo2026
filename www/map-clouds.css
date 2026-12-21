@@ -1,0 +1,93 @@
+.strategy-game .map-clouds {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  contain: layout paint;
+}
+.strategy-game .map-cloud {
+  position: absolute;
+  left: -560px;
+  display: block;
+  width: var(--cloud-width);
+  height: auto;
+  max-width: none;
+  opacity: .95;
+  pointer-events: none;
+  animation: shanhe-cloud-drift var(--cloud-duration) linear infinite;
+  animation-delay: var(--cloud-delay);
+  will-change: transform;
+}
+.map-cloud-1 {
+  top: 2%;
+  --cloud-width:140px;
+  --cloud-duration:155s;
+  --cloud-delay:-38s;
+}
+.map-cloud-2 {
+  top: 20%;
+  --cloud-width:105px;
+  --cloud-duration:185s;
+  --cloud-delay:-123s;
+}
+.map-cloud-3 {
+  top: 40%;
+  --cloud-width:160px;
+  --cloud-duration:140s;
+  --cloud-delay:-68s;
+}
+.map-cloud-4 {
+  top: 60%;
+  --cloud-width:180px;
+  --cloud-duration:175s;
+  --cloud-delay:-42s;
+}
+.map-cloud-5 {
+  top: 81%;
+  --cloud-width:90px;
+  --cloud-duration:125s;
+  --cloud-delay:-95s;
+}
+.map-cloud-6 {
+  top: 50%;
+  --cloud-width:75px;
+  --cloud-duration:165s;
+  --cloud-delay:-85s;
+}
+@keyframes shanhe-cloud-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(2390px, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strategy-game .map-cloud {
+    animation-play-state: paused;
+    will-change: auto;
+  }
+}
+.strategy-game .map-rain {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(24, 42, 63, .16);
+}
+.strategy-game .map-rain[hidden] {
+  display: none;
+}
+.strategy-game .map-rain canvas {
+  image-rendering: auto;
+}

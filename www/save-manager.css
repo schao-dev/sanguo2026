@@ -1,0 +1,333 @@
+.save-manager {
+  max-width: 760px;
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(var(--game-small-viewport-height,100vh) - 24px);
+  padding: 0;
+  border: 2px solid #b19c6a;
+  background: #213128;
+  color: #ede8d4;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.save-manager::backdrop {
+  background: rgba(11, 18, 16, .66);
+}
+.save-manager-inner {
+  padding: 20px;
+}
+.save-manager header {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #62704c;
+}
+.save-manager header span {
+  font-size: 11px;
+  color: #d9b774;
+  letter-spacing: 2px;
+}
+.save-manager h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+.save-manager h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.save-manager button {
+  min-height: 44px;
+  border: 1px solid #7b8868;
+  background: #304332;
+  color: #e8dfc2;
+  padding: 8px 12px;
+  font: 13px "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.save-manager header button {
+  width: 44px;
+  font-size: 22px;
+  padding: 0;
+}
+.save-manager button:focus-visible,
+.save-manager input:focus-visible,
+.save-manager select:focus-visible {
+  outline: 2px solid #f3d798;
+  outline-offset: 2px;
+}
+.save-manager button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.save-toolbar,
+.save-tabs,
+.save-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.save-toolbar {
+  margin: 14px 0 8px;
+}
+.save-toolbar button {
+  flex: 1;
+}
+.save-manager .save-note {
+  color: #b8c4ad;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.save-tabs {
+  margin: 16px 0 12px;
+}
+.save-tabs button {
+  flex: 1;
+}
+.save-tabs button[aria-pressed=true] {
+  border-color: #e5c47f;
+  background: #d7b879;
+  color: #283324;
+}
+.save-record {
+  border: 1px solid #5c6c50;
+  padding: 13px;
+  margin: 10px 0;
+  background: #1b2c23;
+}
+.save-record p,
+#saveEditor p {
+  white-space: pre-line;
+  line-height: 1.7;
+  font-size: 12px;
+  color: #cdd3bd;
+  margin: 8px 0 12px;
+}
+#saveEditor {
+  padding: 14px;
+  border: 1px solid #dfc181;
+  background: #34432d;
+  margin: 14px 0;
+}
+#saveEditor label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  margin: 10px 0;
+}
+#saveEditor input,
+#saveEditor select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  background: #17291e;
+  color: #f1e7c9;
+  border: 1px solid #91a17c;
+  font: 14px "Microsoft YaHei", sans-serif;
+}
+.save-error {
+  color: #f2b29a;
+  line-height: 1.7;
+}
+#saveEditor .save-row-actions button:last-child {
+  background: #d7b879;
+  color: #283324;
+}
+.save-manager [hidden] {
+  display: none !important;
+}
+#saveLibraryRecovery {
+  margin-top: 14px;
+}
+@media (max-width: 520px) {
+  .save-manager-inner {
+    padding: 14px;
+  }
+  .save-toolbar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .save-row-actions button {
+    flex: 1 1 auto;
+    padding: 8px;
+  }
+  .save-manager h2 {
+    font-size: 22px;
+  }
+}
+#saveStatus {
+  white-space: pre-line;
+  line-height: 1.7;
+  font-size: 13px;
+  color: #e6d397;
+}
+#saveStatus.save-error {
+  color: #f2b29a;
+}
+#saveStatus:empty {
+  display: none;
+}
+#saveRecords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#saveRecords .save-record {
+  margin: 0;
+}
+#saveRecords .save-error {
+  grid-column: 1/-1;
+}
+@media (max-width: 620px) {
+  #saveRecords {
+    grid-template-columns: 1fr;
+  }
+}
+#saveManager {
+  width: min(580px, calc(100vw - 24px));
+  max-width: 580px;
+}
+#saveManager.dialog-framed {
+  --dialog-max-height:min(560px,calc(var(--game-small-viewport-height,100vh) - 48px));
+}
+#saveManager.dialog-framed .dialog-fixed-header {
+  padding: 8px 12px !important;
+  gap: 8px;
+  min-height: 0;
+  flex-wrap: nowrap;
+}
+#saveManager.dialog-framed .dialog-fixed-header h2 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+#saveManager.dialog-framed .dialog-scroll-body {
+  padding: 10px 12px;
+}
+#saveManager.dialog-framed .dialog-fixed-footer {
+  padding: 8px 12px;
+}
+#saveManager .save-note {
+  margin: 6px 0 10px;
+  line-height: 1.5;
+}
+#saveManager summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gold,#d9b774);
+  list-style: none;
+}
+#saveManager summary::-webkit-details-marker {
+  display: none;
+}
+#saveManager summary::before {
+  content: "\203a";
+  font-size: 18px;
+  line-height: 1;
+}
+#saveManager details[open] > summary::before {
+  transform: rotate(90deg);
+}
+#saveManager summary:focus-visible {
+  outline: 2px solid #f3d798;
+  outline-offset: 2px;
+}
+#saveManager .save-file-tools {
+  border-bottom: 1px solid var(--edge,#62704c);
+}
+#saveManager .save-toolbar {
+  display: flex;
+  margin: 0 0 8px;
+  gap: 6px;
+}
+#saveManager .save-toolbar button {
+  padding: 6px 8px;
+  min-width: 0;
+}
+#saveManager .save-tabs {
+  margin: 8px 0;
+  gap: 6px;
+}
+#saveManager .save-tabs button {
+  padding: 6px 8px;
+}
+#saveRecords {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#saveManager .save-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+}
+#saveManager .save-record-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#saveManager .save-record h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#saveManager .save-record p {
+  margin: 3px 0 0;
+  line-height: 1.5;
+  font-size: 12px;
+}
+#saveManager .save-record > .save-row-actions {
+  justify-content: flex-end;
+  align-items: flex-start;
+  max-width: 150px;
+  gap: 6px;
+}
+#saveManager .save-row-actions button {
+  padding: 6px 9px;
+  flex: 0 0 auto;
+  min-width: 44px;
+}
+#saveManager .save-record-more {
+  flex-basis: 100%;
+}
+#saveManager .save-record-more > summary {
+  justify-content: flex-end;
+}
+#saveManager .save-record-more > .save-row-actions {
+  justify-content: flex-end;
+}
+#saveManager .is-empty {
+  min-height: 54px;
+}
+#saveManager #saveEditor {
+  padding: 10px;
+  margin: 8px 0;
+}
+#saveManager #saveStatus {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  #saveManager.dialog-framed {
+    --dialog-max-height:min(560px,calc(var(--game-small-viewport-height,100vh) - 32px));
+  }
+  #saveManager .save-record {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  #saveManager .save-record > .save-row-actions {
+    max-width: 102px;
+  }
+  #saveManager .save-row-actions button {
+    padding: 6px 7px;
+  }
+  #saveManager .save-toolbar {
+    flex-wrap: wrap;
+  }
+}

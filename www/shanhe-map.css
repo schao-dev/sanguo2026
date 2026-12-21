@@ -1,0 +1,331 @@
+:root .strategy-game #landscape {
+  image-rendering: auto;
+  filter: none;
+}
+:root .strategy-game .atlas {
+  background: #445a36;
+  box-shadow: inset 0 0 70px rgba(20, 33, 27, .627);
+}
+:root .strategy-game .atlas-watermark,
+:root .strategy-game .map-region,
+:root .strategy-game .river-label,
+:root .strategy-game .compass {
+  display: none;
+}
+:root .strategy-game .city-node {
+  gap: 0;
+  isolation: isolate;
+}
+:root .strategy-game .city-node canvas {
+  width: 135px;
+  height: 104px;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 2px #13251e99);
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] canvas {
+  filter: drop-shadow(0 2px 1px #161f1b99) drop-shadow(0 0 3px #f3dfa138);
+}
+:root .strategy-game .city-node[data-relation=\4e2d\7acb] canvas {
+  filter: saturate(.65) brightness(.94) drop-shadow(0 4px 2px #13251e99);
+}
+:root .strategy-game .city-node .city-name {
+  position: relative;
+  min-width: 88px;
+  min-height: 29px;
+  padding: 4px 10px;
+  border: 1px solid #b09a5a;
+  border-radius: 2px;
+  background: linear-gradient(rgba(48, 54, 40, .96), rgba(23, 30, 26, .96));
+  box-shadow: inset 0 0 0 2px rgba(216, 190, 120, .133), 0 3px 6px rgba(13, 24, 27, .667);
+  color: #f2e5bf;
+  font: 700 17px SimSun, serif;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  text-shadow: 0 2px 2px #000b;
+  line-height: 20px;
+}
+:root .strategy-game .city-node .city-name:after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  left: 2px;
+  border: 1px solid #d8be7829;
+  pointer-events: none;
+}
+:root .strategy-game .city-node .city-name small {
+  margin-right: 6px;
+  font-size: 11px;
+  color: var(--faction);
+  text-shadow: 0 1px #000;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name {
+  border-color: #cdb96f;
+  background: linear-gradient(rgba(23, 63, 80, .96), rgba(16, 37, 47, .96));
+  box-shadow: inset 0 0 0 2px rgba(163, 204, 230, .133), 0 3px 7px rgba(13, 24, 27, .667);
+  color: #fff0c6;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name::before {
+  content: "";
+  display: none;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name small {
+  color: #f1d27f;
+}
+:root .strategy-game .city-node[data-relation=\4e2d\7acb] .city-name {
+  border-color: #958b67;
+  background: linear-gradient(rgba(59, 62, 49, .96), rgba(37, 43, 35, .96));
+  color: #dfdcc9;
+  box-shadow: inset 0 0 0 2px rgba(216, 190, 120, .094), 0 3px 6px rgba(13, 24, 27, .667);
+}
+:root .strategy-game .city-node.selected::before {
+  top: -2px;
+  right: -3px;
+  bottom: -7px;
+  left: -3px;
+  border: 1px solid #f3dfa1;
+  background: linear-gradient(rgba(243, 223, 161, .047), rgba(243, 223, 161, .133));
+  box-shadow: inset 0 0 0 3px rgba(243, 223, 161, .094), 0 0 12px rgba(243, 223, 161, .25);
+  z-index: -1;
+}
+:root .strategy-game .city-node.selected::after {
+  content: "\9009\5b9a";
+  top: -23px;
+  padding: 2px 8px;
+  background: linear-gradient(#f8e6b0, #d6b56a);
+  color: #3c2f19;
+  border: 1px solid #f3dfa1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .4);
+  font: 12px SimSun, serif;
+  letter-spacing: 3px;
+}
+:root .strategy-game .city-node:focus-visible {
+  outline: 2px solid #f3dfa1;
+  outline-offset: 7px;
+}
+:root .strategy-game .city-node:hover {
+  filter: brightness(1.1);
+}
+:root .strategy-game #roads {
+  display: none;
+}
+:root .strategy-game .strategy-road {
+  stroke: #3a3020;
+  stroke-width: 8;
+  opacity: .8;
+  stroke-linecap: round;
+}
+:root .strategy-game .strategy-road-inner {
+  stroke: #d1b688;
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+  opacity: .9;
+  stroke-linecap: butt;
+  filter: drop-shadow(0 1px 0 #f3dfa155);
+}
+:root .strategy-game .strategy-road-inner.connected {
+  stroke: #ffe1a1;
+  stroke-width: 4;
+  opacity: 1;
+}
+:root .strategy-game .atlas-caption {
+  background: linear-gradient(rgba(34, 41, 34, .96), rgba(17, 26, 23, .96));
+  border: 1px solid #b09a5a;
+  border-radius: 2px;
+  color: #f2d592;
+  padding: 8px 15px;
+  letter-spacing: 5px;
+  box-shadow: inset 0 0 0 2px rgba(216, 190, 120, .133), 0 3px 8px rgba(0, 0, 0, .333);
+}
+:root .strategy-game .city-title canvas {
+  image-rendering: auto;
+  padding: 1px;
+  background: linear-gradient(#485969, #28333f);
+  width: 90px;
+  height: 70px;
+}
+:root .strategy-game .atlas-scroll {
+  background: #394f36;
+}
+@media (max-width: 540px) {
+  :root .strategy-game .city-node .city-name {
+    font-size: 17px;
+  }
+  :root .strategy-game .city-title canvas {
+    width: 84px;
+    height: 66px;
+  }
+}
+:root .strategy-game .city-node .city-name {
+  background: var(--city-banner,#274653);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--city-banner,#274653) 98%, white),
+      var(--city-banner,#274653));
+  border-color: #8b999a;
+  border-color: color-mix(in srgb, var(--city-banner,#274653) 40%, white);
+  color: #fff9e9;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .086), 0 3px 7px rgba(7, 16, 23, .733);
+  text-shadow: 0 1px 2px #000c;
+}
+:root .strategy-game .city-node .city-name small {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 2px;
+  background: rgba(0, 0, 0, .333);
+  border: 1px solid #ffffff60;
+  border-radius: 2px;
+  color: #fff8e5;
+  font-size: 12px;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+:root .strategy-game .city-node[data-relation=\4e2d\7acb] .city-name {
+  background: linear-gradient(#555c62, #30363b);
+  border-color: #b3bbc0;
+  color: #e5e9eb;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .07), 0 3px 6px rgba(7, 16, 23, .667);
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] {
+  z-index: 3;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] canvas {
+  filter: drop-shadow(0 2px 2px #382814) drop-shadow(0 0 5px #fff4b8) drop-shadow(0 0 13px #ffd45bcc);
+  animation: own-city-glow 3.2s ease-in-out infinite;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name {
+  border: 2px solid #ffe59a;
+  color: #fffce7;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 233, 165, .2),
+    0 0 0 1px #624715,
+    0 0 15px rgba(255, 212, 91, .533),
+    0 4px 8px rgba(7, 16, 23, .733);
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name::before {
+  content: attr(data-own-label);
+  display: block;
+  position: absolute;
+  right: -7px;
+  top: -19px;
+  padding: 1px 5px;
+  border: 1px solid #fff2be;
+  border-radius: 2px;
+  background: linear-gradient(#ffedb2, #e7bb56);
+  box-shadow: 0 2px 4px rgba(37, 27, 19, .627);
+  color: #3f2c0b;
+  font: 700 11px/16px SimSun, serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: none;
+  pointer-events: none;
+}
+/* v0.36.33: 非玩家城池也显示驻城武将人数徽标，用与玩家黄色区分的底色 */
+:root .strategy-game .city-node[data-relation=\654C\65B9] .city-name::before,
+:root .strategy-game .city-node[data-relation=\4E2D\7ACB] .city-name::before {
+  content: none;
+  display: block;
+  position: absolute;
+  right: -7px;
+  top: -19px;
+  padding: 1px 5px;
+  border: 1px solid #e6b3a6;
+  border-radius: 2px;
+  background: linear-gradient(#d98a79, #a84536);
+  box-shadow: 0 2px 4px rgba(37, 27, 19, .627);
+  color: #fff3ec;
+  font: 700 11px/16px SimSun, serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: none;
+  pointer-events: none;
+}
+/* 中立城池用灰蓝底色，与敌方的砖红进一步区分 */
+:root .strategy-game .city-node[data-relation=\4E2D\7ACB] .city-name::before {
+  border-color: #b9c6cc;
+  background: linear-gradient(#8f9ca6, #5e6b76);
+  color: #f2f6f7;
+}
+:root .strategy-game .city-node[data-relation=\6211\65b9] .city-name small {
+  color: #fff2bd;
+  border-color: #ffe59a;
+  background: rgba(0, 0, 0, .4);
+}
+:root .strategy-game .city-node.selected {
+  z-index: 4;
+}
+.transfer-map-picker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--brass);
+  color: var(--gold-light);
+  font-size: 12px;
+}
+.transfer-map-picker[hidden] {
+  display: none;
+}
+.transfer-map-picker button,
+.transfer-map-button {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--brass);
+  background: var(--button-fill);
+  color: var(--ink);
+  font-size: 12px;
+}
+.transfer-map-picker:not([hidden]) + .atlas-scroll .city-node:disabled {
+  opacity: .35;
+  cursor: default;
+}
+:root .strategy-game .city-node.transfer-destination {
+  z-index: 5;
+}
+:root .strategy-game .city-node.transfer-destination .city-name {
+  border-color: var(--gold-light);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+:root .strategy-game .faction-key.liu {
+  background: #65501e;
+  border-color: #ffe59a;
+  color: #fff0b8;
+  box-shadow: 0 0 7px rgba(255, 212, 91, .4);
+}
+@keyframes own-city-glow {
+  0%, 100% {
+    filter: drop-shadow(0 2px 2px #382814) drop-shadow(0 0 5px #fff4b8) drop-shadow(0 0 12px #ffd45bb3);
+  }
+  50% {
+    filter: drop-shadow(0 2px 2px #382814) drop-shadow(0 0 7px #fff8d6) drop-shadow(0 0 18px #ffd45be6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .strategy-game .city-node[data-relation=\6211\65b9] canvas {
+    animation: none;
+  }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  :root .strategy-game .city-node .city-name {
+    min-width: 72px;
+    min-height: 24px;
+    padding: 2px 6px;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 1px;
+  }
+  :root .strategy-game .city-node .city-name small {
+    min-width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    font-size: 11px;
+  }
+}

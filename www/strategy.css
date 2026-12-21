@@ -1,0 +1,3140 @@
+.strategy-game {
+  min-height: 750px;
+}
+.battle-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  font-size: 12px;
+}
+.battle-link:hover {
+  border-color: var(--gold);
+}
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.strategy-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 294px;
+  gap: 20px;
+}
+.strategy-board {
+  min-width: 0;
+  align-self: start;
+  border: 1px solid #667255;
+  background: #202c24;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+}
+.strategy-board .map-heading {
+  height: 42px;
+}
+.atlas-heading {
+  color: #e5d3a4;
+  letter-spacing: 3px;
+}
+.atlas-number {
+  font-size: 10px;
+  color: var(--muted);
+}
+.atlas-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.atlas {
+  position: relative;
+  width: 100%;
+  min-width: 680px;
+  aspect-ratio: 896/530;
+  isolation: isolate;
+  overflow: hidden;
+  background: #899768;
+}
+.atlas canvas,
+.atlas svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atlas canvas {
+  image-rendering: pixelated;
+}
+.atlas-watermark {
+  position: absolute;
+  left: 7%;
+  top: 5%;
+  font: 70px SimSun, serif;
+  letter-spacing: 18px;
+  color: rgba(52, 77, 56, .17);
+  pointer-events: none;
+}
+.map-region {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(52, 74, 56, .67);
+  font: 18px SimSun, serif;
+  letter-spacing: 8px;
+}
+.region-west {
+  left: 5%;
+  top: 78%;
+}
+.region-north {
+  left: 37%;
+  top: 6%;
+}
+.region-east {
+  right: 7%;
+  top: 15%;
+}
+.river-label {
+  position: absolute;
+  left: 49%;
+  top: 48%;
+  font: 13px SimSun, serif;
+  color: #e7e5ba;
+  transform: rotate(54deg);
+  letter-spacing: 7px;
+  pointer-events: none;
+}
+.compass {
+  position: absolute;
+  right: 24px;
+  bottom: 42px;
+  text-align: center;
+  font: 12px SimSun, serif;
+  color: #344c3b;
+  line-height: 16px;
+}
+.compass span {
+  font-size: 35px;
+  line-height: 35px;
+}
+.atlas-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  color: #e7e2bc;
+  background: rgba(44, 71, 57, .79);
+  border: 1px solid #b8c19a88;
+  padding: 5px 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+.city-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  --faction:#8fc7c5;
+  z-index: 2;
+  scroll-margin: 20px;
+}
+.city-node[data-faction=cao] {
+  --faction:#e5a18a;
+}
+.city-node canvas {
+  position: static;
+  width: 70px;
+  height: 56px;
+  filter: drop-shadow(3px 4px 0 #283e3344);
+}
+.city-node .city-name {
+  display: block;
+  min-width: 80px;
+  background: rgba(31, 66, 69, .96);
+  color: #f6efce;
+  border: 1px solid var(--faction);
+  padding: 4px 8px;
+  font: 700 17px SimSun, serif;
+  letter-spacing: 3px;
+  box-shadow: 2px 3px rgba(45, 68, 59, .533);
+}
+.city-node[data-faction=cao] .city-name {
+  background: rgba(102, 61, 48, .96);
+}
+.city-node .city-name small {
+  font-size: 10px;
+  color: var(--faction);
+  margin-right: 7px;
+  letter-spacing: 0;
+}
+.city-node.selected::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 1px;
+  bottom: 0;
+  left: 1px;
+  border: 2px solid #ffe2a0;
+  background: rgba(255, 230, 160, .11);
+  box-shadow: 0 0 0 2px #40503b, inset 0 0 0 2px rgba(255, 242, 190, .333);
+  pointer-events: none;
+}
+.city-node.selected::after {
+  content: "\5df2\9009";
+  position: absolute;
+  top: -16px;
+  background: #f0d28e;
+  color: #354435;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 3px 6px;
+  box-shadow: 2px 2px #3f503a;
+}
+.city-node:hover {
+  filter: brightness(1.12);
+}
+.city-node:active {
+  filter: brightness(1.3);
+}
+.city-node:focus-visible {
+  outline: 3px solid #fff2ba;
+  outline-offset: 5px;
+}
+.strategy-road {
+  stroke: #3a5142;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: .55;
+}
+.strategy-road-inner {
+  stroke: #d7c88b;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  opacity: .85;
+}
+.strategy-road-inner.connected {
+  stroke: #fff0b1;
+  stroke-width: 4;
+  opacity: 1;
+}
+.strategy-map-footer {
+  min-height: 39px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #c2c9ac;
+}
+.faction-key {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 20px;
+  border: 1px solid #8fc7c5;
+  color: #c8e5dc;
+  background: #254c50;
+  margin-right: 3px;
+  font: 12px SimSun;
+}
+.faction-key.cao {
+  border-color: #e5a18a;
+  background: #6d4437;
+  color: #f0cfb0;
+  margin-left: 12px;
+}
+.road-key {
+  display: inline-block;
+  width: 18px;
+  border-top: 2px dashed #d7c88b;
+  margin: 0 4px 3px 12px;
+}
+.city-panel {
+  gap: 12px;
+  min-width: 0;
+}
+.city-summary,
+.garrison,
+.city-neighbors {
+  border: 1px solid var(--edge);
+  padding: 14px;
+  background:
+    linear-gradient(
+      130deg,
+      #27352b,
+      #1b2822);
+}
+.city-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 14px 0 12px;
+  position: relative;
+}
+.city-title canvas {
+  width: 70px;
+  height: 63px;
+  image-rendering: pixelated;
+  border: 1px solid #6d7955;
+  background: #344536;
+  padding: 6px;
+}
+.city-title h2 {
+  font-size: 30px;
+  margin: 4px 0;
+  letter-spacing: 5px;
+}
+.city-title p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+}
+.city-seal {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  writing-mode: vertical-rl;
+  font: 17px SimSun, serif;
+  border: 1px solid currentColor;
+  padding: 5px 3px;
+  opacity: .8;
+}
+.city-resources {
+  margin: 0;
+  border-top: 1px solid var(--edge);
+}
+.city-resources > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #44513b77;
+  min-height: 44px;
+}
+.city-resources > div:last-child {
+  border: 0;
+}
+.city-resources dt {
+  font-size: 12px;
+  color: #c1c8b0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.city-resources dd {
+  font-size: 20px;
+  margin: 0;
+  color: #ebd09b;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.resource-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  position: relative;
+}
+.money-icon {
+  border: 3px solid #d9b774;
+  box-shadow: 2px 2px #7e7046;
+}
+.money-icon:after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #d9b774;
+  left: 3px;
+  top: 3px;
+}
+.food-icon {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 40%,
+      #b6c489 40% 60%,
+      transparent 60%);
+  border-bottom: 3px solid #b6c489;
+}
+.food-icon:after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  bottom: 5px;
+  left: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #b6c489 0 2px,
+      transparent 2px 4px);
+}
+.army-icon {
+  border-left: 3px solid #93bac3;
+  border-right: 3px solid #93bac3;
+  border-bottom: 3px solid #93bac3;
+}
+.army-icon:after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #93bac3;
+  left: 2px;
+  top: 0;
+}
+.garrison {
+  padding-bottom: 9px;
+}
+.officer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid #44513b77;
+}
+.officer canvas {
+  width: 37px;
+  height: 42px;
+  image-rendering: pixelated;
+  background: #384638;
+  border: 1px solid #627057;
+}
+.officer-info {
+  flex: 1;
+}
+.officer-info strong {
+  font: 700 17px SimSun, serif;
+  letter-spacing: 2px;
+}
+.officer-info small {
+  display: block;
+  font-size: 10px;
+  color: #bec7ae;
+  margin-top: 5px;
+}
+.officer-troops {
+  text-align: right;
+  color: #d9debf;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.officer-troops small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.garrison-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 10px;
+}
+.garrison-total strong {
+  font-weight: 400;
+  color: #e2d7b4;
+}
+.city-neighbors {
+  padding: 12px 14px;
+}
+.city-neighbors #neighbors {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.city-neighbors button {
+  min-width: 68px;
+  min-height: 44px;
+  background: #293c30;
+  border: 1px solid #58694b;
+  color: #e2dfc3;
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.city-neighbors button[data-faction=cao] {
+  border-color: #9b6b54;
+}
+.strategy-save {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.strategy-save button {
+  min-height: 44px;
+  border: 1px solid #6c7351;
+  background: #2b3a2d;
+  color: #d9c291;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.strategy-note {
+  font-size: 10px;
+  color: #b0baa1;
+  line-height: 1.8;
+  margin: 0;
+  text-align: center;
+}
+.strategy-game footer {
+  min-height: 54px;
+}
+.strategy-game dialog p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d4d7c0;
+}
+.strategy-game .campaign {
+  height: 59px;
+}
+.strategy-game #selectionStatus {
+  margin: 0;
+}
+@media (min-width: 1200px) {
+  .strategy-game {
+    padding: 0 26px;
+  }
+  .strategy-game .city-panel {
+    gap: 6px;
+  }
+  .strategy-game .atlas {
+    height: 480px;
+    aspect-ratio: auto;
+  }
+  .city-summary {
+    padding: 10px 14px;
+  }
+  .city-title {
+    margin: 8px 0;
+  }
+  .city-resources > div {
+    min-height: 34px;
+  }
+  .garrison {
+    padding: 10px 14px 8px;
+  }
+  .officer {
+    padding: 3px 0;
+  }
+  .garrison-total {
+    padding-top: 8px;
+  }
+  .city-neighbors {
+    padding: 6px 14px;
+  }
+  .city-neighbors #neighbors {
+    margin-top: 6px;
+  }
+  .strategy-note {
+    line-height: 1.4;
+  }
+  .strategy-game footer {
+    min-height: 49px;
+  }
+}
+@media (max-width: 1100px) {
+  .strategy-game {
+    padding: 0 18px;
+  }
+  .strategy-workspace {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 14px;
+  }
+  .strategy-map-footer > span {
+    display: none;
+  }
+  .strategy-game .chapter {
+    display: none;
+  }
+  .strategy-game header {
+    gap: 10px;
+  }
+  .strategy-game h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+  .strategy-game .identity p {
+    letter-spacing: 3px;
+  }
+  .strategy-game nav {
+    gap: 6px;
+  }
+  .strategy-game nav button {
+    padding: 0 12px;
+  }
+  .strategy-game h1 em {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .strategy-workspace {
+    grid-template-columns: 1fr;
+  }
+  .city-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .city-summary {
+    grid-row: span 2;
+  }
+  .city-neighbors {
+    grid-column: 2;
+  }
+  .strategy-save {
+    grid-column: 1;
+  }
+  .strategy-note {
+    grid-column: 2;
+    align-self: center;
+  }
+  .strategy-game .resolution {
+    display: none;
+  }
+  .strategy-game header {
+    height: 78px;
+  }
+  .strategy-game .touch-note {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .strategy-game {
+    padding: 0 10px;
+  }
+  .strategy-game header {
+    height: auto;
+    min-height: 126px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .strategy-game .identity {
+    gap: 10px;
+  }
+  .strategy-game h1 {
+    font-size: 25px;
+  }
+  .strategy-game .identity p {
+    font-size: 10px;
+  }
+  .strategy-game .seal {
+    width: 34px;
+    height: 40px;
+    font-size: 17px;
+  }
+  .strategy-game nav {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .strategy-game nav .battle-link {
+    margin-right: auto;
+  }
+  .strategy-game .campaign {
+    font-size: 11px;
+    height: 50px;
+    gap: 8px;
+  }
+  .strategy-game .campaign > div {
+    gap: 8px;
+  }
+  .strategy-game .resources b {
+    margin-left: 3px;
+  }
+  .strategy-board .map-heading {
+    padding: 0 9px;
+  }
+  .strategy-game #selectionStatus {
+    font-size: 10px;
+  }
+  .atlas-number {
+    display: none;
+  }
+  .atlas-heading {
+    font-size: 11px;
+  }
+  .city-panel {
+    grid-template-columns: 1fr;
+  }
+  .city-summary,
+  .city-neighbors,
+  .strategy-save,
+  .strategy-note {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .city-summary,
+  .garrison,
+  .city-neighbors {
+    padding: 15px;
+  }
+  .city-title canvas {
+    width: 80px;
+    height: 72px;
+  }
+  .city-title h2 {
+    font-size: 32px;
+  }
+  .strategy-note {
+    font-size: 11px;
+  }
+  .strategy-game footer {
+    align-items: flex-start;
+    padding: 16px 0;
+    line-height: 1.8;
+  }
+  .strategy-game footer .subtle {
+    display: block;
+  }
+  .officer-info small {
+    font-size: 12px;
+  }
+  .city-resources dt {
+    font-size: 14px;
+  }
+  .strategy-map-footer {
+    font-size: 10px;
+    padding: 9px;
+  }
+  .atlas-scroll:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+.city-menu {
+  position: fixed;
+  z-index: 20;
+  width: 100px;
+  padding: 4px;
+  background: #e4dfc4;
+  color: #293329;
+  border: 2px solid #26342a;
+  box-shadow: inset 0 0 0 1px #fbf2d4, 3px 4px 0 rgba(21, 38, 29, .733);
+}
+.city-menu[hidden] {
+  display: none;
+}
+.city-menu button {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid #8c947a66;
+  border-radius: 0;
+  background: transparent;
+  color: #293329;
+  font:
+    700 23px SimSun,
+    "Microsoft YaHei",
+    serif;
+  letter-spacing: 6px;
+  line-height: 44px;
+  text-align: center;
+}
+.city-menu button:last-child {
+  border-bottom: 0;
+}
+.city-menu button:hover,
+.city-menu button:focus-visible {
+  outline: 0;
+  background: #25362c;
+  color: #fff2c8;
+  box-shadow: inset 0 0 0 1px #596a50;
+}
+.city-menu button:active {
+  background: #43513a;
+  color: #fff2c8;
+}
+.city-menu::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  background: #e4dfc4;
+  transform: rotate(45deg);
+}
+.city-menu[data-side=right]::before {
+  left: -6px;
+  border-left: 2px solid #26342a;
+  border-bottom: 2px solid #26342a;
+}
+.city-menu[data-side=left]::before {
+  right: -6px;
+  border-right: 2px solid #26342a;
+  border-top: 2px solid #26342a;
+}
+.strategy-board {
+  position: relative;
+}
+.strategy-game .atlas {
+  width: 1830px;
+  height: 1260px;
+  min-width: 1830px;
+  aspect-ratio: auto;
+}
+.atlas-scroll {
+  height: 480px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: #9ba47d #24382a;
+  overflow: auto;
+  overflow-anchor: none;
+}
+.atlas-scroll.dragging,
+.atlas-scroll.dragging * {
+  cursor: grabbing !important;
+}
+.atlas-scroll:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.map-pan-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 51px;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: rgba(25, 43, 37, .91);
+  border: 1px solid #9caa7d;
+  z-index: 4;
+}
+.map-pan-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #6e825e;
+  background: #2a4032;
+  color: #eee4bf;
+  font-size: 22px;
+}
+.map-pan-controls button:last-child {
+  width: 82px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.city-node .city-name {
+  border-color: var(--faction);
+  box-shadow: inset 0 3px var(--faction), 2px 3px rgba(45, 68, 59, .533);
+}
+.city-node[data-relation=\654c\65b9] .city-name {
+  background: rgba(62, 66, 51, .96);
+}
+.city-node[data-relation=\4e2d\7acb] .city-name {
+  background: rgba(86, 89, 68, .96);
+}
+.city-node[data-relation=\4e2d\7acb] canvas {
+  filter: saturate(.4) drop-shadow(3px 4px 0 #283e3344);
+}
+.strategy-game .garrison {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.strategy-game #officers {
+  max-height: 194px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 56px;
+  flex: 1;
+  padding-right: 4px;
+}
+.officer-status {
+  display: inline-block;
+  font-size: 10px;
+  margin-left: 5px;
+  padding: 1px 3px;
+  color: #bdcfb1;
+  border: 1px solid #62744e;
+  vertical-align: 2px;
+}
+.officer[data-status=\5728\91ce] .officer-status {
+  color: #d7c99d;
+  border-color: #897b58;
+}
+.officer[data-status=\5728\91ce] canvas {
+  filter: saturate(.4);
+}
+.empty-officers {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 14px 0;
+}
+.faction-key.neutral {
+  margin-left: 10px;
+  border-color: #c8c7ac;
+  background: #565944;
+}
+.strategy-game .city-neighbors #neighbors {
+  max-height: 100px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.strategy-game .city-neighbors button {
+  min-width: 58px;
+}
+.strategy-game .atlas-watermark {
+  top: 26%;
+  left: 40%;
+  font-size: 130px;
+}
+.strategy-game .region-west {
+  left: 13%;
+  top: 42%;
+}
+.strategy-game .region-north {
+  left: 60%;
+  top: 10%;
+}
+.strategy-game .region-east {
+  right: 9%;
+  top: 37%;
+}
+@media (min-width: 1200px) {
+  .strategy-game .city-panel {
+    height: 563px;
+  }
+  .strategy-game #officers {
+    max-height: none;
+  }
+  .strategy-game .city-neighbors #neighbors {
+    max-height: 96px;
+  }
+  .strategy-game .city-neighbors {
+    flex-shrink: 0;
+  }
+  .strategy-game .garrison {
+    overflow: hidden;
+  }
+  .strategy-game .city-summary,
+  .strategy-game .strategy-save,
+  .strategy-game .strategy-note {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 900px) {
+  .atlas-scroll {
+    height: clamp(280px, calc(55 * var(--game-small-viewport-unit,1vh)), 480px);
+  }
+  .strategy-game #officers {
+    max-height: 220px;
+  }
+  .strategy-game .garrison {
+    display: block;
+  }
+  .map-pan-controls {
+    right: 8px;
+  }
+  .strategy-map-footer > div {
+    white-space: nowrap;
+  }
+  .atlas-number {
+    display: none;
+  }
+  .strategy-game .map-heading #selectionStatus {
+    font-size: 10px;
+  }
+  .atlas-heading {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 540px) {
+  .strategy-game .resources {
+    gap: 5px !important;
+  }
+  .strategy-map-footer {
+    font-size: 9px;
+  }
+  .strategy-map-footer .faction-key {
+    width: 16px;
+    margin-left: 5px;
+  }
+  .strategy-map-footer .faction-key:first-child {
+    margin-left: 0;
+  }
+  .road-key {
+    margin-left: 6px;
+    width: 12px;
+  }
+  .map-pan-controls {
+    gap: 4px;
+    padding: 4px;
+  }
+  .map-pan-controls button:last-child {
+    width: 76px;
+  }
+  .strategy-game .garrison {
+    min-height: 160px;
+  }
+}
+.officer-info small {
+  white-space: nowrap;
+  font-size: 9px;
+}
+.officer-busy canvas {
+  filter: grayscale(.8) brightness(.8);
+}
+.officer-busy .officer-status {
+  color: #d8bb81;
+  border-color: #927b50;
+}
+.strategy-footer-actions {
+  display: flex;
+  gap: 8px;
+}
+.strategy-game footer .strategy-footer-actions button {
+  border: 1px solid #68754e;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.strategy-game footer #advanceMonth {
+  background: #d7b879;
+  color: #283324;
+  border-color: #cfac70;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.civic-dialog {
+  width: calc(100% - 24px);
+  max-width: 660px;
+  max-height: calc(var(--game-small-viewport-height,100vh) - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid #b19c6a;
+  background: #213128;
+  color: var(--ink);
+}
+.civic-inner {
+  padding: 22px 26px;
+}
+.civic-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #62704c;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.civic-heading h2 {
+  font-size: 26px;
+  margin: 7px 0 0;
+}
+.civic-heading > button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #778061;
+  background: #2e4131;
+  color: #e8ddbd;
+  font-size: 25px;
+}
+.command-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.command-tabs button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid #78805c;
+  background: #293c2d;
+  color: #d9d8bb;
+  letter-spacing: 3px;
+}
+.command-tabs button.active {
+  background: #cbb17a;
+  color: #233225;
+  border-color: #f2dfaf;
+}
+.civic-ledger {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  padding: 13px 14px;
+  background: #17271f;
+  border: 1px solid #506040;
+}
+.civic-ledger b {
+  color: #efd39b;
+  margin-left: 6px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.civic-economy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+  color: #bec8aa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 16px;
+}
+.command-result {
+  padding: 12px;
+  border: 1px solid #99b27a;
+  background: #314b32;
+  color: #eddfb7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.command-result[hidden] {
+  display: none;
+}
+#commandForm label {
+  display: block;
+  margin: 13px 0 8px;
+  color: #e0d8b5;
+  font-size: 13px;
+}
+#commandForm select,
+#commandForm input {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid #8b9473;
+  background: #15271f;
+  color: #f2e9cb;
+  padding: 8px 12px;
+  font: 14px "Microsoft YaHei", sans-serif;
+  border-radius: 0;
+}
+#commandForm option:disabled {
+  color: #939b86;
+}
+#commandForm input:focus-visible,
+#commandForm select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.amount-row {
+  display: flex;
+  gap: 8px;
+}
+.amount-row input {
+  min-width: 0;
+  flex: 1;
+}
+.amount-row button {
+  min-width: 70px;
+  background: #3c4e34;
+  color: #e2d4ac;
+  border: 1px solid #85916b;
+  min-height: 44px;
+}
+.command-preview {
+  white-space: pre-line;
+  background: #192a21;
+  border-left: 3px solid #d0b67d;
+  padding: 12px 14px;
+  color: #d8d6b7;
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 16px 0 0;
+}
+.command-error {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #efb49a;
+  min-height: 21px;
+  margin: 10px 0;
+}
+.command-confirm {
+  min-height: 46px;
+  background: #d7b879;
+  color: #283324;
+  border: 1px solid #efdaad;
+  padding: 0 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+#commandForm .command-confirm {
+  width: 100%;
+}
+.command-footnote {
+  font-size: 11px;
+  color: #aebc9d;
+  line-height: 1.9;
+  margin: 14px 0 0;
+}
+.civic-log {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  line-height: 1.9;
+  font-size: 13px;
+}
+.civic-log li {
+  border-bottom: 1px solid #4c5e3e;
+  padding: 10px 0;
+  color: #d3d9bd;
+}
+.civic-log li:first-child {
+  color: #f0d49e;
+}
+.month-explain {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #dddcc0;
+}
+.month-costs {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 2;
+  color: #d6c89c;
+}
+.month-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.month-actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #9a9b75;
+  background: #34482f;
+  color: #ede1ba;
+}
+.month-actions .command-confirm {
+  background: #d7b879;
+  color: #283324;
+}
+.civic-dialog button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+@media (min-width: 1200px) {
+  .strategy-game .city-title {
+    margin: 5px 0;
+  }
+  .strategy-game .city-title canvas {
+    height: 50px;
+    width: 56px;
+  }
+  .strategy-game .city-resources > div {
+    min-height: 30px;
+  }
+  .strategy-game .city-summary {
+    padding-top: 9px;
+    padding-bottom: 8px;
+  }
+  .strategy-game .officer canvas {
+    height: 36px;
+    width: 32px;
+  }
+  .strategy-game .officer {
+    gap: 8px;
+  }
+  .strategy-game .officer-info strong {
+    font-size: 15px;
+  }
+  .strategy-game .officer-status {
+    font-size: 9px;
+    margin-left: 3px;
+  }
+}
+@media (max-width: 540px) {
+  .civic-inner {
+    padding: 16px;
+  }
+  .civic-heading h2 {
+    font-size: 23px;
+  }
+  .civic-ledger {
+    gap: 12px;
+  }
+  .civic-ledger b {
+    font-size: 15px;
+  }
+  .civic-economy {
+    font-size: 11px;
+  }
+  .command-preview {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .strategy-game footer {
+    flex-wrap: wrap;
+  }
+  .strategy-footer-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .officer-info small {
+    font-size: 10px;
+  }
+  .officer {
+    gap: 8px;
+  }
+  .officer-status {
+    font-size: 9px;
+    margin-left: 3px;
+  }
+}
+.city-menu .menu-parent-active {
+  background: #25362c;
+  color: #fff2c8;
+  box-shadow: inset 0 0 0 1px #596a50;
+}
+.city-submenu {
+  z-index: 21;
+  max-height: calc(var(--game-small-viewport-height,100vh) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.city-submenu::before {
+  display: none;
+}
+.city-submenu button:disabled {
+  color: #747865;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.city-submenu button:disabled:hover {
+  background: transparent;
+  color: #747865;
+  box-shadow: none;
+}
+.compact-resources {
+  flex-wrap: wrap;
+}
+.compact-resources > span {
+  white-space: nowrap;
+}
+.civic-command-dialog {
+  max-width: 480px;
+}
+.civic-command-dialog .civic-inner {
+  padding: 14px 16px;
+}
+.civic-command-dialog .civic-heading {
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+}
+.civic-command-dialog .eyebrow {
+  display: none;
+}
+.civic-command-dialog .civic-heading h2 {
+  font-size: 23px;
+  margin: 0;
+}
+.compact-resources {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #bfcbb0;
+  font-size: 12px;
+  padding: 4px 0 11px;
+}
+.compact-resources b {
+  color: #e6d39f;
+  margin-left: 5px;
+  font-weight: 500;
+}
+#commandRoster {
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid #697756;
+}
+.command-officer-row {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 0;
+  border-bottom: 1px solid #536347;
+  background: #203627;
+  color: #d3dbbf;
+  font-size: 12px;
+}
+.command-officer-row:last-child {
+  border-bottom: 0;
+}
+.command-officer-row strong {
+  font: 700 17px SimSun, serif;
+  letter-spacing: 2px;
+}
+.command-officer-row small {
+  font-size: 10px;
+  color: #aec6a1;
+  white-space: nowrap;
+}
+.command-officer-row[aria-pressed=true] {
+  background: #d6c390;
+  color: #243627;
+  box-shadow: inset 3px 0 #fff0b5;
+}
+.command-officer-row[aria-pressed=true] small {
+  color: #365431;
+}
+.command-officer-row:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px #e9d6a1;
+}
+.civic-command-dialog .command-officer-row:disabled {
+  opacity: 1;
+  background: #243027;
+  color: #818e7b;
+}
+.command-officer-row:disabled small {
+  color: #abb192;
+}
+.civic-command-dialog .command-preview {
+  font-size: 12px;
+  padding: 9px 10px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.civic-command-dialog .command-error {
+  margin: 7px 0;
+  font-size: 11px;
+  min-height: 18px;
+}
+.civic-command-dialog .command-result {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 8px 10px;
+  margin: 0 0 10px;
+}
+.civic-command-dialog #commandForm label {
+  font-size: 12px;
+  margin: 10px 0 7px;
+}
+@media (max-width: 540px) {
+  .civic-command-dialog .civic-inner {
+    padding: 12px;
+  }
+  .command-officer-row {
+    font-size: 11px;
+  }
+  .command-officer-row strong {
+    font-size: 16px;
+  }
+  .compact-resources {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .civic-command-dialog #commandRoster {
+    max-height: 220px;
+  }
+  .civic-command-dialog .civic-heading h2 {
+    font-size: 21px;
+  }
+}
+.war-dialog {
+  max-width: 520px;
+}
+#warForm .command-settings > label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #e2d5ae;
+  font-size: 13px;
+}
+#warForm select,
+#warForm input[type=number] {
+  min-height: 44px;
+  width: 100%;
+  background: #16281f;
+  color: #ece4c6;
+  border: 1px solid #83936c;
+  padding: 8px 12px;
+  font: 14px "Microsoft YaHei", sans-serif;
+}
+#warForm [type=submit] {
+  width: 100%;
+}
+.war-army-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 14px 0 8px;
+  color: #e4d3aa;
+}
+.war-army-title small {
+  font-size: 10px;
+  color: #b3bea2;
+}
+#warRoster {
+  max-height: 220px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.war-officer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  border: 1px solid #536c45;
+  border-bottom: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #253b29;
+}
+.war-officer:last-child {
+  border-bottom: 1px solid #536c45;
+}
+.war-officer input {
+  width: 22px;
+  height: 22px;
+  accent-color: #d9bf81;
+}
+.war-officer strong {
+  font: 700 17px SimSun, serif;
+  flex: 1;
+}
+.strategy-footer-actions #resumeWar {
+  border-color: #d7b879;
+  color: #f5d6a0;
+}
+.strategy-footer-actions #resumeWar[hidden] {
+  display: none;
+}
+.strategy-footer-actions {
+  flex-wrap: wrap;
+}
+.civic-command-dialog .command-result[data-success=false] {
+  border-color: #b89a67;
+  background: #493e29;
+  color: #edd5ab;
+}
+.strategy-workspace {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.map-campaign {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.map-campaign strong {
+  color: #b8d5b1;
+  font-weight: 500;
+}
+.map-campaign #campaignDate {
+  color: var(--ink);
+}
+.map-heading .resources {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+.map-heading .resources b {
+  margin-left: 6px;
+}
+.strategy-board .map-heading {
+  gap: 12px;
+}
+.strategy-game .map-heading #selectionStatus {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.city-intel-dialog {
+  max-width: 420px;
+}
+.city-intel-dialog .civic-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.city-intel-dialog .civic-heading {
+  padding-bottom: 9px;
+  margin-bottom: 0;
+}
+.city-intel-dialog .civic-heading h2 {
+  font-size: 22px;
+  margin: 4px 0 0;
+}
+.city-intel-dialog .eyebrow {
+  font-size: 10px;
+}
+.strategy-game .city-intel-dialog #officers {
+  max-height: 220px;
+}
+.strategy-game .city-intel-dialog .garrison {
+  display: block;
+  min-height: 0;
+}
+@media (max-width: 900px) {
+  .map-heading .resources,
+  .map-campaign .atlas-heading {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .map-campaign strong {
+    display: none;
+  }
+  .city-intel-dialog .civic-inner {
+    padding: 12px;
+  }
+}
+.city-intel-dialog .city-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 8px;
+  padding: 8px 0;
+}
+.city-intel-dialog .city-resources > div {
+  display: grid;
+  align-content: start;
+  justify-content: start;
+  gap: 3px;
+  border: 0;
+  padding-inline: 8px;
+}
+.city-intel-dialog .city-resources > div:nth-child(3n+1) {
+  padding-inline-start: 0;
+}
+.city-intel-dialog .city-resources > div:not(:nth-child(3n+1)) {
+  border-inline-start: 1px solid var(--edge);
+}
+.city-intel-dialog .city-resources dt {
+  font-size: 12px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.city-intel-dialog .city-resources #cityFarming,
+.city-intel-dialog .city-resources #cityCommerce {
+  font-size: clamp(12px, 3.5vw, 16px);
+  overflow-wrap: anywhere;
+}
+.city-intel-dialog .city-resources dt[data-icon]::before {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+.city-intel-dialog .city-resources .resource-icon {
+  flex: none;
+}
+.city-intel-dialog .city-resources dd {
+  font-size: clamp(16px, 5vw, 20px);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+@media (max-width: 600px), (max-height: 540px) and (pointer: coarse) {
+  #cityIntel .city-summary {
+    padding: 6px 8px;
+  }
+  #cityIntel .city-title {
+    gap: 8px;
+    margin: 0 0 4px;
+  }
+  #cityIntel .city-title canvas {
+    box-sizing: border-box;
+    flex: none;
+    width: 54px;
+    height: 46px;
+    padding: 2px;
+  }
+  #cityIntel .city-title h2 {
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    margin: 1px 0;
+  }
+  #cityIntel .city-title .faction,
+  #cityIntel .city-title p {
+    line-height: 1.25;
+  }
+  #cityIntel .city-resources {
+    row-gap: 5px;
+    padding: 5px 0;
+  }
+  #cityIntel .city-resources > div {
+    min-height: 0;
+    gap: 2px;
+  }
+}
+.city-search-intel {
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.city-search-intel h3 {
+  font-size: 13px;
+  color: var(--gold-light);
+  margin: 0 0 5px;
+}
+.city-search-intel dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.city-search-intel dt {
+  color: var(--muted);
+}
+.city-search-intel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.action-details-dialog {
+  max-width: 420px;
+}
+.action-details-dialog .action-details-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.transfer-destinations summary {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: var(--chrome);
+  color: var(--ink);
+  cursor: pointer;
+}
+.transfer-destinations summary:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+#commandForm .transfer-destinations select {
+  display: block;
+  margin-top: 4px;
+  max-height: calc(32 * var(--game-small-viewport-unit,1vh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--brass) var(--chrome);
+  padding: 4px;
+}
+.transfer-destinations option {
+  padding: 6px 8px;
+}
+.transfer-destination-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px;
+}
+.transfer-destination-row > * {
+  min-width: 0;
+}
+.transfer-destination-row .transfer-map-button {
+  white-space: nowrap;
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .transfer-destination-row .transfer-map-button,
+  .transfer-destination-row summary {
+    min-height: 34px;
+  }
+  .transfer-destination-row summary {
+    padding: 6px;
+  }
+}
+.river-label {
+  left: 52%;
+  top: 22.6%;
+  transform: none;
+  font-size: 14px;
+  color: #eef0d0;
+  text-shadow: 1px 1px #3d5f5c;
+  letter-spacing: 10px;
+}
+.river-label.river-yangtze {
+  left: 52.5%;
+  top: 56%;
+}
+.strategy-game .atlas-watermark {
+  top: 34%;
+  left: 38%;
+  color: rgba(52, 77, 56, .133);
+}
+.city-node canvas {
+  width: 80px;
+  height: 64px;
+  filter: drop-shadow(2px 3px 0 #283e3355);
+}
+.city-node {
+  gap: 2px;
+}
+.city-node .city-name {
+  background: rgba(58, 58, 48, .95);
+  color: #efe6c8;
+  border: 1px solid #7d7a62;
+  box-shadow: inset 0 3px var(--faction), 2px 3px rgba(45, 68, 59, .533);
+  font-size: 16px;
+  padding: 3px 8px;
+}
+.city-node[data-relation=\654c\65b9] .city-name {
+  background: rgba(64, 55, 45, .95);
+  border-color: var(--faction);
+  border-color: color-mix(in srgb, var(--faction) 70%, #3a3a30);
+}
+.city-node[data-relation=\4e2d\7acb] .city-name {
+  background: rgba(85, 87, 74, .94);
+  color: #d9d8c4;
+  border-color: #8a8a76;
+  box-shadow: 2px 3px rgba(45, 68, 59, .533);
+}
+.city-node[data-relation=\4e2d\7acb] canvas {
+  filter: grayscale(.55) brightness(.95) drop-shadow(2px 3px 0 #283e3355);
+}
+.city-node[data-relation=\6211\65b9] canvas {
+  filter: drop-shadow(0 0 3px #b9fff1) drop-shadow(2px 3px 0 #1f3d3a66);
+}
+.city-node[data-relation=\6211\65b9] .city-name {
+  background: linear-gradient(#21737a, #155056);
+  color: #fff;
+  border: 2px solid #b5f3e6;
+  box-shadow:
+    0 0 0 2px #163a3d,
+    0 0 12px rgba(126, 240, 222, .6),
+    2px 4px rgba(28, 54, 50, .667);
+  text-shadow: 1px 1px #0d3134;
+}
+.city-node[data-relation=\6211\65b9] .city-name small {
+  color: #ffe7a6;
+}
+.city-node[data-relation=\6211\65b9] .city-name::before {
+  content: "\6211";
+  display: inline-block;
+  margin: -1px 6px 0 -2px;
+  padding: 1px 3px;
+  background: #ffe39a;
+  color: #1d4a4c;
+  font: 700 10px "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+.faction-key {
+  border-color: #b5f3e6;
+  background: #1d6066;
+  color: #fff;
+}
+.faction-key.cao {
+  border-color: #c29a78;
+  background: #40372d;
+  color: #f0cfb0;
+}
+.faction-key.neutral {
+  border-color: #8a8a76;
+  background: #55574a;
+  color: #d9d8c4;
+}
+.strategy-game {
+  min-height: 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.strategy-game .atlas-scroll {
+  height: max(280px, calc(var(--game-small-viewport-height,100vh) - 32px - 42px - 41px));
+}
+.officer-info .officer-equipment {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: #c9bc91;
+}
+.appearance-list {
+  max-height: calc(50 * var(--game-small-viewport-unit,1vh));
+  overflow: auto;
+}
+.officer-profile {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.officer-profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.officer-profile-heading h4 {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: 17px;
+}
+.officer-profile-heading span {
+  padding: 2px 6px;
+  background: var(--raised);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.officer-profile-identity {
+  margin: 4px 0 10px;
+  color: var(--muted);
+}
+.officer-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+.officer-profile-stats > div {
+  padding: 5px 7px;
+  background: var(--chrome);
+}
+.officer-profile-stats dt {
+  color: var(--muted);
+}
+.officer-profile-stats dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.officer-profile-footer {
+  margin: 8px 0 0;
+}
+.officer-profile-footer span {
+  margin-inline-end: 8px;
+  color: var(--gold);
+}
+#civicDialog .civic-heading.with-command-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.city-command-nav {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(var(--command-count), minmax(0, 1fr));
+  gap: 6px;
+}
+.city-command-nav[hidden] {
+  display: none;
+}
+#targetDefenders {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#warForm .amount-row button {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding-inline: 8px;
+}
+.city-command-nav button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 2px;
+  white-space: nowrap;
+}
+.city-command-nav button[aria-pressed=true] {
+  background: #24666a;
+  color: #fff;
+  border-color: #24666a;
+}
+@media (max-width: 360px) {
+  .city-command-nav.long-command-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.transport-resources {
+  display: grid;
+  gap: 4px;
+}
+.transport-resources input {
+  min-width: 0;
+}
+.transport-resources .amount-row button {
+  min-width: 60px;
+}
+#commandConfirmation button {
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 4px 8px 0 0;
+  border: 1px solid #bba575;
+  background: #344636;
+  color: #f2e5bd;
+  font: 14px "Microsoft YaHei", sans-serif;
+}
+#commandConfirmation button:first-of-type {
+  background: #d7b879;
+  color: #283324;
+}
+#campaignOutcome {
+  max-width: 620px;
+}
+#campaignOutcome .month-explain {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+.succession-choice {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  margin: 8px 0;
+  padding: 12px;
+  color: var(--ink,#eadbb5);
+  background: #24362f;
+  border: 1px solid #65785a;
+  cursor: pointer;
+}
+#campaignState {
+  color: #f7d98c;
+}
+.new-game-dialog {
+  position: fixed;
+  inset: 62px auto auto 18px;
+  margin: 0;
+  width: 274px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(var(--game-small-viewport-height,100vh) - 90px);
+  background: rgba(33, 49, 40, .96);
+  box-shadow: 4px 5px 22px rgba(0, 0, 0, .333);
+  overflow: auto;
+}
+#newGameDialog::backdrop {
+  background: transparent;
+}
+.new-game-dialog .civic-inner {
+  padding: 14px;
+}
+.new-game-dialog .civic-heading {
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.new-game-dialog .civic-heading h2 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+.new-game-dialog .civic-heading > button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  font-size: 20px;
+}
+.period-choices,
+.ruler-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.new-game-dialog button {
+  font: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+.period-choice,
+.ruler-choice {
+  border: 1px solid #5c6e59;
+  background: #25382f;
+  color: #e9dfc3;
+  padding: 9px 10px;
+  text-align: left;
+  width: 100%;
+}
+.period-choice {
+  font-size: 13px;
+}
+.period-choice[aria-pressed=true],
+.ruler-choice[aria-pressed=true] {
+  border-color: #e5c47f;
+  background: #40513a;
+  box-shadow: inset 2px 0 #e5c47f;
+}
+.ruler-choices {
+  max-height: clamp(120px, calc(var(--game-small-viewport-height,100vh) - 390px), 240px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+}
+.ruler-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  border-left: 3px solid var(--ruler-color);
+}
+.ruler-choice strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.ruler-choice span {
+  font-size: 11px;
+  color: #bdc8b6;
+  text-align: right;
+}
+.new-game-note {
+  color: #bdc8b6;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  margin: 9px 0;
+}
+.ruler-preview {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 9px 0 0;
+  border-top: 1px solid #56654b;
+  margin-top: 10px;
+  color: #ecd49d;
+}
+.new-game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 9px;
+}
+.new-game-actions button {
+  padding: 8px;
+  font-size: 12px;
+}
+.new-game-actions #readFromNewGame {
+  border: 0;
+  background: transparent;
+  color: #c7ccba;
+  text-align: left;
+}
+.new-game-dialog button:focus-visible {
+  outline: 2px solid #f3d798;
+  outline-offset: 1px;
+}
+.choosing-campaign .city-node.preview-owned:not(.selected)::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 1px;
+  bottom: 0;
+  left: 1px;
+  border: 2px solid #ffe2a0;
+  background: rgba(255, 230, 160, .11);
+  box-shadow: 0 0 0 2px #40503b;
+  pointer-events: none;
+}
+.choosing-campaign .city-node.preview-owned:not(.selected)::after {
+  content: "\9886\5730";
+  position: absolute;
+  top: -16px;
+  background: #dec288;
+  color: #354435;
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.choosing-campaign .city-node:not(.preview-owned) {
+  opacity: .6;
+}
+@media (max-width: 520px) {
+  .new-game-dialog {
+    inset: 50px auto auto 8px;
+    width: 218px;
+    max-height: calc(var(--game-small-viewport-height,100vh) - 66px);
+  }
+  .new-game-dialog .civic-inner {
+    padding: 10px;
+  }
+  .ruler-choice {
+    padding: 7px;
+  }
+  .ruler-choice span {
+    font-size: 10px;
+  }
+}
+.choosing-campaign .atlas {
+  margin-left: 0;
+}
+.city-submenu .menu-danger {
+  color: #8b3f29;
+}
+.civic-journal-dialog {
+  max-width: 780px;
+}
+:is(.journal-transfers, .journal-event) {
+  margin: 0 0 16px;
+  border: 1px solid #667856;
+  background: #283d30;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+:is(.journal-transfers, .journal-event) summary {
+  cursor: pointer;
+  color: #e7d39a;
+  min-height: 24px;
+}
+.journal-transfers ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.journal-event p {
+  margin: 8px 0 0;
+}
+.journal-filters {
+  border-block: 1px solid #5e7051;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.journal-categories {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(68px, 1fr);
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+}
+.journal-results {
+  margin-top: 12px;
+}
+.journal-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.journal-modes {
+  display: flex;
+  gap: 6px;
+}
+:is(.journal-categories, .journal-modes) button {
+  min-height: 44px;
+  border: 1px solid #687a59;
+  background: #1c2d24;
+  color: #dbe0c8;
+  font-size: 13px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.journal-modes button {
+  min-width: 64px;
+}
+:is(.journal-categories, .journal-modes) button[aria-pressed=true] {
+  border-color: #dfc482;
+  background: #d6bd83;
+  color: #243325;
+  font-weight: 700;
+  box-shadow: inset 0 -3px #997d43;
+}
+.journal-month-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #c7cdb5;
+}
+.journal-month-filter select {
+  font: inherit;
+  min-height: 40px;
+  min-width: 150px;
+  border: 1px solid #687a59;
+  background: #182a22;
+  color: #ede8d4;
+  padding: 6px 10px;
+  border-radius: 0;
+}
+.journal-month {
+  margin: 0 0 20px;
+}
+.journal-month h3 {
+  margin: 0;
+  padding: 9px 12px;
+  background: #304331;
+  border-left: 3px solid #c5ad75;
+  color: #e9dfb9;
+  font-size: 13px;
+  font-weight: 500;
+}
+.journal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.journal-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid #43583f;
+}
+.journal-list p {
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #e0e3cd;
+  overflow-wrap: anywhere;
+}
+.journal-badge {
+  flex-shrink: 0;
+  margin-top: 3px;
+  padding: 2px 6px;
+  border: 1px solid #7b8970;
+  color: #d9dfc8;
+  background: #2a3c2d;
+  font-size: 11px;
+  line-height: 18px;
+}
+.journal-badge[data-category=military] {
+  border-color: #ba8c6e;
+  color: #ffcea5;
+  background: #48382b;
+}
+.journal-badge[data-category=diplomacy] {
+  border-color: #ad94b5;
+  color: #e5cef0;
+  background: #403044;
+}
+.journal-badge[data-category=personnel] {
+  border-color: #8fa4bc;
+  color: #c5e1f4;
+  background: #283d48;
+}
+.journal-badge[data-category=economy] {
+  border-color: #b3a16b;
+  color: #efdc9d;
+  background: #403b27;
+}
+.journal-badge[data-category=logistics] {
+  border-color: #79a6a3;
+  color: #b9e4df;
+  background: #273f3c;
+}
+.journal-badge[data-category=disaster] {
+  border-color: #bc8c84;
+  color: #ffcec2;
+  background: #4c302b;
+}
+.journal-empty {
+  padding: 28px 10px;
+  text-align: center;
+  color: #bdc9ac;
+  font-size: 14px;
+}
+@media (max-width: 420px) {
+  .journal-categories button {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .journal-list li {
+    gap: 8px;
+  }
+  .journal-list p {
+    font-size: 13px;
+  }
+}
+.civic-dialog :is(.officer-picker-head, .officer-picker-row) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(100px, 1.4fr);
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 820px;
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.35;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:is(#commandRoster, #warRoster) {
+  overscroll-behavior-x: contain;
+}
+.officer-picker-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--raised);
+  border-bottom: 1px solid var(--edge);
+  color: var(--gold);
+}
+.officer-picker-head > :first-child {
+  text-align: left;
+}
+#warRoster .officer-picker-head {
+  border-inline: 1px solid var(--edge);
+}
+#warRoster .officer-picker-head > :first-child {
+  padding-left: 28px;
+}
+#defenseRoster {
+  max-height: min(42vh, 320px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 30px;
+}
+#defenseRoster :is(.officer-picker-head, .officer-picker-row) {
+  min-width: 0;
+  grid-template-columns: minmax(92px, 1.5fr);
+  grid-auto-columns: minmax(0, 1fr);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#defenseRoster .officer-picker-head > :first-child {
+  padding-left: 28px;
+}
+#defenseRoster .officer-picker-row {
+  min-height: 44px;
+}
+.officer-picker-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: left;
+}
+.officer-picker-heading strong {
+  flex: 0 0 auto;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.officer-picker-heading input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.officer-picker-note,
+.officer-picker-status {
+  color: var(--muted);
+}
+.officer-picker-row:disabled :is(.officer-picker-note, .officer-picker-status) {
+  color: var(--disabled);
+}
+.civic-dialog.month-transition {
+  width: min(360px, calc(100vw - 32px));
+  text-align: center;
+}
+.month-transition .civic-inner {
+  padding: 28px 24px;
+}
+.month-transition h2 {
+  margin: 8px 0 22px;
+  color: var(--gold-light);
+  font: 700 23px SimSun, serif;
+  letter-spacing: 4px;
+}
+.month-strategy-seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 5px var(--panel);
+  color: var(--gold-light);
+  font: 32px SimSun, serif;
+  animation: strategy-breathe 1.2s ease-in-out infinite alternate;
+}
+.month-transition [role=status] {
+  margin: 0 0 20px;
+  min-height: 28px;
+  color: var(--ink);
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+.month-transition progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  accent-color: var(--gold);
+  background: var(--edge);
+}
+.month-transition progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.month-transition progress::-webkit-progress-value {
+  background: var(--gold);
+  transition: width .15s ease-out;
+}
+.month-transition progress::-moz-progress-bar {
+  background: var(--gold);
+}
+.month-strategy-count {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes strategy-breathe {
+  from {
+    opacity: .55;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .month-strategy-seal {
+    animation: none;
+  }
+  .month-transition progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+.difficulty-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.difficulty-choice {
+  border: 1px solid #5c6e59;
+  background: #25382f;
+  color: #e9dfc3;
+  padding: 10px;
+}
+.difficulty-choice[aria-pressed=true] {
+  border-color: #e5c47f;
+  background: #40513a;
+  box-shadow: inset 2px 0 #e5c47f;
+}
+#difficultySummary {
+  font-size: 13px !important;
+  line-height: 1.8 !important;
+}
+#newGameDialog #backToPeriods {
+  width: auto;
+  font-size: 12px;
+  padding: 0 8px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.war-target-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.war-target-row select {
+  flex: 1;
+  min-width: 0;
+}
+.war-target-row button {
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* ==== 新开局对话框改版：时期插画横排卡 + 君主头像两列卡（参考三国志战略版） ==== */
+.new-game-dialog {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(740px, calc(100vw - 24px));
+  max-height: min(560px, calc(var(--game-small-viewport-height, 100vh) - 48px));
+  background: linear-gradient(180deg, #1a2230 0%, #12161f 100%);
+  border: 1px solid #3a4356;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .65);
+  border-radius: 10px;
+}
+.new-game-dialog .civic-inner { padding: 12px 18px 14px; }
+.new-game-dialog .civic-heading {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 6px;
+  position: relative;
+  justify-content: center;
+}
+.new-game-dialog .civic-heading h2 {
+  font-size: 21px;
+  letter-spacing: 6px;
+  color: #f0dfae;
+  font-weight: 600;
+}
+.new-game-dialog .civic-heading > button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #9aa3b5;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+}
+.new-game-note {
+  text-align: center;
+  color: #8fa0b8 !important;
+  letter-spacing: 2px;
+  margin: 2px 0 8px !important;
+}
+
+/* ---- 时期卡：横排 5 张竖版插画卡 ---- */
+.period-choices {
+  flex-direction: row;
+  gap: 10px;
+  justify-content: center;
+}
+.period-choice {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #39445a;
+  border-radius: 8px;
+  background: #171d29;
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.period-choice:hover { border-color: #7c8bb0; }
+.period-choice[aria-pressed="true"] {
+  border-color: #f0cf87;
+  background: #1c2534;
+  box-shadow: 0 0 0 1px #f0cf87, 0 6px 18px rgba(240, 207, 135, .18);
+}
+.period-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  background-size: cover;
+  background-position: center 18%;
+  background-color: #20293a;
+}
+.period-choice[aria-pressed="true"] .period-art { box-shadow: inset 0 -34px 30px -20px rgba(10, 13, 20, .9); }
+.period-year {
+  font-size: 12px;
+  color: #e8c676;
+  text-align: center;
+  margin-top: 7px;
+  letter-spacing: 1px;
+}
+.period-choice strong {
+  display: block;
+  font-size: 15px;
+  color: #f3ead2;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 2px 0 3px;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.period-sub {
+  display: block;
+  font-size: 10px;
+  color: #8794ab;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ---- 君主卡：两列头像横卡 ---- */
+.ruler-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  max-height: min(300px, calc(var(--game-small-viewport-height, 100vh) - 300px));
+  padding: 4px;
+  margin: -4px;
+}
+.ruler-choice {
+  min-height: 0;
+  width: auto;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #39445a;
+  border-left: 3px solid var(--ruler-color, #5a6c7f);
+  border-radius: 7px;
+  background: linear-gradient(100deg, #1b2431 0%, #141924 100%);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ruler-choice:hover { border-color: #7c8bb0; }
+.ruler-choice[aria-pressed="true"] {
+  border-color: #f0cf87;
+  background: linear-gradient(100deg, #243044 0%, #182031 100%);
+  box-shadow: 0 0 0 1px #f0cf87;
+}
+.ruler-avatar {
+  width: 52px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: top;
+  background: #0e131c;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+}
+.ruler-avatar-fb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #e8c676;
+  background: linear-gradient(160deg, #2a3547, #171e2b);
+}
+.ruler-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.ruler-choice strong {
+  font-size: 16px;
+  color: #f3ead2;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ruler-meta {
+  font-size: 10px;
+  color: #8794ab;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.ruler-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #f0dfae;
+  border: 1px solid #5a6c7f;
+  border-radius: 3px;
+  background: rgba(20, 26, 38, .9);
+  padding: 2px 7px;
+}
+.ruler-choice[aria-pressed="true"] .ruler-badge { border-color: #f0cf87; }
+.ruler-preview { border-top-color: #3a4356; }
+
+/* ---- 底部按钮区 ---- */
+.new-game-actions {
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+.new-game-actions button {
+  padding: 9px 14px;
+  font-size: 13px;
+  border-radius: 5px;
+}
+.new-game-actions #backToPeriods {
+  border: 1px solid #4a5878;
+  background: #1d2635;
+  color: #c2cbdd;
+  min-height: 40px;
+}
+.new-game-actions #readFromNewGame {
+  border: 1px solid #333d50;
+  background: transparent;
+  color: #8794ab;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.new-game-actions #startNewGame {
+  margin-left: auto;
+  min-height: 40px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border: 1px solid #f0cf87;
+  background: linear-gradient(180deg, #d8a94e, #b8862e);
+  color: #221a08;
+  box-shadow: 0 3px 12px rgba(216, 169, 78, .3);
+}
+.new-game-actions #startNewGame:hover { filter: brightness(1.08); }
+.new-game-actions #startNewGame[hidden] ~ #startNewGame { display: none; }
+
+@media (max-width: 700px) {
+  .period-choices { flex-wrap: wrap; }
+  .period-choice { flex: 1 1 30%; }
+  .period-art { aspect-ratio: 4 / 3; }
+}
+
+/* ==== 新开局对话框切换动画 ==== */
+@keyframes ngDialogIn {
+  from { opacity: 0; transform: translate(-50%, -46.5%) scale(.96); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes ngStepIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ngCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ngNoteIn {
+  from { opacity: 0; letter-spacing: 5px; }
+  to   { opacity: 1; letter-spacing: 2px; }
+}
+.new-game-dialog[open] { animation: ngDialogIn .32s cubic-bezier(.22, .9, .3, 1); }
+.new-game-dialog > .civic-inner > section:not([hidden]) { animation: ngStepIn .3s cubic-bezier(.22, .9, .3, 1); }
+.new-game-dialog .civic-heading h2 { animation: ngNoteIn .3s cubic-bezier(.22, .9, .3, 1); }
+.new-game-dialog .period-choice,
+.new-game-dialog .ruler-choice,
+.new-game-dialog .difficulty-choice {
+  animation: ngCardIn .34s cubic-bezier(.22, .9, .3, 1) backwards;
+}
+/* 卡片依次入场（stagger） */
+.new-game-dialog .period-choice:nth-child(1) { animation-delay: .05s; }
+.new-game-dialog .period-choice:nth-child(2) { animation-delay: .1s; }
+.new-game-dialog .period-choice:nth-child(3) { animation-delay: .15s; }
+.new-game-dialog .period-choice:nth-child(4) { animation-delay: .2s; }
+.new-game-dialog .period-choice:nth-child(5) { animation-delay: .25s; }
+.new-game-dialog .ruler-choice:nth-child(1) { animation-delay: .04s; }
+.new-game-dialog .ruler-choice:nth-child(2) { animation-delay: .08s; }
+.new-game-dialog .ruler-choice:nth-child(3) { animation-delay: .12s; }
+.new-game-dialog .ruler-choice:nth-child(4) { animation-delay: .16s; }
+.new-game-dialog .ruler-choice:nth-child(5) { animation-delay: .2s; }
+.new-game-dialog .ruler-choice:nth-child(n+6) { animation-delay: .22s; }
+.new-game-dialog .difficulty-choice:nth-child(1) { animation-delay: .05s; }
+.new-game-dialog .difficulty-choice:nth-child(2) { animation-delay: .11s; }
+.new-game-dialog .difficulty-choice:nth-child(3) { animation-delay: .17s; }
+.new-game-dialog .difficulty-choice:nth-child(n+4) { animation-delay: .23s; }
+/* 选中态轻微浮起，反馈更柔和 */
+.new-game-dialog .period-choice[aria-pressed="true"] { transform: translateY(-3px); }
+.new-game-dialog .ruler-choice { transition: border-color .18s, box-shadow .18s, background .18s, transform .18s; }
+.new-game-dialog .ruler-choice[aria-pressed="true"] { transform: translateX(2px); }
+.new-game-dialog .difficulty-choice { transition: border-color .18s, background .18s, transform .18s; }
+@media (prefers-reduced-motion: reduce) {
+  .new-game-dialog[open],
+  .new-game-dialog > .civic-inner > section:not([hidden]),
+  .new-game-dialog .civic-heading h2,
+  .new-game-dialog .period-choice,
+  .new-game-dialog .ruler-choice,
+  .new-game-dialog .difficulty-choice { animation: none; }
+}
+
+/* ==== 开局对话框二次修正（更高特异性，压过 game-theme.css 的 #newGameDialog 规则） ==== */
+/* —— 对话框整体：加大加宽，居中 —— */
+#newGameDialog.new-game-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(880px, calc(100vw - 20px));
+  max-height: min(640px, calc(100vh - 28px));
+  height: auto;
+}
+
+/* —— 时期卡：更大画幅（参考示例图竖版大卡） —— */
+#newGameDialog .period-choices { gap: 12px; padding: 2px; }
+#newGameDialog button.period-choice {
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 10px;
+}
+#newGameDialog .period-art {
+  aspect-ratio: 2 / 3;
+  background-position: center 22%;
+}
+#newGameDialog .period-year { font-size: 13px; margin-top: 8px; }
+#newGameDialog .period-choice strong { font-size: 17px; letter-spacing: 3px; margin: 3px 0 4px; }
+#newGameDialog .period-sub { font-size: 11px; margin-bottom: 10px; }
+
+/* —— 君主列表：可滚动（修复无法上下滑动） —— */
+#newGameDialog .ruler-choices {
+  max-height: min(430px, calc(100vh - 170px)) !important;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 6px 4px 4px;
+}
+#newGameDialog .ruler-choices::-webkit-scrollbar { width: 4px; }
+#newGameDialog .ruler-choices::-webkit-scrollbar-thumb { background: #3a4356; border-radius: 2px; }
+#newGameDialog .ruler-choices::-webkit-scrollbar-track { background: transparent; }
+
+/* —— 选中君主卡的“N城”徽章：金卡上改浅底深字（修复黑块看不见） —— */
+#newGameDialog .ruler-choice[aria-pressed="true"] .ruler-badge {
+  color: #2a200d !important;
+  background: rgba(255, 246, 219, .85) !important;
+  border-color: #8b713d !important;
+  font-weight: 700;
+}
+
+/* ==== 开局对话框三修：压过 landscape-fit.css 的 :root #newGameDialog !important 规则 ==== */
+/* —— 对话框：真正放大（landscape-fit 钉了 min(360px,...)!important，需 1,2,0 反压） —— */
+:root #newGameDialog.new-game-dialog {
+  width: min(880px, calc(100vw - 16px)) !important;
+  max-width: min(880px, calc(100vw - 16px)) !important;
+  max-height: min(640px, calc(100vh - 24px)) !important;
+  height: min(560px, calc(100vh - 24px)) !important;
+}
+:root #newGameDialog.new-game-dialog .civic-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  overflow: hidden;
+}
+:root #newGameDialog.new-game-dialog section:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* —— 时期卡：横滑大卡（屏窄时左右滑动，scroll-snap 对齐） —— */
+:root #newGameDialog .period-choices {
+  flex: 1 1 auto !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+  padding: 6px 4px;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+:root #newGameDialog .period-choices::-webkit-scrollbar { display: none; }
+:root #newGameDialog button.period-choice {
+  flex: 0 0 auto;
+  width: clamp(148px, 29vw, 176px);
+  min-height: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+:root #newGameDialog .period-art {
+  flex: 1 1 auto;
+  min-height: 110px;
+  width: 100%;
+  background-size: cover;
+  background-position: center 22%;
+}
+:root #newGameDialog .period-choice > span {
+  border-right: 0 !important;
+  padding-right: 0 !important;
+}
+:root #newGameDialog .period-year {
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  text-align: center;
+  margin-top: 8px;
+}
+:root #newGameDialog .period-choice strong {
+  white-space: nowrap;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin: 3px 6px 4px;
+}
+:root #newGameDialog .period-sub {
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* —— 君主卡：正常内边距 + 列表弹性滚动（任意屏高都可滑） —— */
+:root #newGameDialog button.ruler-choice {
+  min-height: 60px !important;
+  padding: 6px 8px !important;
+}
+:root #newGameDialog .ruler-choices {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px !important;
+  padding: 4px 6px 4px 4px;
+}
+:root #newGameDialog .ruler-choices::-webkit-scrollbar { width: 4px; }
+:root #newGameDialog .ruler-choices::-webkit-scrollbar-thumb { background: #3a4356; border-radius: 2px; }
+:root #newGameDialog .ruler-choices::-webkit-scrollbar-track { background: transparent; }
+
+/* —— 选中君主徽章：金卡上浅底深字（1,3,0 压过主题 1,2,1） —— */
+:root #newGameDialog .ruler-choice[aria-pressed="true"] .ruler-badge {
+  color: #2a200d !important;
+  background: rgba(255, 246, 219, .85) !important;
+  border-color: #8b713d !important;
+  font-weight: 700;
+}
+
+/* —— 标题别被压成 13px —— */
+:root #newGameDialog .civic-heading h2 { font-size: 17px !important; letter-spacing: 3px; }
+
+/* ==== 开局对话框四修：缩小尺寸 + 君主列表滚动双保险 ==== */
+/* —— 对话框缩小一档，保证真机整屏可见 —— */
+:root #newGameDialog.new-game-dialog {
+  width: min(640px, calc(100vw - 28px)) !important;
+  max-width: min(640px, calc(100vw - 28px)) !important;
+  height: min(460px, calc(var(--game-viewport-height, 100vh) - 14px)) !important;
+  max-height: min(460px, calc(var(--game-viewport-height, 100vh) - 14px)) !important;
+}
+/* —— 只让顶层步骤容器参与 flex（#rulerPreview 是嵌套 section，别抢空间） —— */
+:root #newGameDialog.new-game-dialog .civic-inner > section:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+:root #newGameDialog.new-game-dialog #rulerPreview {
+  flex: 0 0 auto !important;
+  max-height: 92px;
+  overflow-y: auto;
+}
+
+/* —— 君主列表：显式限高 + 常驻滚动条，不依赖任何 flex 计算细节 —— */
+:root #newGameDialog.new-game-dialog .ruler-choices {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: min(322px, calc(var(--game-viewport-height, 100vh) - 152px)) !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px !important;
+  padding: 4px 8px 4px 4px;
+}
+:root #newGameDialog.new-game-dialog .ruler-choices::-webkit-scrollbar { width: 5px; }
+:root #newGameDialog.new-game-dialog .ruler-choices::-webkit-scrollbar-thumb {
+  background: #4a5878;
+  border-radius: 3px;
+}
+:root #newGameDialog.new-game-dialog .ruler-choices::-webkit-scrollbar-thumb:hover { background: #6b7da3; }
+:root #newGameDialog.new-game-dialog .ruler-choices::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); }
+
+/* —— 时期卡同步缩小一档 —— */
+:root #newGameDialog button.period-choice {
+  width: clamp(132px, 25vw, 152px);
+}
+:root #newGameDialog .period-art { min-height: 92px; }
+:root #newGameDialog.new-game-dialog .ruler-choices { touch-action: pan-y; }
+
+/* ==== 时期步：对话框拉满宽，5 张时期卡等分一屏展示（无需左右滑动） ==== */
+:root #newGameDialog.choosing-period {
+  width: min(1180px, calc(100vw - 10px)) !important;
+  max-width: min(1180px, calc(100vw - 10px)) !important;
+}
+:root #newGameDialog.choosing-period .period-choices {
+  overflow: visible !important;
+  gap: 10px;
+  padding: 4px 2px;
+  scroll-snap-type: none;
+}
+:root #newGameDialog.choosing-period button.period-choice {
+  width: auto !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
+/* ==== 难度选择步：对话框铺满可用高度，难度按钮做大并纵向均分，不再挤在上半部分 ==== */
+:root #newGameDialog.choosing-difficulty {
+  position: fixed !important;
+  inset: 0 auto auto 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: min(320px, calc(100vw - 28px)) !important;
+  height: auto !important;
+  max-height: calc(var(--game-viewport-height, 100vh) - 28px) !important;
+  overflow: hidden !important;
+}
+:root #newGameDialog.choosing-difficulty .civic-inner {
+  max-height: inherit !important;
+  height: auto !important;
+  overflow: hidden !important;
+  padding: 16px 18px;
+  gap: 12px;
+}
+:root #newGameDialog.choosing-difficulty .civic-heading { padding: 0 0 6px !important; }
+:root #newGameDialog.choosing-difficulty .new-game-note { margin: 0 !important; font-size: 13px; }
+/* 难度区占满剩余高度，按钮在纵向平均分布 */
+:root #newGameDialog.choosing-difficulty #difficultyStep {
+  flex: 1 1 auto !important;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+:root #newGameDialog.choosing-difficulty .difficulty-choices {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(40px, 1fr);
+  gap: 8px;
+  width: 100%;
+  flex: 1 1 auto;
+  align-content: stretch;
+  min-height: 0;
+}
+:root #newGameDialog.choosing-difficulty .difficulty-choice {
+  min-height: 52px !important;
+  height: auto !important;
+  padding: 16px 10px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-align: center;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:root #newGameDialog.choosing-difficulty .new-game-actions {
+  gap: 6px;
+  margin-top: 10px;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+:root #newGameDialog.choosing-difficulty .new-game-actions button {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 7px 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* ==== 年份旁季节标记（190年 春） ==== */
+.map-campaign #campaignDate {
+  white-space: nowrap;
+}
+.map-campaign #campaignDate .map-season {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 5px;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  background: linear-gradient(150deg, #4b4331, #2f2a20);
+  color: var(--gold-light);
+  font-family: SimSun, serif;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 2px;
+  vertical-align: 1px;
+  box-shadow: inset 0 1px rgba(243, 223, 161, .18);
+}
+@media (max-width: 540px) {
+  .map-campaign #campaignDate .map-season {
+    padding: 0 3px;
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+}

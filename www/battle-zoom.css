@@ -1,0 +1,43 @@
+/* battle-zoom.css -- styles for the battle-map zoom controls.
+ *
+ * The zoom itself is done by resizing the #map box (see battle-zoom.js), so
+ * the grid, the terrain canvas and the unit sprites all scale with it.
+ *
+ * Two things need help:
+ *   1. the unit sprite is a 36x42 canvas with a fixed CSS size; it has to
+ *      follow the tile size instead, otherwise the soldiers stay small while
+ *      the board grows (the same rule landscape-fit.css already uses).
+ *   2. the zoom buttons live in .map-tools and inherit the game's button
+ *      skin; they only need a slightly tighter look so three extra buttons
+ *      do not crowd the bar.
+ */
+
+/* ---------- 士兵随地块一起缩放 ---------- */
+:root .battle-game .tile .sprite {
+  height: 78%;
+  width: auto;
+  aspect-ratio: 36 / 42;
+  max-width: 100%;
+}
+
+/* ---------- 缩放按钮 ---------- */
+:root .battle-game .map-tools button#nzZoomIn,
+:root .battle-game .map-tools button#nzZoomOut,
+:root .battle-game .map-tools button#nzZoomReset {
+  min-width: 26px;
+  padding: 0 6px;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+:root .battle-game .map-tools button#nzZoomIn,
+:root .battle-game .map-tools button#nzZoomOut {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root .battle-game .map-tools button#nzZoomReset {
+  font-size: 10px;
+  opacity: .9;
+}

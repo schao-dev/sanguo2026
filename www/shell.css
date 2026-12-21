@@ -1,0 +1,466 @@
+.map-settings {
+  position: relative;
+  flex-shrink: 0;
+}
+#settingsToggle {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid #7d8a62;
+  background: #2a3d30;
+  color: #eadcb3;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+}
+#settingsToggle:hover,
+#settingsToggle[aria-expanded=true] {
+  border-color: var(--gold);
+  color: #fff1c8;
+}
+.settings-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  background: rgba(28, 44, 36, .97);
+  border: 1px solid #b19c6a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .533);
+}
+.settings-menu[hidden] {
+  display: none;
+}
+.settings-menu > * {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 1px solid #3d4c3a;
+  background: none;
+  color: #e6dcbc;
+  font: 13px "Microsoft YaHei", sans-serif;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.settings-menu > *:last-child {
+  border-bottom: 0;
+  color: var(--gold);
+}
+.settings-menu > *:hover,
+.settings-menu > *:focus-visible {
+  background: #2f4635;
+  color: #fff3cc;
+  outline: none;
+}
+.map-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 51px;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: rgba(25, 43, 37, .91);
+  border: 1px solid #9caa7d;
+  z-index: 4;
+}
+.map-actions button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #6e825e;
+  background: #2a4032;
+  color: #eee4bf;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.map-actions button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.map-actions #advanceMonth {
+  background: #d7b879;
+  color: #283324;
+  border-color: #cfac70;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0 18px;
+}
+.map-actions #advanceMonth:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.map-actions #resumeWar {
+  border-color: #d7b879;
+  color: #f5d6a0;
+}
+.map-actions #resumeWar[hidden] {
+  display: none;
+}
+@media (max-width: 540px) {
+  .map-actions {
+    right: 6px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .map-actions button {
+    padding: 0 9px;
+  }
+}
+.info-dialog {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  max-height: calc(var(--game-small-viewport-height,100vh) - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid #b19c6a;
+  background: #213128;
+  color: var(--ink);
+}
+.info-dialog::backdrop,
+.civic-dialog::backdrop {
+  background: rgba(11, 18, 16, .66);
+}
+.info-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.info-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #62704c;
+  padding-bottom: 9px;
+}
+.info-heading .eyebrow {
+  font-size: 10px;
+}
+.info-heading h2 {
+  font-size: 22px;
+  margin: 4px 0 0;
+}
+.info-heading > button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #778061;
+  background: #2e4131;
+  color: #e8ddbd;
+  font-size: 25px;
+}
+.game-shell {
+  min-height: 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.game-shell .map-heading {
+  gap: 12px;
+}
+.map-heading .heading-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.map-heading .heading-group strong {
+  color: #b8d5b1;
+  font-weight: 500;
+}
+.map-heading .resources {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+.map-heading .resources b {
+  margin-left: 6px;
+}
+.game-shell .map-heading > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.strategy-page {
+  overflow: hidden;
+}
+.game.strategy-game.game-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: var(--game-viewport-height,100vh);
+  min-height: 0;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  overflow: hidden;
+}
+.game.strategy-game.game-shell > .strategy-workspace {
+  display: flex;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  gap: 0;
+  align-items: stretch;
+}
+.game.strategy-game.game-shell .strategy-workspace > .strategy-board {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  box-shadow: none;
+}
+.game.strategy-game.game-shell .strategy-board > .map-heading,
+.game.strategy-game.game-shell .strategy-board > .strategy-map-footer {
+  flex: 0 0 auto;
+}
+.game.strategy-game.game-shell .strategy-board > .atlas-scroll {
+  flex: 1 1 0;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+}
+@media (max-width: 900px) {
+  .map-heading .resources {
+    display: none;
+  }
+}
+.settings-menu > button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.map-actions .end-turn,
+.map-actions #end {
+  background: #d7b879;
+  color: #283324;
+  border-color: #cfac70;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0 18px;
+  text-align: center;
+}
+.map-actions #end:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.battle-area {
+  position: relative;
+}
+.game-shell .map-tag {
+  right: auto;
+  left: 16px;
+}
+.game-shell .workspace {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body.battle-page {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.game.battle-game.game-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: var(--game-viewport-height,100vh);
+  min-height: 0;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  overflow: hidden;
+}
+.game.battle-game.game-shell > .workspace {
+  display: flex;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  align-items: stretch;
+}
+.game.battle-game.game-shell .workspace > .battle-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  box-shadow: none;
+}
+.game.battle-game.game-shell .battle-area > .map-heading,
+.game.battle-game.game-shell .battle-area > .map-footer {
+  flex: 0 0 auto;
+}
+.game.battle-game.game-shell .battle-area > .map-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  width: 100%;
+  overflow: auto;
+}
+.game.battle-game.game-shell .map {
+  width: 100%;
+  height: 100%;
+  min-width: 704px;
+  min-height: 440px;
+  aspect-ratio: auto;
+}
+@supports (overflow:clip) {
+  .game.battle-game.game-shell {
+    overflow: clip;
+  }
+}
+@media (max-width: 540px) {
+  .battle-game .map-heading {
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  .battle-game .heading-group {
+    gap: 5px;
+    font-size: 10px;
+  }
+  .battle-game .map-heading > p {
+    display: none;
+  }
+  .battle-game #settingsToggle {
+    padding: 0 8px;
+  }
+  .battle-game .map-actions {
+    bottom: 38px;
+  }
+}
+.unit-intel-dialog .commander {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.unit-intel-dialog .actions button {
+  min-height: 40px;
+}
+.journal-dialog .journal {
+  border: 0;
+  padding: 0;
+  background: none;
+  min-height: 0;
+}
+.journal-dialog .journal ol {
+  max-height: none;
+  overflow: visible;
+  margin-top: 4px;
+}
+.battle-game.has-reference-map .map-scroll {
+  touch-action: none;
+  cursor: grab;
+}
+.battle-game.has-reference-map .map-scroll:active {
+  cursor: grabbing;
+}
+.battle-game .map-actions {
+  max-width: calc(100% - 12px);
+  flex-wrap: wrap;
+}
+.battle-game .map-actions button {
+  flex-shrink: 0;
+}
+.map-overview-dialog {
+  max-width: 410px;
+  max-height: calc(var(--game-small-viewport-height,100vh) - 24px);
+  overflow: auto;
+}
+.map-overview-dialog .modal-inner {
+  padding: 16px;
+}
+.overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.overview-heading h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.map-overview-dialog button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #bba575;
+  background: #344636;
+  color: #f2e5bd;
+}
+.overview-heading button {
+  min-width: 44px;
+  font-size: 22px;
+}
+.map-overview-dialog canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: 1px solid #bba575;
+  cursor: crosshair;
+}
+.map-overview-dialog p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 540px) {
+  .battle-game .map-actions button {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .battle-game .map-actions #end {
+    padding: 0 10px;
+  }
+}
+.map-actions #autoTurn[aria-pressed=true] {
+  background: #744133;
+  border-color: #edb18d;
+  color: #fff0d4;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .battle-game .map-actions {
+    max-width: calc(100% - 12px);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .battle-game .map-actions button {
+    padding: 0 9px;
+    letter-spacing: 0;
+  }
+  .battle-game .map-actions #end {
+    padding: 0 10px;
+    letter-spacing: 0;
+  }
+}

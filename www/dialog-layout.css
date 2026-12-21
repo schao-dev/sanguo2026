@@ -1,0 +1,444 @@
+dialog.dialog-framed {
+  padding: 0 !important;
+  overflow: hidden !important;
+  --dialog-max-height:calc(var(--game-small-viewport-height,100vh) - 24px);
+  max-height: var(--dialog-max-height) !important;
+}
+dialog.dialog-framed > .dialog-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  min-height: 0;
+  max-height: calc(var(--dialog-max-height) - 4px);
+  overflow: hidden;
+  padding: 0 !important;
+}
+dialog.dialog-framed .dialog-fixed-header {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  border-bottom: 1px solid #62704c;
+  background: #213128;
+  z-index: 2;
+}
+dialog.dialog-framed .dialog-fixed-header h2 {
+  margin: 4px 0;
+  font-size: 23px;
+}
+dialog.dialog-framed .dialog-fixed-header > button {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid #788363;
+  background: #2d4131;
+  color: #e8dfbc;
+  font-size: 23px;
+}
+dialog.dialog-framed .dialog-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px;
+  -webkit-overflow-scrolling: touch;
+}
+dialog.dialog-framed .dialog-fixed-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid #62704c;
+  background: #213128;
+  z-index: 2;
+}
+dialog.dialog-framed .dialog-fixed-footer[hidden] {
+  display: none !important;
+}
+dialog.dialog-framed .dialog-fixed-footer > div {
+  width: 100%;
+  margin: 0 !important;
+}
+dialog.dialog-framed .dialog-fixed-footer > .command-confirm {
+  width: 100%;
+  min-height: 44px;
+}
+dialog.dialog-framed .dialog-fixed-footer .month-actions,
+dialog.dialog-framed #modalActions {
+  margin: 0 !important;
+}
+dialog.dialog-framed .dialog-fixed-footer button {
+  min-height: 44px;
+}
+#civicDialog.civic-command-dialog.dialog-framed {
+  box-sizing: border-box;
+  height: min(620px, var(--dialog-max-height));
+}
+#civicDialog.civic-command-dialog > .dialog-layout {
+  height: 100%;
+}
+#civicDialog:where(.has-empty-command-value) :is(.dialog-scroll-body, #civicContent, #commandForm) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#civicDialog:where(.has-empty-command-value) #commandRoster {
+  flex: 1;
+  min-height: 84px;
+  max-height: none;
+}
+#civicDialog .governor-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#civicDialog .governor-actions button {
+  min-width: 0;
+  padding: 0 4px;
+  letter-spacing: normal;
+}
+#civicDialog .city-batch-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#civicDialog .banquet-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#civicDialog .city-batch-actions p {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#civicDialog .city-batch-actions button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  letter-spacing: normal;
+}
+#civicDialog .expedition-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#civicDialog .expedition-actions button {
+  min-width: 0;
+  padding: 0 4px;
+  letter-spacing: normal;
+}
+.city-batch-review-summary {
+  white-space: pre-line;
+}
+.city-batch-review fieldset {
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 4px 12px;
+  border: 1px solid var(--edge);
+}
+.city-batch-roster label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.city-batch-roster input {
+  flex: none;
+  margin: 0;
+}
+.batch-governance-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.batch-governance-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+}
+.batch-governance-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.batch-governance-list input {
+  margin: 0;
+  flex: none;
+}
+.batch-governance-list select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.batch-governance-list small {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 400px) {
+  .city-command-nav[data-category=\5185\653f] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#civicDialog.has-command-confirmation .dialog-fixed-footer > :is(button[form=commandForm], .city-batch-actions) {
+  display: none;
+}
+#civicDialog .dialog-fixed-footer #commandConfirmation {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#civicDialog .dialog-fixed-footer #commandConfirmation p {
+  margin: 0 0 8px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.command-settings-heading,
+.war-resources,
+#commandPreview,
+#commandError {
+  display: none;
+}
+#commandPreview.command-search-preview {
+  display: block;
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #civicDialog.civic-command-dialog.dialog-framed {
+    max-width: 960px;
+    height: min(660px, var(--dialog-max-height));
+  }
+  #civicDialog.civic-command-dialog :is(.dialog-scroll-body, #civicContent) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  #civicDialog.civic-command-dialog .dialog-scroll-body {
+    overflow: hidden;
+    overflow: clip;
+  }
+  #civicDialog.civic-command-dialog .compact-resources {
+    display: flex;
+    justify-content: flex-start;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+  #civicDialog.civic-command-dialog :is(#commandForm, #warForm) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+  .war-roster-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+  }
+  .war-roster-panel .war-army-title {
+    flex: none;
+    margin: 0 0 8px;
+  }
+  #civicDialog.civic-command-dialog :is(#commandRoster, #warRoster) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: 34px;
+  }
+  .civic-command-dialog :is(#commandRoster, #warRoster) :is(.officer-picker-head, .officer-picker-row) {
+    grid-template-columns: 86px;
+    gap: 3px;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .civic-command-dialog :is(#commandRoster, #warRoster) .officer-picker-row > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .civic-command-dialog .officer-picker-heading strong {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .command-settings {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) var(--chrome);
+    padding: 10px 12px;
+    border: 1px solid var(--edge);
+    background: var(--chrome);
+  }
+  .command-settings-heading {
+    display: block;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--edge);
+    color: var(--gold-light);
+    font-size: 14px;
+  }
+  .command-settings .amount-row input {
+    min-width: 0;
+  }
+  #warForm .command-settings > label {
+    margin: 6px 0 4px;
+  }
+  #warForm .command-preview {
+    margin-top: 6px;
+    padding: 5px 8px;
+    line-height: 1.5;
+  }
+  #warForm #targetDefenders {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #commandPreview,
+  #commandError {
+    display: block;
+  }
+  #commandError:empty {
+    min-height: 0;
+    margin: 0;
+  }
+}
+#globalIntel .dialog-fixed-footer .intel-pages {
+  justify-content: center;
+  margin: 0;
+}
+#saveManager .dialog-fixed-footer #saveLibraryRecovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#saveManager .dialog-fixed-footer #saveLibraryRecovery:empty {
+  display: none;
+}
+.work-statement dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+.work-statement dt,
+.work-statement figcaption {
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.work-statement dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.work-statement figure {
+  margin: 18px 0 0;
+  text-align: center;
+}
+.work-statement img {
+  display: block;
+  width: min(256px, 100%);
+  height: auto;
+  margin: 0 auto 8px;
+}
+#newGameDialog.dialog-framed {
+  --dialog-max-height:calc(var(--game-small-viewport-height,100vh) - 90px);
+}
+#newGameDialog .dialog-fixed-header {
+  padding: 10px 12px !important;
+}
+#newGameDialog .dialog-fixed-header h2 {
+  font-size: 20px;
+}
+#newGameDialog .dialog-scroll-body {
+  padding: 10px 12px;
+}
+#newGameDialog .dialog-fixed-footer {
+  padding: 10px 12px;
+}
+#newGameDialog .new-game-actions {
+  margin: 0;
+}
+@media (max-width: 520px) {
+  dialog.dialog-framed .dialog-fixed-header {
+    padding: 10px 12px !important;
+  }
+  dialog.dialog-framed .dialog-fixed-header h2 {
+    font-size: 21px;
+  }
+  dialog.dialog-framed .dialog-scroll-body {
+    padding: 12px;
+  }
+  dialog.dialog-framed .dialog-fixed-footer {
+    padding: 10px 12px;
+  }
+  #newGameDialog.dialog-framed {
+    --dialog-max-height:calc(var(--game-small-viewport-height,100vh) - 66px);
+  }
+}
+dialog[data-dialog-polyfilled]:not([open]) {
+  display: none;
+}
+dialog[data-dialog-polyfilled][open] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+}
+#newGameDialog[data-dialog-polyfilled][open] {
+  bottom: auto;
+  left: auto;
+  margin: 0;
+}
+dialog[data-dialog-polyfilled] + .backdrop,
+._dialog_overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+dialog[data-dialog-polyfilled] + .backdrop {
+  background: rgba(12, 16, 24, .77);
+}
+#newGameDialog[data-dialog-polyfilled] + .backdrop,
+.battle-day[data-dialog-polyfilled] + .backdrop {
+  background: transparent;
+}
+
+
+/* added: add-officer / add-equipment dialogs from settings */
+.add-officer-dialog .ao-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+.add-officer-dialog .ao-form label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.add-officer-dialog .ao-form input,.add-officer-dialog .ao-form select{width:100%;box-sizing:border-box;padding:8px;font:inherit}
+.add-officer-dialog .ao-form button{align-self:end;padding:8px 12px;cursor:pointer}
+.add-officer-dialog .ao-list{display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto;margin:10px 0}
+.add-officer-dialog .ao-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border:1px solid #4a4a4a;border-radius:6px;font-size:14px}
+.add-officer-dialog .ao-entry button{cursor:pointer;padding:4px 8px}
+.add-officer-dialog .civic-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.add-officer-dialog .civic-heading h2{margin:0}
+.add-officer-dialog #aoSkip,.add-officer-dialog #eqSkip{flex:0 0 auto;white-space:nowrap;font-size:11px;line-height:1.2;padding:3px 10px}
+@media(max-width:520px){.add-officer-dialog .ao-form{grid-template-columns:1fr}}

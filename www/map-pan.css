@@ -1,0 +1,17 @@
+.game.strategy-game .atlas-scroll,
+.game.battle-game .map-scroll {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.game .atlas-scroll .city-node,
+.game .map-scroll .tile {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-user-select: none;
+}
+.map-scroll.dragging,
+.map-scroll.dragging * {
+  cursor: grabbing !important;
+}

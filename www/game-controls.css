@@ -1,0 +1,531 @@
+[data-icon]::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--control-icon) center / contain no-repeat;
+  mask: var(--control-icon) center / contain no-repeat;
+}
+#settingsToggle,
+.game-shell .settings-menu > [data-icon],
+.game-shell .city-menu button[data-icon],
+.game-shell .unit-menu button[data-icon],
+.game-shell #unitIntel .actions button[data-icon],
+.game-shell #locateBattleCity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#settingsToggle {
+  justify-content: center;
+}
+.game-shell .settings-menu {
+  max-height: calc(var(--game-viewport-height,100vh) - 80px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.game-shell .settings-menu > [data-icon]::before,
+.game-shell .city-menu button[data-icon]::before,
+.game-shell .unit-menu button[data-icon]::before {
+  color: var(--gold);
+}
+.game-shell .settings-menu > .audio-toggle {
+  padding-inline: 10px;
+  border-bottom: 0;
+  border-radius: 5px;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.game-shell .settings-menu > .audio-toggle::after {
+  content: "";
+  flex: 0 0 34px;
+  height: 18px;
+  margin-left: auto;
+  border: 1px solid #77818d;
+  border-radius: 999px;
+  background:
+    radial-gradient(
+      circle at 8px center,
+      #d0d5d9 0 5px,
+      transparent 5.5px),
+    #28303b;
+}
+.game-shell .settings-menu > .audio-toggle[aria-checked=true]::after {
+  border-color: var(--gold-light);
+  background:
+    radial-gradient(
+      circle at calc(100% - 8px) center,
+      var(--on-gold) 0 5px,
+      transparent 5.5px),
+    var(--gold-fill);
+}
+.game-shell .settings-menu > .audio-toggle[data-pending=true]::after {
+  border-color: var(--gold);
+  border-style: dashed;
+  background:
+    radial-gradient(
+      circle at center,
+      var(--gold) 0 3px,
+      transparent 3.5px),
+    #28303b;
+}
+.game-shell .settings-menu > .audio-toggle:focus-visible {
+  outline: 1px solid var(--gold-light);
+  outline-offset: -2px;
+}
+.game-shell .city-menu:not(.city-submenu),
+.game-shell .unit-menu:not(.skill-list) {
+  width: 116px;
+}
+.game-shell .city-menu button[data-icon],
+.game-shell .unit-menu button[data-icon] {
+  justify-content: flex-start;
+  padding: 0 10px;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+.game-shell #unitIntel .actions button[data-icon],
+.game-shell #locateBattleCity {
+  justify-content: center;
+  gap: 5px;
+}
+.game-shell #unitIntel .actions button[data-icon]::before {
+  width: 16px;
+  height: 16px;
+}
+.game-shell #unitIntel .actions button[data-icon]:not(.active)::before,
+.game-shell #locateBattleCity::before {
+  color: var(--gold);
+}
+.game-shell .map-heading .resources > [data-icon] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.game-shell .map-heading .resources > [data-icon]::before {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+}
+.strategy-game .map-heading .resources > [data-icon] b {
+  margin-left: 0;
+}
+.game-shell .map-heading .resources .count-own::before {
+  color: var(--blue);
+}
+.game-shell .map-heading .resources .count-enemy::before {
+  color: var(--red);
+}
+.game-shell .map-heading .resources .count-own b {
+  color: var(--blue);
+}
+.game-shell .map-heading .resources .count-enemy b {
+  color: var(--red);
+}
+.game-shell .command-dock {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "legend controls";
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 9px 20px;
+  background:
+    linear-gradient(
+      110deg,
+      #28323d,
+      #171b22 75%);
+  border-top: 1px solid var(--brass);
+  box-shadow: inset 0 1px rgba(209, 180, 120, .133);
+}
+.game-shell .command-dock .map-actions {
+  grid-area: controls;
+  position: static;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: none;
+  padding: 0;
+  gap: 12px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.game-shell .command-dock :is(.map-tools, .turn-tools) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.game-shell .command-dock .turn-tools {
+  border-left: 1px solid var(--edge);
+  padding-left: 12px;
+}
+.game-shell .command-dock .map-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+.game-shell .command-dock .map-actions button[hidden] {
+  display: none;
+}
+.game-shell .command-dock .map-tools button::before {
+  color: var(--gold);
+}
+.game-shell .command-dock .map-actions :is(#advanceMonth, #end) {
+  padding-inline: 16px;
+}
+.game-shell .command-dock button:focus-visible,
+.game-shell #settingsToggle:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+.game-shell .command-dock :is(.strategy-map-footer, .map-footer) {
+  grid-area: legend;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  line-height: 1.3;
+}
+.game-shell .command-dock :is(.strategy-map-footer, .map-footer) > span:last-child {
+  display: none;
+}
+.game-shell .command-dock .map-footer > span:first-child {
+  white-space: nowrap;
+}
+.game-shell .command-dock .faction-key {
+  vertical-align: middle;
+}
+.battle-game .selection-summary {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  padding: 4px 8px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.battle-game #selectionName {
+  align-self: baseline;
+  white-space: nowrap;
+  color: var(--gold-light);
+}
+.battle-game .selection-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.battle-game .selection-stats > div {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.battle-game .selection-stats dt {
+  margin-right: 4px;
+  color: var(--gold-light);
+}
+.battle-game .selection-stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+.battle-game .test-map-picker {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--chrome);
+  color: var(--muted);
+  font-size: 12px;
+}
+.game.battle-game .map-scroll {
+  position: relative;
+}
+.battle-game .test-map-picker label {
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+.battle-game .test-map-picker select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 8px;
+  background: var(--chrome);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font: inherit;
+}
+.battle-game .test-map-picker select:focus-visible {
+  outline: 2px solid var(--gold-light);
+}
+@media (max-width: 600px) {
+  .battle-game .test-map-picker {
+    gap: 4px 8px;
+    padding: 4px 8px;
+  }
+  .battle-game .test-map-picker select {
+    flex: 1;
+    min-height: 44px;
+  }
+  .battle-game #testMapDescription {
+    display: none;
+  }
+}
+@media (min-width: 1520px) {
+  .game-shell.battle-game .command-dock {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "legend stats controls";
+  }
+  .battle-game .selection-summary {
+    grid-area: stats;
+  }
+  .game-shell.battle-game .command-dock .map-actions {
+    justify-self: end;
+  }
+}
+#toast {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1101px) {
+  .game-shell .command-dock :is(.strategy-map-footer, .map-footer) > span:last-child {
+    display: inline;
+  }
+}
+@media (max-width: 760px) {
+  #toast {
+    bottom: calc(94px + env(safe-area-inset-bottom));
+  }
+  .game-shell .command-dock {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "legend";
+    gap: 6px;
+    padding: 7px 8px 5px;
+  }
+  .game-shell .command-dock .map-actions {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .game-shell .command-dock .map-tools {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .game-shell .command-dock .turn-tools {
+    padding-left: 8px;
+  }
+  .game-shell .command-dock .map-actions button {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding-inline: 8px;
+  }
+  .game-shell .command-dock .map-tools button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .game-shell .command-dock .map-actions :is(#advanceMonth, #end) {
+    padding-inline: 10px;
+  }
+  .game-shell .command-dock :is(.strategy-map-footer, .map-footer) {
+    align-items: center;
+  }
+}
+@media (max-width: 520px) {
+  .game-shell .command-dock .map-actions button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 48px;
+    padding: 3px 5px;
+  }
+  .game-shell .command-dock .map-actions :is(#advanceMonth, #end) {
+    padding-inline: 8px;
+  }
+  .game-shell .command-dock .map-actions button::before {
+    width: 16px;
+    height: 16px;
+  }
+  .battle-game #settingsToggle {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .battle-game #settingsToggle .control-label {
+    display: none;
+  }
+  .strategy-game .command-dock .map-tools {
+    gap: 4px;
+  }
+  .strategy-game .command-dock .map-tools button {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .strategy-game .command-dock.has-resume-war {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "legend";
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .strategy-game .command-dock .map-actions.has-resume-war {
+    flex-wrap: wrap;
+  }
+  .strategy-game .command-dock .map-actions.has-resume-war .map-tools {
+    flex-basis: 100%;
+  }
+  .strategy-game .command-dock .map-actions.has-resume-war .turn-tools {
+    margin-left: auto;
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .game-shell .command-dock {
+    gap: 3px;
+    padding: 4px 8px;
+  }
+  .game-shell .command-dock .map-actions button {
+    min-height: 44px;
+  }
+  .game-shell .command-dock .map-actions button::before {
+    width: 15px;
+    height: 15px;
+  }
+  .game-shell .city-menu button {
+    height: 44px;
+    line-height: 44px;
+  }
+  .game-shell .city-menu button,
+  .game-shell .city-menu button[data-icon],
+  .game-shell .unit-menu:not(.skill-list) button {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .game-shell .city-menu button[data-icon],
+  .game-shell .unit-menu:not(.skill-list) button[data-icon] {
+    gap: 6px;
+  }
+  .game-shell .city-menu button[data-icon]::before,
+  .game-shell .unit-menu:not(.skill-list) button[data-icon]::before {
+    width: 15px;
+    height: 15px;
+  }
+}
+[data-icon=settings] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M9 3h6l.6 2.3 2 .9 2-.8 2.4 4.1-1.7 1.5v2l1.7 1.5-2.4 4.1-2-.8-2 .9-.6 2.3H9l-.6-2.3-2-.9-2 .8L2 14.5 3.7 13v-2L2 9.5l2.4-4.1 2 .8 2-.9L9 3ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z%22/%3E%3C/svg%3E");
+}
+[data-icon=locate] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M12 2v4m0 12v4M2 12h4m12 0h4M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-4.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z%22/%3E%3C/svg%3E");
+}
+[data-icon=intel] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 7h4l5 3 5-3h4v12h-4l-5 2-5-2H3V7Zm9 3v11m-5-8 2 1m6 0 2-1M7 4l5 3 5-3%22/%3E%3C/svg%3E");
+}
+[data-icon=calendar] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M4 5h16v15H4zM4 10h16M8 3v4m8-4v4m-6 8h6m-2-2 2 2-2 2%22/%3E%3C/svg%3E");
+}
+[data-icon=banner] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M4 21V3h16v13H4M12 7v5M9.5 9.5h5%22/%3E%3C/svg%3E");
+}
+[data-icon=save] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M4 3h14l3 3v15H3V3h1Zm3 0v7h9V3m-9 18v-7h10v7m-3-16v3%22/%3E%3C/svg%3E");
+}
+[data-icon=archive] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 4h18v5H3zm2 5v11h14V9m-9 4h4%22/%3E%3C/svg%3E");
+}
+[data-icon=book] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 5h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v14h-4a7 7 0 0 0-5 2 7 7 0 0 0-5-2H3V5Zm9 3v13m-6-11h2m8 0h2M6 14h2m8 0h2%22/%3E%3C/svg%3E");
+}
+[data-icon=fullscreen] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6%22/%3E%3C/svg%3E");
+}
+[data-icon=map] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15%22/%3E%3C/svg%3E");
+}
+[data-icon=reset] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M4 5v6h6M4 11l5-7h7l4 4v8l-4 4H9l-3-3%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=play] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M5 5v14M10 5l10 7-10 7z%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=play][aria-pressed=true] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M5 5h14v14H5z%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=end] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M3 12h12m-5-5 5 5-5 5m9-13v16%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=move] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M4 16v4h4m-2-2V8h12m-4-4 4 4-4 4%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=swords] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M12 0.5 14.4 5V16H9.6V5ZM7.8 16h8.4M10.7 16v6h2.6v-6M10 22h4%22 transform%3D%22rotate%28-45 12 12%29%22/%3E%3Cpath d%3D%22M12 0.5 14.4 5V16H9.6V5ZM7.8 16h8.4M10.7 16v6h2.6v-6M10 22h4%22 transform%3D%22translate%2824 0%29 scale%28-1 1%29 rotate%28-45 12 12%29%22/%3E%3C/svg%3E");
+}
+[data-icon=skill] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M12 3H5v18h14v-8M8 9h3m-3 4h4m-4 4h7m2-14v8m-4-4h8%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=shield] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6l8-3Zm-4 9 3 3 5-6%22/%3E%3C/svg%3E");
+}
+[data-icon=grain] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M8 4h8l-2 5 5 5v6H5v-6l5-5zM10 9h4m-2 4v4%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=weather] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M6 3v2M2 8h2m7-3-2 2M6 12a3 3 0 0 1 2-5m0 6 3-3h5l2 3h2l2 2v4H6v-4z%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=battle-overview] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M4 4h16v16H4zm0 8h16M12 4v16m3-13h2v2h-2z%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=battle-wait] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M3 20h18L12 4 3 20Zm6 0 3-6 3 6%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=retreat] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M13 4h7v16h-7m2-8H4m4-4-4 4 4 4%22%2F%3E%3C%2Fsvg%3E");
+}
+[data-icon=people] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2H4ZM4 6a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6%22/%3E%3C/svg%3E");
+}
+[data-icon=coin] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9h6v6H9z%22/%3E%3C/svg%3E");
+}
+[data-icon=treaty] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M2 8l5-3 5 3 5-3 5 3-4 7-5 4-4-1-5-5-2-5Zm10 0-4 4 2 2 4-3 5 4M7 5l-3 8m13-8 4 7%22/%3E%3C/svg%3E");
+}
+[data-icon=music] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M9 17V5l11-2v12M9 17c0 1.7-1.8 3-4 3s-3-1.2-3-2.5S4 15 6 15c1.5 0 3 .7 3 2Zm11-2c0 1.7-1.8 3-4 3s-3-1.2-3-2.5 2-2.5 4-2.5c1.5 0 3 .7 3 2ZM9 8l11-2%22/%3E%3C/svg%3E");
+}
+[data-icon=sound] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 9h4l5-4v14l-5-4H3V9Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
+}
+[data-icon=sound][aria-checked=false] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%221.7%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 9h4l5-4v14l-5-4H3V9Zm13 0 5 6m0-6-5 6%22/%3E%3C/svg%3E");
+}
+[data-icon=register] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4m3-10h6m-6 5h6m-6 5h4%22/%3E%3C/svg%3E");
+}
+[data-icon=castle] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M3 20V6h4v4h3V6h4v4h3V6h4v14H3Zm6 0v-5h6v5%22/%3E%3C/svg%3E");
+}
+[data-icon=civic-office] {
+  --control-icon:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22black%22 stroke-width%3D%222%22 stroke-linecap%3D%22square%22 stroke-linejoin%3D%22miter%22%3E%3Cpath d%3D%22M3 10h18l-2-3h-3l-2-3h-4L8 7H5l-2 3Zm3 0v10m12-10v10M3 20h18m-11 0v-6h4v6%22/%3E%3C/svg%3E");
+}

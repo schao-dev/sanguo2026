@@ -1,0 +1,108 @@
+/* strategy-bar.css
+   Strategy page, short landscape only: ONE single-row strip along the bottom edge that holds
+   the game's own command buttons (登场 / 保存 / 情报 / 军演 / 记录 / 继续出征 / 策略结束).
+   They used to float in the top-right corner, where the settings menu opened on top of them.
+   The map cell stops 30px above the strip so nothing is covered. */
+@media (orientation: landscape) {
+
+  .strategy-game .nz-strategy-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 33;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 calc(6px + env(safe-area-inset-right)) 0 calc(6px + env(safe-area-inset-left));
+    font-size: 11px;
+    line-height: 1;
+    color: #e9e3cf;
+    white-space: nowrap;
+    overflow: hidden;
+    background: none;
+    border-top: 0;
+    pointer-events: none;
+  }
+  .strategy-game .nz-bar-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    pointer-events: auto;
+  }
+
+  /* the buttons are re-parented out of .command-dock, so every `.command-dock .map-actions`
+     rule in the earlier sheets stops matching -- the compact look is re-declared here */
+  .strategy-game .nz-strategy-bar .map-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: auto;
+  }
+  .strategy-game .nz-strategy-bar :is(.map-tools, .turn-tools) {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .strategy-game .nz-strategy-bar .turn-tools {
+    border-left: 1px solid rgba(156, 133, 83, .5);
+    margin-left: 2px;
+    padding-left: 5px;
+  }
+  .strategy-game .nz-strategy-bar .map-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 2px;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    border-radius: 3px;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+  .strategy-game .nz-strategy-bar .map-actions button[hidden] {
+    display: none !important;
+  }
+  .strategy-game .nz-strategy-bar .map-actions button::before {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .strategy-game .nz-strategy-bar .map-tools button::before {
+    color: var(--gold);
+  }
+  .strategy-game .nz-strategy-bar .map-actions button:focus-visible {
+    outline: 2px solid var(--gold-light, #f5dc95);
+    outline-offset: 1px;
+  }
+
+  /* the city menu must never hide behind the strip */
+  .strategy-game .city-menu {
+    z-index: 40;
+  }
+}

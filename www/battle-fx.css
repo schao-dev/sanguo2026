@@ -1,0 +1,548 @@
+/* battle-fx.css - 战斗动效与主将对话（mod） */
+.nz-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* ---- 受击 ---- */
+.nz-fx {
+  position: fixed;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nz-fx-hit::before {
+  content: "";
+  width: 80%;
+  height: 80%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 200, 90, 0.55) 38%, transparent 68%);
+  clip-path: polygon(0 0, 62% 18%, 100% 0, 78% 40%, 100% 62%, 58% 82%, 0 100%, 22% 58%);
+  animation: nz-hit-pop 0.55s ease-out forwards;
+}
+.nz-fx-crit::before {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, rgba(255, 90, 60, 0.7) 42%, transparent 72%);
+  animation: nz-hit-pop 0.7s ease-out forwards;
+}
+@keyframes nz-hit-pop {
+  0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+  30% { transform: scale(1.05) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1.25) rotate(14deg); opacity: 0; }
+}
+
+/* ---- 飘字 ---- */
+.nz-fx-float {
+  animation: nz-float-up 1.05s ease-out forwards;
+}
+.nz-fx-text {
+  font: 800 15px/1 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #ff5a4e;
+  text-shadow: 0 0 4px #000, 0 1px 2px #000;
+  white-space: nowrap;
+}
+.nz-fx-dmg { color: #ff5a4e; }
+.nz-fx-crit-dmg { color: #ffb03a; font-size: 19px; }
+.nz-fx-magic { color: #7ec8ff; }
+@keyframes nz-float-up {
+  0% { transform: translateY(6px); opacity: 0; }
+  18% { transform: translateY(-2px); opacity: 1; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+
+/* ---- 攻击突进 ---- */
+.nz-fx-lunge::before {
+  content: "";
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(255, 230, 160, 0.25) 55%, transparent 70%);
+  animation: nz-lunge 0.42s ease-out forwards;
+}
+@keyframes nz-lunge {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.95; }
+  60% { transform: translate(var(--nz-dx, 0), var(--nz-dy, 0)) scale(1.15); opacity: 0.9; }
+  100% { transform: translate(calc(var(--nz-dx, 0) * 1.15), calc(var(--nz-dy, 0) * 1.15)) scale(0.85); opacity: 0; }
+}
+
+/* ---- 施法 ---- */
+.nz-fx-cast::before {
+  content: "";
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  border: 2px solid rgba(126, 200, 255, 0.9);
+  box-shadow: 0 0 14px rgba(90, 170, 255, 0.7), inset 0 0 10px rgba(126, 200, 255, 0.5);
+  animation: nz-cast-ring 0.85s ease-out forwards;
+}
+@keyframes nz-cast-ring {
+  0% { transform: scale(0.3); opacity: 0; }
+  35% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.nz-fx-fail::before {
+  content: "";
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 140, 140, 0.55), transparent 70%);
+  animation: nz-cast-ring 0.8s ease-out forwards;
+}
+.nz-fx-trap::before {
+  content: "";
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(200, 80, 255, 0.6), transparent 70%);
+  clip-path: polygon(50% 0, 66% 34%, 100% 50%, 66% 66%, 50% 100%, 34% 66%, 0 50%, 34% 34%);
+  animation: nz-hit-pop 0.7s ease-out forwards;
+}
+
+/* ---- 技能横幅 ---- */
+.nz-fx-banner {
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 16px;
+  border: 1px solid #b8955a;
+  border-radius: 3px;
+  background: rgba(20, 24, 30, 0.88);
+  color: #ffd98a;
+  font: 700 15px/1.4 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 3px #000;
+  box-shadow: 0 0 16px rgba(184, 149, 90, 0.45);
+  animation: nz-banner-in 1.5s ease-out forwards;
+  white-space: nowrap;
+}
+.nz-fx-banner-avatar {
+  width: 60px; height: 60px;
+  flex: 0 0 60px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 3px;
+  border: 1px solid #b8955a;
+  background: #2a2f38;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd98a;
+  font: 700 32px/1 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.nz-fx-banner-skill {
+  color: #fff;
+  text-shadow: 0 0 14px var(--nz-sk, #ffd45e), 0 2px 5px #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nz-fx-banner-fail {
+  color: #b9b9b9;
+  border-color: #8a8a8a;
+  box-shadow: 0 0 12px rgba(120, 120, 120, 0.4);
+}
+@keyframes nz-banner-in {
+  0% { transform: translate(-50%, -14px); opacity: 0; }
+  12% { transform: translate(-50%, 0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---- 败退 ---- */
+.nz-fx-death {
+  animation: nz-death-fade 1.3s ease-out forwards;
+}
+.nz-fx-death-text {
+  font: 800 16px/1 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #d9d9d9;
+  text-shadow: 0 0 5px #000, 0 1px 2px #000;
+  letter-spacing: 4px;
+}
+@keyframes nz-death-fade {
+  0% { opacity: 0; transform: scale(0.9); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15) translateY(-10px); }
+}
+
+/* ---- 震屏 ---- */
+.nz-fx-shake {
+  animation: nz-shake 0.42s ease-in-out;
+}
+@keyframes nz-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 1px); }
+}
+
+/* ---- 主将对话 ---- */
+.nz-taunt {
+  position: fixed;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(86vw, 460px);
+  z-index: 91;
+  animation: nz-taunt-in 0.3s ease-out;
+}
+.nz-taunt-avatar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #b8955a;
+  border-radius: 4px;
+  background: #202d30;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  color: #e8c979;
+  font: 700 22px/1 SimSun, serif;
+}
+.nz-taunt-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nz-taunt-avatar[data-tone="wei"] { background: #0b1930; }
+.nz-taunt-avatar[data-tone="shu"] { background: #0a251c; }
+.nz-taunt-avatar[data-tone="wu"]  { background: #2d0b15; }
+.nz-taunt-avatar[data-tone="qun"] { background: #20132f; }
+.nz-taunt-body {
+  position: relative;
+  background: rgba(22, 26, 33, 0.94);
+  border: 1px solid #b8955a;
+  border-radius: 6px;
+  padding: 6px 12px 7px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+.nz-taunt-body::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 10px;
+  border: 6px solid transparent;
+  border-right-color: #b8955a;
+}
+.nz-taunt-body b {
+  display: block;
+  color: #ffd98a;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.nz-taunt-body p {
+  margin: 1px 0 0;
+  color: #f2ede0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+@keyframes nz-taunt-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+/* 固定在左下/右下角，不跟随武将格子 */
+.nz-taunt.nz-taunt-left,
+.nz-taunt.nz-taunt-right {
+  bottom: 16px;
+  transform: none;
+  animation: nz-taunt-corner-in 0.3s ease-out;
+}
+.nz-taunt.nz-taunt-left { left: 14px; right: auto; }
+.nz-taunt.nz-taunt-right { right: 14px; left: auto; flex-direction: row-reverse; }
+@keyframes nz-taunt-corner-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 右下角气泡的小三角指向右侧头像 */
+.nz-taunt.nz-taunt-right .nz-taunt-body::after {
+  left: auto; right: -7px;
+  border-right-color: transparent;
+  border-left-color: #b8955a;
+}
+
+/* ---- 横屏紧凑 ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .nz-fx-banner { font-size: 13px; padding: 3px 12px; top: 46px; }
+  .nz-fx-text { font-size: 12px; }
+  .nz-fx-crit-dmg { font-size: 15px; }
+  .nz-fx-death-text { font-size: 13px; }
+  .nz-taunt { bottom: 96px; max-width: min(60vw, 420px); }
+  .nz-taunt-avatar { width: 38px; height: 38px; font-size: 18px; }
+  .nz-taunt-body p { font-size: 12px; }
+  .nz-taunt-body b { font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .nz-taunt { bottom: 132px; }
+}
+
+/* ---- 战报滚动浮层：左侧浮动，无框，3s 淡出 ---- */
+.nz-war-feed {
+  position: fixed;
+  left: 14px;
+  top: 64px;
+  width: min(330px, 40vw);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: none;
+  z-index: 95;
+}
+.nz-war-item {
+  font: 600 12.5px/1.45 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #efe6cf;
+  text-shadow: 0 0 4px rgba(0, 0, 0, .85), 0 1px 2px rgba(0, 0, 0, .9), 0 0 1px rgba(0, 0, 0, .9);
+  animation: nz-war-in .3s ease-out;
+  transition: opacity .4s ease, transform .4s ease;
+  overflow-wrap: break-word;
+}
+.nz-war-item.nz-war-out { opacity: 0; transform: translateX(-10px); }
+@keyframes nz-war-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.nz-war-dmg   { color: #f2d9b8; }
+.nz-war-crit  { color: #ffcf6e; font-weight: 700; }
+.nz-war-spell { color: #b9c8ff; }
+.nz-war-fail  { color: #93a2b8; font-style: italic; }
+.nz-war-kill  { color: #ff7d6a; font-weight: 700; }
+.nz-war-heal  { color: #9fdf9a; }
+.nz-war-level { color: #ffe9a8; font-weight: 700; }
+.nz-war-info  { color: #c9c2ae; opacity: .85; }
+@media (prefers-reduced-motion: reduce) {
+  .nz-war-item { animation: none; }
+}
+
+/* ---- 战报分段着色：兵力增减 / 会心 / 技能名 ---- */
+.nz-war-item span.nz-war-loss { color: #e01414; font-weight: 700; text-shadow: 0 0 5px rgba(255,40,40,.55), 0 1px 2px #000; }
+.nz-war-item span.nz-war-gain { color: #2bff88; font-weight: 700; text-shadow: 0 0 5px rgba(40,255,130,.5), 0 1px 2px #000; }
+.nz-war-item span.nz-war-blue { color: #3aa0ff; font-weight: 700; text-shadow: 0 0 5px rgba(60,160,255,.55), 0 1px 2px #000; }
+.nz-war-item span.nz-war-red  { color: #ff3b2f; font-weight: 700; text-shadow: 0 0 5px rgba(255,60,45,.55), 0 1px 2px #000; }
+.nz-war-item span.nz-war-remain { color: #ffab3d; font-weight: 700; text-shadow: 0 0 5px rgba(255,160,50,.45), 0 1px 2px #000; }
+.nz-war-item span.nz-war-enemy { color: #D77975; font-weight: 700; text-shadow: 0 0 4px rgba(215,121,117,.35), 0 1px 2px #000; }
+.nz-war-item span.nz-war-crit { color: #ffcf6e; font-weight: 700; }
+.nz-war-item span.nz-war-spell { color: #b9c8ff; }
+.nz-war-item span.nz-war-kill { color: #ff7d6a; font-weight: 700; }
+.nz-war-item span.nz-war-fail { color: #9aa6ba; font-style: italic; }
+.nz-war-item span.nz-war-level { color: #ffe9a8; font-weight: 700; }
+.nz-war-item span + span { margin-left: 1px; }
+
+/* ---- 嘲讽气泡锚定到武将所在格子（不固定位置） ---- */
+.nz-taunt-anchored {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  transform: translate(-50%, -100%);
+  max-width: min(72vw, 330px);
+  animation: nz-taunt-in-anchored 0.3s ease-out;
+}
+@keyframes nz-taunt-in-anchored {
+  from { opacity: 0; transform: translate(-50%, -92%) scale(.94); }
+  to   { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+/* ============================================================
+   施法者光圈（多层旋转法环 + 光柱 + 上升粒子）
+   已按用户要求删除：技能释放前不再在施法者身上
+   出现一圈光环，以让技能本身的特效能看清。
+   以下为残留的技能名大字样式。
+   ============================================================ */
+/* 技能名大字（描边 + 发光 + 弹入 + 上浮） */
+.nz-sk-name {
+  position: fixed;
+  --nz-sk: #ffd45e;
+  --nz-sk-glow: rgba(255,205,75,.78);
+  font: 900 30px/1 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  color: #fff;
+  -webkit-text-stroke: 1.5px var(--nz-sk);
+  text-shadow: 0 0 10px var(--nz-sk), 0 0 22px var(--nz-sk-glow), 0 2px 4px #000;
+  transform: translate(-50%, -100%);
+  animation: nz-sk-name 2.4s cubic-bezier(.18,.85,.25,1) forwards;
+}
+@keyframes nz-sk-name {
+  0%   { opacity: 0; transform: translate(-50%,-100%) scale(1.9); }
+  14%  { opacity: 1; transform: translate(-50%,-100%) scale(1); }
+  70%  { opacity: 1; transform: translate(-50%,-125%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-165%) scale(1.08); }
+}
+/* 顶部技能横幅：武将头像 + 技能名，居中短条，画面上部中间一段 */
+.nz-fx-banner.nz-fx-banner-cast {
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(72vw, 440px);
+  overflow: visible;
+  white-space: nowrap;
+  font: 700 28px/1.4 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  padding: 6px 18px 6px 6px;
+  letter-spacing: 2px;
+  color: #fff;
+  border-color: var(--nz-sk, #ffd45e);
+  border-width: 1px;
+  background: linear-gradient(180deg, rgba(46,36,20,.96), rgba(18,20,28,.96));
+  box-shadow: 0 0 28px var(--nz-sk-glow, rgba(255,205,75,.6)), inset 0 0 16px var(--nz-sk-glow, rgba(255,205,75,.35));
+  animation: nz-banner-skill 2.6s ease-out forwards;
+}
+.nz-fx-banner.nz-fx-banner-cast::before,
+.nz-fx-banner.nz-fx-banner-cast::after { display: none; }
+.nz-fx-banner-cast .nz-fx-banner-avatar,
+.nz-fx-banner-cast .nz-fx-banner-skill { position: relative; z-index: 2; }
+.nz-banner-aura {
+  position: absolute; inset: -26px -34px;
+  border-radius: 10px;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at center, var(--nz-sk-glow, rgba(255,205,75,.55)) 0%, transparent 68%);
+  animation: nz-banner-aura 1.1s ease-in-out infinite alternate;
+}
+.nz-banner-ring {
+  position: absolute; left: 2px; top: 2px;
+  width: 68px; height: 68px;
+  border: 3px solid var(--nz-sk, #ffd45e);
+  border-top-color: transparent; border-bottom-color: transparent;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 0 8px var(--nz-sk-glow, rgba(255,205,75,.6));
+  animation: nz-banner-ring-spin 1.6s linear infinite;
+}
+.nz-banner-particle {
+  position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--nz-sk, #ffd45e);
+  box-shadow: 0 0 6px var(--nz-sk-glow, rgba(255,205,75,.7));
+  z-index: 1;
+  pointer-events: none;
+  animation: nz-banner-particle 1.3s ease-out infinite;
+  animation-delay: var(--nz-delay, 0s);
+}
+@keyframes nz-banner-aura {
+  from { opacity: .55; transform: scale(.9); }
+  to   { opacity: 1; transform: scale(1.12); }
+}
+@keyframes nz-banner-ring-spin { to { transform: rotate(360deg); } }
+@keyframes nz-banner-particle {
+  0%   { opacity: 0; transform: rotate(var(--nz-a, 0deg)) translateX(26px) scale(.5); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--nz-a, 0deg)) translateX(120px) scale(1.1); }
+}
+@keyframes nz-banner-skill {
+  0%   { transform: translate(40%,0) scale(.9); opacity: 0; }
+  14%  { transform: translate(-50%,0) scale(1); opacity: 1; }
+  82%  { transform: translate(-50%,0) scale(1); opacity: 1; }
+  100% { transform: translate(-140%,0) scale(1.02); opacity: 0; }
+}
+/* 目标命中爆发：双层冲击波 + 星芒 + 火花 */
+.nz-sk-burst {
+  position: fixed;
+  pointer-events: none;
+  --nz-sk: #ffd45e;
+  --nz-sk-glow: rgba(255,205,75,.78);
+  opacity: 0;
+  animation: nz-sk-burst-stage 1.65s .35s ease-out forwards;
+}
+@keyframes nz-sk-burst-stage {
+  0%   { opacity: 0; }
+  14%  { opacity: 1; }
+  78%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.nz-sk-wave {
+  position: absolute; left: 50%; top: 50%;
+  width: 30%; height: 30%;
+  border-radius: 50%;
+  border: 3px solid var(--nz-sk);
+  box-shadow: 0 0 16px var(--nz-sk-glow), inset 0 0 12px var(--nz-sk-glow);
+  transform: translate(-50%, -50%);
+  animation: nz-sk-wave .95s .35s ease-out forwards;
+}
+.nz-sk-wave2 { animation-delay: .56s; }
+@keyframes nz-sk-wave {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.2); }
+  22%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(3.2); }
+}
+.nz-sk-star {
+  position: absolute; left: 50%; top: 50%;
+  width: 72%; height: 72%;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(transparent 45%, var(--nz-sk) 48.5%, #fff 50%, var(--nz-sk) 51.5%, transparent 55%),
+    linear-gradient(90deg, transparent 45%, var(--nz-sk) 48.5%, #fff 50%, var(--nz-sk) 51.5%, transparent 55%);
+  filter: drop-shadow(0 0 10px var(--nz-sk-glow));
+  animation: nz-sk-star .9s .35s ease-out forwards;
+}
+@keyframes nz-sk-star {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.1) rotate(0deg); }
+  35%  { opacity: 1; transform: translate(-50%,-50%) scale(1.1) rotate(45deg); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.45) rotate(90deg); }
+}
+.nz-sk-spark {
+  position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 15px; margin: -7px 0 0 -2px;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--nz-sk), #fff);
+  box-shadow: 0 0 8px var(--nz-sk);
+  animation: nz-sk-spark 1s .35s ease-out forwards;
+}
+@keyframes nz-sk-spark {
+  0%   { opacity: 0; transform: rotate(var(--nz-a,0deg)) translateY(0) scaleY(.3); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--nz-a,0deg)) translateY(-58px) scaleY(1.25); }
+}
+/* 横屏 / 窄屏收敛尺寸 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .nz-sk-name { font-size: 21px; letter-spacing: 1px; }
+  .nz-fx-banner.nz-fx-banner-cast {
+    font-size: 26px;
+    gap: 10px;
+    max-width: min(68vw, 400px);
+    padding: 5px 16px 5px 5px;
+    letter-spacing: 1.5px;
+  }
+  .nz-fx-banner-avatar { width: 52px; height: 52px; flex-basis: 52px; }
+  .nz-banner-ring { width: 58px; height: 58px; left: 1px; top: 1px; }
+  .nz-taunt.nz-taunt-left { left: 8px; }
+  .nz-taunt.nz-taunt-right { right: 8px; }
+}
+@media (max-width: 420px) {
+  .nz-sk-name { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nz-sk-ring, .nz-sk-beam, .nz-sk-core, .nz-sk-particle, .nz-sk-name, .nz-sk-burst, .nz-sk-wave, .nz-sk-star, .nz-sk-spark { animation-duration: .01ms; }
+}
+
+
+/* ============================================================
+ * 逻真弹道（火球 / 箭雨）独立 canvas
+ * ============================================================ */
+.nz-proj-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 96;
+}
+
+/* === mod: 敌我军对话框上移，避免遮住底部按钮条 === */
+@media (orientation: landscape) {
+  .nz-taunt.nz-taunt-left,
+  .nz-taunt.nz-taunt-right { bottom: 84px !important; }
+}

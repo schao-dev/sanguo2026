@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "tool": "built-in image_gen",
+  "palette": {
+    "wei": "深蓝",
+    "shu": "墨绿",
+    "wu": "深红",
+    "qun": "紫色"
+  },
+  "files": [
+    {
+      "file": "1.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2399002
+    },
+    {
+      "file": "126.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2355982
+    },
+    {
+      "file": "13.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2084547
+    },
+    {
+      "file": "137.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2495319
+    },
+    {
+      "file": "147.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2504609
+    },
+    {
+      "file": "157.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2299638
+    },
+    {
+      "file": "166.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2836985
+    },
+    {
+      "file": "171.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1805686
+    },
+    {
+      "file": "179.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2413333
+    },
+    {
+      "file": "184.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2453120
+    },
+    {
+      "file": "194.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2445005
+    },
+    {
+      "file": "2.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2531872
+    },
+    {
+      "file": "20.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2686390
+    },
+    {
+      "file": "22.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2908800
+    },
+    {
+      "file": "249.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2398439
+    },
+    {
+      "file": "308.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2530363
+    },
+    {
+      "file": "52.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2812470
+    },
+    {
+      "file": "55.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2464967
+    },
+    {
+      "file": "57.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3204708
+    },
+    {
+      "file": "73.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2342371
+    },
+    {
+      "file": "87.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2779288
+    },
+    {
+      "file": "89.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2525661
+    },
+    {
+      "file": "90.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2869208
+    },
+    {
+      "file": "96.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2690823
+    }
+  ]
+}

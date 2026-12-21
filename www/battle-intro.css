@@ -1,0 +1,100 @@
+/* 开战动画播放期间：底部回合按钮置灰且不可点击；动画结束移除 html 上的类后恢复 */
+html.battle-intro-lock .map-actions button {
+  opacity: .45 !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* 战斗开始：开战艺术字图（金字的 + 紫翼 + 双剑）缩放弹入动画 */
+.battle-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(32, 39, 52, .72) 0%, rgba(8, 11, 16, .92) 62%, rgba(3, 4, 7, .97) 100%);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.battle-intro.is-active { opacity: 1; }
+
+.battle-intro__stage {
+  position: relative;
+  width: min(86vw, 760px);
+  min-width: 280px;
+  aspect-ratio: 1512 / 511;
+}
+
+/* 开战艺术字本体：从大到小冲刺进场 + 轻微过冲 + 淡出 */
+.battle-intro__art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translate(-50%, -50%) scale(2);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55));
+  animation: biArt 1.55s cubic-bezier(.2, .8, .25, 1) both;
+}
+
+/* 撞击金光：开战字后方爆开 */
+.battle-intro__burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(52vw, 320px);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: biBurst 1.55s ease-out both;
+}
+.battle-intro__burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 9%, #ffe9a8 17%, rgba(178, 108, 255, .72) 38%, transparent 70%);
+  filter: blur(1px);
+}
+
+/* 火星：撞击瞬间四散 */
+.battle-intro__spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 3px;
+  transform-origin: 0 50%;
+  transform: rotate(var(--a)) scaleX(0);
+  background: linear-gradient(90deg, #fffdf3, #ffe0a0 45%, rgba(255, 168, 54, 0));
+  animation: biSpark .72s ease-out .18s both;
+}
+
+@keyframes biArt {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(2)    rotate(-3deg); }
+  16%  { opacity: 1; transform: translate(-50%, -50%) scale(.94)  rotate(0deg); }
+  24%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06) rotate(0deg); }
+  32%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  74%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -54%) scale(1.05); }
+}
+@keyframes biBurst {
+  0%, 12% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  22%     { opacity: .9; transform: translate(-50%, -50%) scale(1.1); }
+  40%     { opacity: .5; transform: translate(-50%, -50%) scale(1); }
+  100%    { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+@keyframes biSpark {
+  0%   { opacity: 0; transform: rotate(var(--a)) scaleX(0); }
+  30%  { opacity: 1; transform: rotate(var(--a)) scaleX(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(20px) scaleX(.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-intro__art,
+  .battle-intro__burst,
+  .battle-intro__spark { animation-duration: .01ms; animation-delay: 0s; }
+}
