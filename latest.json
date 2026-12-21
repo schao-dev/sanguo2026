@@ -1,0 +1,8 @@
+{
+  "versionCode": 2026122033,
+  "versionName": "20261220.33",
+  "size": 28616957,
+  "sha256": "f35524e90cbd3d754491f3c064b79b85be24fa1e8b216b9bde29349d087095b4",
+  "apkUrl": "https://github.com/schao-dev/sanguo2026/releases/download/v20261220.33/sanguo-pixel-20261220.33.apk",
+  "notes": "在线更新源切换到 GitHub Release；迁移包需手动安装一次（modkey 签名）"
+}
